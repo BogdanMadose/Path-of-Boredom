@@ -91,7 +91,7 @@ if (!fs.existsSync(edge)) {
             const demo = card.querySelector('[data-demo-complete]'); demo.hidden = false;
             const stores = [...demo.querySelectorAll('a')];
             const expectedStores = [
-                'https://madbone916.itch.io/path-of-boredom/donate',
+                'https://madbone916.itch.io/path-of-boredom/purchase',
                 'https://apps.apple.com/ro/app/path-of-boredom/id6823944275',
                 'https://play.google.com/store/apps/details?id=com.madbone.pathofboredom'
             ];

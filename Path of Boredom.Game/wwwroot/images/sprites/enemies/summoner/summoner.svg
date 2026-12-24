@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Summoner — the violet covenant</title>
+<metadata id="animation-config">{"anchor":[100,122],"scale":0.32}</metadata>
+<defs>
+ <linearGradient id="silk"><stop stop-color="#21182e"/><stop offset=".22" stop-color="#775991"/><stop offset=".42" stop-color="#332448"/><stop offset=".61" stop-color="#171423"/><stop offset=".83" stop-color="#594270"/><stop offset="1" stop-color="#221731"/></linearGradient>
+ <linearGradient id="trim" x2=".42" y2="1"><stop stop-color="#fae4bd"/><stop offset=".43" stop-color="#695061"/><stop offset=".72" stop-color="#c1a786"/><stop offset="1" stop-color="#473848"/></linearGradient>
+ <radialGradient id="orb"><stop stop-color="#fff"/><stop offset=".39" stop-color="#ecc9ff"/><stop offset=".71" stop-color="#bd7aff"/><stop offset="1" stop-color="#763ac2"/></radialGradient>
+ <radialGradient id="haze"><stop stop-color="#eebaff"/><stop offset="1" stop-color="#a742ff" stop-opacity="0"/></radialGradient>
+ <path id="glyph" d="M0 0L-5 7 0 13 5 6 0 0V20L-5 25 3 29 0 35" fill="none" stroke="#cf98ff" stroke-width="2.3"/>
+ <path id="gem" d="M0-10L7 0 0 11-7 0Z" fill="url(#orb)" stroke="url(#trim)"/>
+</defs>
+<g stroke="#130e1e" stroke-width="2.4" stroke-linejoin="round">
+ <g data-layer="left" data-pivot="85 147"><path d="M71 142H95L84 211 63 227 56 221 69 198Z" fill="url(#trim)"/></g>
+ <g data-layer="right" data-pivot="114 147"><path d="M101 147H123L135 220 126 234 114 227Z" fill="url(#trim)"/></g>
+ <g data-layer="cape" data-pivot="99 107"><path d="M73 87L128 95 142 156 166 191 147 181 156 224 133 201 110 226 100 177 89 210 83 196 68 217 73 177 47 205 63 155Z" fill="url(#silk)"/>
+  <path d="M95 116L85 179 69 201 83 136M116 131L143 207 121 184" fill="#48315d"/>
+  <use xlink:href="#glyph" transform="translate(78 155) rotate(23)"/><use xlink:href="#glyph" transform="translate(117 179) rotate(-15)"/><use xlink:href="#glyph" transform="translate(143 177) rotate(-11)"/>
+ </g>
+ <g data-layer="staff" data-pivot="71 76">
+  <path d="M78 65L55 87 43 109 26 116 39 133 63 117 83 90Z" fill="url(#silk)"/>
+  <path d="M30 53L55 225" stroke="#110e16" stroke-width="9"/><path d="M30 53L55 225" stroke="url(#trim)" stroke-width="5"/>
+  <path d="M35 76L28 58 10 44 16 26 27 9 24 31 17 41 29 52 45 38 51 24 53 44 39 60Z" fill="url(#silk)" stroke="url(#trim)"/>
+  <circle cx="30" cy="37" r="25" fill="url(#haze)" stroke="none"/><circle cx="30" cy="37" r="12" fill="url(#orb)" stroke="#d6a7ff"/>
+  <path d="M30 26L33 34 40 37 33 39 30 48 28 39 20 37 28 35Z" fill="white" stroke="none"/>
+  <path d="M31 112L42 108 49 120 39 129 30 124Z" fill="url(#orb)"/><path d="M34 83L42 80M35 91L43 88M41 147L48 143M45 160L51 156" stroke="#332337" stroke-width="4"/>
+ </g>
+ <g data-layer="spell" data-pivot="132 78">
+  <path d="M119 61L144 75 154 103 173 123 153 132 157 168 146 155 143 175 136 118 118 96Z" fill="url(#silk)"/>
+  <path d="M143 108L155 99M146 114L160 106M150 120L165 113" stroke="url(#trim)"/>
+  <circle cx="167" cy="115" r="28" fill="url(#haze)" stroke="none"/>
+  <path d="M156 123Q145 107 162 93L158 108Q177 96 166 73Q190 95 174 110L185 99 179 124 186 134 175 128 174 138 167 128 160 136Z" fill="url(#orb)" stroke="#ce8cff" stroke-width="1.4"/>
+ </g>
+ <g data-layer="armor" data-pivot="100 114">
+  <path d="M55 61L78 46 125 47 149 65 134 71 142 87 127 81 122 120 109 134 73 118 70 79 56 86 63 69Z" fill="url(#silk)"/>
+  <path d="M69 69Q99 129 132 68M77 111L100 118 124 109M77 117Q86 149 119 130" fill="none" stroke="url(#trim)" stroke-width="3"/>
+  <use xlink:href="#gem" x="100" y="117"/><use xlink:href="#gem" transform="translate(100 91) scale(.68)"/>
+  <path d="M99 5Q84 18 77 47L63 59 79 72 100 84 130 66 120 40Z" fill="url(#silk)" stroke="#80658d"/>
+  <path d="M78 55L99 27 121 54Q104 82 78 55Z" fill="#090711" stroke="url(#trim)"/>
+  <path d="M85 43L96 47 94 51 88 49ZM114 43L103 47 105 51 111 49Z" fill="#e8baff" stroke="none"/>
+  <path d="M99 19L92 32 100 28 107 32Z" fill="url(#trim)"/>
+ </g>
+</g></svg>

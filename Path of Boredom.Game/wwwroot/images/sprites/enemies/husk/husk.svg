@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Husk — gravecloth wanderer</title>
+<metadata id="animation-config">{"anchor":[100,120],"scale":0.29}</metadata>
+<defs>
+ <linearGradient id="cloth" x2=".9" y2=".35"><stop stop-color="#393c28"/><stop offset=".25" stop-color="#a7a076"/><stop offset=".48" stop-color="#56573c"/><stop offset=".75" stop-color="#373627"/><stop offset="1" stop-color="#151713"/></linearGradient>
+ <linearGradient id="bone"><stop stop-color="#4b3e31"/><stop offset=".33" stop-color="#dfcca2"/><stop offset=".68" stop-color="#9c8a6b"/><stop offset="1" stop-color="#443933"/></linearGradient>
+ <radialGradient id="skull" cx=".35" cy=".23" r=".78"><stop stop-color="#fff0cc"/><stop offset=".49" stop-color="#cbbb98"/><stop offset="1" stop-color="#61503b"/></radialGradient>
+ <pattern id="rot" width="23" height="28" patternUnits="userSpaceOnUse"><path d="M3 0L7 8 4 15 12 7M16 15L20 20 18 27 15 22Z" fill="#171910"/><path d="M12 12L8 21M17 3L20 7" stroke="#c1bc8b" fill="none" stroke-width="1.4"/></pattern>
+ <g id="shin"><path d="M-9 0L-14 39-6 69-19 88-9 84-8 95 0 84 4 97 13 73 2 61 7 34 11 3Z" fill="url(#bone)"/><path d="M-14 44L6 36 8 63-7 70Z" fill="#483b2b"/><path d="M-11 49L6 53M-9 62L5 55M-9 39L-4 27 0 40" fill="none" stroke="#ad9a76"/></g>
+ <g id="claw"><path d="M75 52L49 68 42 102 28 135 15 155 18 174 21 157 29 149 24 169 30 185 31 163 39 150 45 156 44 170 52 155 41 135 53 110 65 91Z" fill="url(#bone)"/><path d="M33 116L47 123 41 139 26 132Z" fill="#514131"/><path d="M29 126L43 133M32 122L45 127" stroke="#998061"/>
+ <path d="M81 47Q54 43 42 73L46 81 36 101 46 96 43 111 55 102 59 116 65 82 76 86Z" fill="url(#cloth)"/><path d="M50 68L71 52 52 99 44 90Z" fill="url(#rot)" stroke="none"/></g>
+</defs>
+<g stroke="#201d16" stroke-width="2.6" stroke-linejoin="round">
+ <g data-layer="left" data-pivot="80 132"><use xlink:href="#shin" transform="translate(80 132) rotate(9) scale(1 .86)"/></g>
+ <g data-layer="right" data-pivot="122 132"><use xlink:href="#shin" transform="translate(122 132) rotate(-6) scale(-1 1)"/></g>
+ <g data-layer="clawL" data-pivot="64 67"><use xlink:href="#claw" transform="translate(64 67) scale(1 .87) translate(-64 -67)"/></g>
+ <g data-layer="clawR" data-pivot="136 67"><use xlink:href="#claw" transform="translate(200 0) scale(-1 1)"/></g>
+ <g data-layer="rags" data-pivot="100 112"><path d="M56 49L97 24 139 42 153 77 131 96 145 149 131 142 128 162 118 156 110 181 102 159 89 190 83 155 70 171 72 147 54 155 71 112Z" fill="url(#cloth)"/><path d="M60 56L130 41 138 88 122 104 134 153 110 145 98 170 88 137 62 146 84 93Z" fill="url(#rot)" stroke="none" opacity=".7"/>
+ <path d="M67 76Q102 115 137 76L112 117 84 112Z" fill="#27281d"/><path d="M69 105Q103 129 133 104L132 118Q99 142 67 117Z" fill="#392c22"/><path d="M70 112Q104 133 130 110M86 120L83 145" stroke="#a48c69" stroke-dasharray="5 3" fill="none"/><circle cx="83" cy="143" r="5" fill="url(#bone)"/></g>
+ <g data-layer="skull" data-pivot="94 85"><path d="M49 67L58 39 53 44Q69 7 102 6L118 16 125 14 143 48 137 87 127 79 120 110 107 92 79 101 66 87 61 103Z" fill="url(#cloth)"/><path d="M60 56Q77 8 105 13L130 42 123 80Z" fill="url(#rot)" stroke="none" opacity=".55"/><path d="M64 60Q68 21 96 23Q128 29 124 65L116 86 93 95 72 85Z" fill="#14140e"/>
+ <path d="M70 55Q68 29 91 26Q119 25 119 55L115 69 107 73 103 84 82 83 78 72 70 69Z" fill="url(#skull)"/><path d="M72 53L89 59Q90 72 77 66ZM115 53L98 59Q98 72 111 66ZM93 62L88 72 97 72Z" fill="#19150f"/><path d="M81 75L104 76M86 75V83M92 75V84M98 75V83M109 33L101 41 106 44 101 51" fill="none" stroke="#503d2c" stroke-width="2"/><g fill="#ffac42" stroke="none"><circle cx="82" cy="61" r="2.7"/><circle cx="105" cy="61" r="2.7"/></g></g>
+</g></svg>

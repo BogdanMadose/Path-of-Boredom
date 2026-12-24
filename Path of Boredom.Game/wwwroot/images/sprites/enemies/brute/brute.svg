@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240" viewBox="0 0 240 240">
+<title>Brute — horned ironbreaker</title>
+<metadata id="animation-config">{"anchor":[120,125],"scale":0.36}</metadata>
+<defs>
+ <linearGradient id="iron" x2=".93" y2=".28"><stop stop-color="#211e20"/><stop offset=".26" stop-color="#8d8579"/><stop offset=".46" stop-color="#4b4746"/><stop offset=".73" stop-color="#28252a"/><stop offset="1" stop-color="#141316"/></linearGradient>
+ <radialGradient id="pauldron" cx=".32" cy=".25" r=".76"><stop stop-color="#e2d8bb"/><stop offset=".34" stop-color="#a89e8c"/><stop offset=".77" stop-color="#554e47"/><stop offset="1" stop-color="#2d2a29"/></radialGradient>
+ <linearGradient id="horn" x2=".3" y2="1"><stop stop-color="#332a24"/><stop offset=".44" stop-color="#f1dfb6"/><stop offset=".75" stop-color="#958269"/><stop offset="1" stop-color="#40332b"/></linearGradient>
+ <pattern id="scar" width="24" height="27" patternUnits="userSpaceOnUse"><path d="M2 11L8 5 6 11 11 8M16 22L21 17 18 24Z" fill="#1b1618"/><path d="M3 14L10 10M14 26L21 21" stroke="#fff3cd" stroke-width="1.2"/></pattern>
+ <g id="boot"><path d="M-21 0H17L12 49 19 73 6 87-22 85-26 74-17 50-24 26Z" fill="url(#iron)"/><path d="M-24 34L-6 44 15 34 11 53-6 58-19 51ZM-25 73Q-6 53 17 73L8 84-19 83Z" fill="url(#pauldron)"/><path d="M-9 66L-4 83M-22 76L12 74" fill="none"/></g>
+ <g id="arm">
+  <path d="M35 63L68 72 65 103 52 120 51 153 29 165 14 140 17 108Z" fill="url(#pauldron)"/><path d="M26 95Q32 114 58 112L53 136 12 128 15 108Z" fill="#413633"/><path d="M17 113L49 126M23 105L52 119" stroke="#72695d"/>
+  <path d="M14 144L48 150 60 172 55 190 46 187 43 178 39 196 20 199 9 185Z" fill="url(#pauldron)"/><path d="M50 178L41 171 31 177 34 188 27 194M21 198L17 186" fill="none" stroke-width="4"/>
+  <path d="M9 126Q32 118 57 134L54 158Q32 148 6 160Z" fill="url(#iron)" stroke="#493d32"/><path d="M11 132L3 138 10 145M49 132L62 144 51 149" fill="url(#horn)"/><circle cx="20" cy="134" r="4" fill="url(#horn)"/><circle cx="43" cy="144" r="4" fill="url(#horn)"/>
+ </g>
+ <g id="pad"><path d="M23 67Q20 28 77 21L99 68 66 98 31 86Z" fill="url(#pauldron)"/><path d="M26 59L41 84 64 89 91 68 83 42 75 27 50 33Z" fill="url(#scar)" opacity=".46" stroke="none"/><path d="M22 64Q32 79 63 86L84 66 69 27 79 21 100 68 65 100 29 87Z" fill="url(#iron)"/><path d="M25 51L15 48 22 63M25 67L13 74 30 80" fill="url(#horn)"/><g fill="url(#horn)" stroke-width="1.5"><circle cx="35" cy="82" r="3.5"/><circle cx="60" cy="92" r="3.5"/><circle cx="84" cy="77" r="3.5"/><circle cx="81" cy="43" r="3.5"/></g></g>
+ <g id="tine"><path d="M102 38Q65 27 78 4Q52 19 73 38L97 56Z" fill="url(#horn)"/><path d="M70 26L77 22M76 40L85 31M87 47L95 36" fill="none" stroke="#594c3c"/></g>
+</defs>
+<g stroke="#181518" stroke-width="2.8" stroke-linejoin="round">
+ <g data-layer="left" data-pivot="86 143"><use xlink:href="#boot" transform="translate(86 143) rotate(13) scale(1 .86)"/></g>
+ <g data-layer="right" data-pivot="153 143"><use xlink:href="#boot" transform="translate(153 143) rotate(-9) scale(-1 1)"/></g>
+ <g data-layer="fistL" data-pivot="53 72"><use xlink:href="#arm"/></g>
+ <g data-layer="fistR" data-pivot="187 72"><use xlink:href="#arm" transform="translate(240 0) scale(-1 1)"/></g>
+ <g data-layer="breastplate" data-pivot="120 133">
+  <path d="M61 57L117 24 180 58 162 129 182 169 150 158 136 169 121 205 104 175 96 182 89 152 57 167 75 126Z" fill="url(#iron)"/>
+  <path d="M66 63L120 90 176 61 163 114 120 130 76 112Z" fill="url(#scar)" opacity=".54"/><path d="M72 62L120 94 167 63 155 86 120 106 83 88Z" fill="url(#pauldron)"/>
+  <path d="M72 116Q120 143 167 116L169 133Q119 158 71 133Z" fill="#523629"/><rect x="108" y="128" width="25" height="18" rx="4" fill="#302121" stroke="#c59e60" stroke-width="4"/><path d="M119 137H134" stroke="#dcc08a"/>
+  <use xlink:href="#pad"/><use xlink:href="#pad" transform="translate(240 0) scale(-1 1)"/>
+ </g>
+ <g data-layer="helm" data-pivot="120 76"><path d="M91 30L120 16 149 30 145 68 120 87 95 68Z" fill="url(#iron)"/><path d="M120 18L118 50 95 37 99 30Z" fill="url(#pauldron)"/><use xlink:href="#tine"/><use xlink:href="#tine" transform="translate(240 0) scale(-1 1)"/>
+  <path d="M99 43L118 54 117 63 100 55ZM141 43L122 54 123 63 140 55Z" fill="#100c0e"/><path d="M104 49L113 55M136 49L127 55" stroke="#ff6528" stroke-width="4"/><path d="M109 60V73M116 63V79M124 63V79M131 60V73" stroke="#0c0b0c" stroke-width="4"/>
+ </g>
+</g></svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="260" viewBox="0 0 200 260">
+<title>Ash Runner — cinderback</title>
+<metadata id="animation-config">{"anchor":[100,133],"scale":0.265}</metadata>
+<defs>
+ <linearGradient id="hide" x2=".94" y2=".22"><stop stop-color="#271d1a"/><stop offset=".24" stop-color="#85644c"/><stop offset=".45" stop-color="#a4825e"/><stop offset=".68" stop-color="#60432f"/><stop offset="1" stop-color="#211a19"/></linearGradient>
+ <radialGradient id="muscle" cx=".36" cy=".3" r=".75"><stop stop-color="#b18c66"/><stop offset=".48" stop-color="#71533c"/><stop offset="1" stop-color="#34241f"/></radialGradient>
+ <linearGradient id="flint"><stop stop-color="#181518"/><stop offset=".36" stop-color="#716257"/><stop offset=".5" stop-color="#ac9881"/><stop offset=".59" stop-color="#443937"/><stop offset="1" stop-color="#221e20"/></linearGradient>
+ <pattern id="fur" width="18" height="27" patternUnits="userSpaceOnUse"><path d="M1 2L8 13 6 4M9 10L15 25 15 13M3 16L5 26 8 22" fill="#291c19"/><path d="M9 3L13 9M1 13L4 19" stroke="#dfb689" stroke-width="1.6"/></pattern>
+ <g id="paw" fill="url(#flint)"><path d="M-13-3Q-25 5-18 23L-8 8-5 26 3 8 12 24 14 1Z"/><path d="M-18 6L-12-12 8-10 14 6 4 1-4 9-9 2Z" fill="url(#hide)"/></g>
+ <g id="rear"><path d="M9-4Q-14-28-35 5L-30 32-50 55-34 63-11 40 9 21Z" fill="url(#muscle)"/><path d="M-31 3L-37-11-23-1M-19 10L-25 26-15 38" fill="url(#flint)"/><use xlink:href="#paw" transform="translate(-43 59) rotate(26) scale(.78)"/></g>
+ <g id="front"><path d="M9-17Q-22-21-29 9L-48 67-32 74-13 28 5 17Z" fill="url(#hide)"/><path d="M-28 8Q-11 7-10 28L7 14 1-9Z" fill="url(#muscle)"/><path d="M-23 18L-34-5-12 9M-31 31L-41 14-24 25" fill="url(#flint)"/><path d="M-34 50L-25 39-24 25-20 34" stroke="#d9aa78" fill="none"/><use xlink:href="#paw" transform="translate(-42 73) rotate(9)"/></g>
+ <path id="spike" d="M-11 9L-8-9 0-30 11 8 0 17Z" fill="url(#flint)"/>
+</defs>
+<g stroke="#1b1415" stroke-width="2.5" stroke-linejoin="round">
+ <g data-layer="tail" data-pivot="105 78"><path d="M96 78Q151 91 169 54Q181 21 133 13Q94 3 69 23Q104 10 137 29Q175 57 107 61Z" fill="url(#hide)"/><path d="M117 73Q161 64 161 46Q159 26 131 20" fill="none" stroke="#bc936c" opacity=".57"/></g>
+ <g data-layer="hindL" data-pivot="84 83"><use xlink:href="#rear" transform="translate(84 83)"/></g>
+ <g data-layer="hindR" data-pivot="116 83"><use xlink:href="#rear" transform="translate(116 83) scale(-1 1)"/></g>
+ <g data-layer="back" data-pivot="100 127">
+  <path d="M100 55Q134 58 129 105L144 141 120 176 80 176 56 141 71 105Q67 59 100 55Z" fill="url(#muscle)"/>
+  <path d="M100 62L129 130 109 171 79 164 69 121Z" fill="url(#fur)" opacity=".6" stroke="none"/>
+  <path d="M81 72L66 57 73 96 64 88 67 119 85 141M119 73L133 57 127 98 137 87 131 121 113 141" fill="url(#hide)"/>
+  <use xlink:href="#spike" transform="translate(104 70) scale(.76)"/><use xlink:href="#spike" x="99" y="91"/><use xlink:href="#spike" x="97" y="113"/><use xlink:href="#spike" transform="translate(101 138) scale(1.2)"/>
+ </g>
+ <g data-layer="foreL" data-pivot="74 135"><use xlink:href="#front" transform="translate(74 135)"/></g>
+ <g data-layer="foreR" data-pivot="126 135"><use xlink:href="#front" transform="translate(126 135) scale(-1 1)"/></g>
+ <g data-layer="snout" data-pivot="100 152">
+  <path d="M70 148L60 122 82 142 86 116 99 148 114 119 115 143 140 126 128 158 137 153 124 182 100 221 71 177 59 153Z" fill="url(#flint)"/>
+  <path d="M80 168L120 168 109 222 100 232 89 222Z" fill="#1e1111"/>
+  <path d="M89 210L93 222 96 213 99 224 102 214 105 222 111 209" fill="#eadbbe" stroke="none"/>
+  <path d="M71 155L87 140 100 155 113 140 129 155 121 181 110 195 108 211 100 218 92 211 89 195 77 181Z" fill="url(#hide)"/>
+  <path d="M87 149L99 168 112 149 102 174 100 201 97 174Z" fill="#e0b78a" stroke="none"/>
+  <path d="M75 168L92 180 91 190 79 183ZM125 168L108 180 109 190 121 183Z" fill="#190f12"/>
+  <path d="M80 175L89 182M120 175L111 182" stroke="#ff4e27" stroke-width="5"/><path d="M83 177L88 181M117 177L112 181" stroke="#ffe28a"/>
+  <path d="M92 205Q100 210 108 205L100 216Z" fill="#271f1a"/>
+ </g>
+</g></svg>

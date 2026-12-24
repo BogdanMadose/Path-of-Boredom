@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="280" viewBox="0 0 200 280">
+<title>Wisp — the gilded veil</title>
+<metadata id="animation-config">{"anchor":[100,135],"scale":0.29}</metadata>
+<defs>
+ <linearGradient id="linen" x2=".94" y2=".31"><stop stop-color="#766047"/><stop offset=".19" stop-color="#ffeaba"/><stop offset=".38" stop-color="#cbb591"/><stop offset=".57" stop-color="#f7e4bd"/><stop offset=".78" stop-color="#9e8c72"/><stop offset="1" stop-color="#51473e"/></linearGradient>
+ <linearGradient id="mist" x2=".28" y2="1"><stop stop-color="#6d604f"/><stop offset=".39" stop-color="#c1ac8a"/><stop offset=".75" stop-color="#f1d79e" stop-opacity=".82"/><stop offset="1" stop-color="#ecdfc7" stop-opacity=".08"/></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#916335"/><stop offset=".22" stop-color="#fff3b4"/><stop offset=".46" stop-color="#b58040"/><stop offset=".73" stop-color="#fff7d2"/><stop offset="1" stop-color="#cea156"/></linearGradient>
+ <radialGradient id="ember"><stop stop-color="#fff"/><stop offset=".25" stop-color="#ffef9e"/><stop offset="1" stop-color="#f4a342" stop-opacity="0"/></radialGradient>
+ <g id="sleeve"><path d="M77 56L62 64 42 131 33 154 46 140Q51 157 36 181L48 174 43 200Q71 174 70 139L81 96Z" fill="url(#linen)"/><path d="M43 136Q58 105 71 137L63 176 60 154 53 178 54 146Z" fill="#6a594a"/><path d="M42 125Q56 108 70 128M65 78L56 111" stroke="#ffedbd" stroke-width="2" fill="none"/><path d="M49 145Q53 163 41 170M65 130Q72 150 56 191" stroke="#b9a380" fill="none"/></g>
+ <path id="arc" d="M10 135C10 94 190 94 190 135" fill="none"/>
+ <g id="band"><use xlink:href="#arc" stroke="#f7ce78" stroke-width="10" opacity=".21"/><use xlink:href="#arc" stroke="url(#gold)" stroke-width="4"/><use xlink:href="#arc" stroke="#fff7d4" stroke-width="6" stroke-dasharray="1.5 12"/><path d="M22 118L37 115 30 124 16 126ZM161 114L177 118 184 126 170 123Z" fill="#fff3c2"/></g>
+</defs>
+<g data-layer="haloBack" data-pivot="100 135"><use xlink:href="#band"/></g>
+<g stroke="#44362a" stroke-width="2" stroke-linejoin="round">
+ <g data-layer="mist" data-pivot="100 126"><path d="M75 105Q79 153 68 181L78 171Q73 212 92 228T99 273Q117 250 106 236L120 248Q108 223 128 206L117 211Q139 188 122 112Z" fill="url(#mist)" stroke="none"/><path d="M79 115L87 169 100 202Q86 222 103 241L99 224 120 178 104 193 110 116Z" fill="url(#linen)" opacity=".69" stroke="none"/><path d="M80 177Q80 204 95 211M125 174Q131 183 114 199T114 223M84 220Q72 231 97 242T98 263" fill="none" stroke="#e8cf99" opacity=".72"/></g>
+ <g data-layer="sleeveL" data-pivot="71 73"><use xlink:href="#sleeve"/></g>
+ <g data-layer="sleeveR" data-pivot="129 73"><use xlink:href="#sleeve" transform="translate(200 0) scale(-1 1)"/></g>
+ <g data-layer="veil" data-pivot="100 94">
+  <path d="M65 66L99 46 135 66 123 158 112 142 99 180 90 141 77 164Z" fill="url(#linen)" stroke="none"/>
+  <path d="M73 88L88 99 94 136 78 118M129 86L110 99 106 142 123 117" fill="#76604d" opacity=".64" stroke="none"/>
+  <path d="M56 77L80 43 119 43 144 77 112 96 100 88 89 96Z" fill="url(#linen)"/>
+  <path d="M74 52Q100 114 127 52M100 88V155" fill="none" stroke="#835625" stroke-width="3.5"/><path d="M74 52Q100 114 127 52M100 88V155" fill="none" stroke="#f4d384" stroke-dasharray="3 3"/>
+  <circle cx="100" cy="87" r="7" fill="#60472e" stroke="url(#gold)"/><path d="M100 79L103 86 109 87 102 90 100 98 97 90 91 87 97 85Z" fill="#fff0a5" stroke="none"/>
+  <path d="M100 8L112 16Q115 37 125 50L100 76 75 50Q84 37 87 17Z" fill="url(#linen)"/><path d="M82 47L100 25 118 47 100 74Z" fill="#19151a" stroke="#d1b687"/><path d="M88 45L100 35 111 45 100 60Z" fill="#241e20" stroke="none"/>
+  <g fill="url(#ember)" stroke="none"><circle cx="93" cy="42" r="6"/><circle cx="107" cy="42" r="6"/></g>
+ </g>
+</g>
+<g data-layer="haloFront" data-pivot="100 135"><use xlink:href="#band" transform="translate(0 270) scale(1 -1)"/><path d="M99 156L102 163 114 166 102 169 99 177 96 169 84 166 96 163Z" fill="#ffefb2"/></g>
+</svg>

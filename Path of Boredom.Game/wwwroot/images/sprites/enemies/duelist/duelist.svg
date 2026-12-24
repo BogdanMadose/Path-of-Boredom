@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Duelist — twin crescents</title>
+<metadata id="animation-config">{"anchor":[100,116],"scale":0.31}</metadata>
+<defs>
+ <linearGradient id="jade" x2=".92" y2=".36"><stop stop-color="#101e29"/><stop offset=".29" stop-color="#61999b"/><stop offset=".5" stop-color="#2f6469"/><stop offset=".86" stop-color="#182f37"/><stop offset="1" stop-color="#0d121b"/></linearGradient>
+ <linearGradient id="ivory"><stop stop-color="#736c62"/><stop offset=".35" stop-color="#fffff2"/><stop offset=".54" stop-color="#dad5bf"/><stop offset="1" stop-color="#605f61"/></linearGradient>
+ <linearGradient id="edge" x2=".35" y2="1"><stop stop-color="#a67947"/><stop offset=".24" stop-color="#ffebba"/><stop offset=".6" stop-color="#776044"/><stop offset="1" stop-color="#ceb37b"/></linearGradient>
+ <linearGradient id="frost" x2=".5" y2="1"><stop stop-color="#185960"/><stop offset=".35" stop-color="#56edf0"/><stop offset=".68" stop-color="#caffff"/><stop offset="1" stop-color="#19dce3"/></linearGradient>
+ <g id="leg"><path d="M-14 0L13 0 9 46 5 82 11 99 0 111-11 98-8 76-16 45Z" fill="#1a202a"/><path d="M-16 36L-4 24 12 37 3 55-12 49ZM-8 77L4 60 9 81 1 91ZM-9 89L1 83 10 96 0 108-10 98Z" fill="url(#jade)" stroke="#907b5d" stroke-width="1.6"/></g>
+ <g id="sword">
+  <path d="M71 53L55 62 40 91 36 118 46 123 60 94 80 71Z" fill="#1c242b"/>
+  <path d="M45 81L40 68 35 95 38 110 57 85 54 74Z" fill="url(#jade)"/><path d="M37 106L46 113 52 101M42 94L56 80" stroke="#b2a589" fill="none"/>
+  <path d="M38 119Q3 162 7 211Q16 164 46 124Z" fill="url(#frost)" stroke="#246575"/><path d="M39 124Q10 163 7 210" fill="none" stroke="#baffff" stroke-width="2"/>
+  <path d="M28 116L39 117 45 107 50 122 54 133 39 126 31 131Z" fill="url(#edge)"/><path d="M35 119L41 115 45 124 38 128Z" fill="#64faff"/>
+ </g>
+</defs>
+<g stroke="#0c141b" stroke-width="2.5" stroke-linejoin="round">
+ <g data-layer="cape" data-pivot="103 61"><path d="M78 52Q163 56 188 106L171 100 190 138 164 125 179 154 132 134 148 156 91 121Z" fill="#141927"/><path d="M114 67Q146 78 178 121L153 104 161 122Z" fill="#303443"/></g>
+ <g data-layer="left" data-pivot="84 121"><use xlink:href="#leg" transform="translate(84 121) rotate(20) scale(-1 .73)"/></g>
+ <g data-layer="right" data-pivot="113 120"><use xlink:href="#leg" transform="translate(113 120) rotate(-21)"/></g>
+ <g data-layer="bladeL" data-pivot="70 64"><use xlink:href="#sword" transform="translate(70 64) scale(1 .85) translate(-70 -64)"/></g>
+ <g data-layer="bladeR" data-pivot="130 64"><use xlink:href="#sword" transform="translate(200 0) scale(-1 1)"/></g>
+ <g data-layer="armor" data-pivot="100 112">
+  <path d="M65 61L97 39 138 62 117 107 146 146 112 129 102 173 85 128 53 142 80 104Z" fill="url(#jade)"/>
+  <path d="M80 90L99 101 124 87 115 114 82 113Z" fill="#151c24"/><path d="M77 105Q100 120 122 105M74 72L96 89 121 72" fill="none" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M86 114L107 117 103 170 96 181 88 171Z" fill="#202732" stroke="url(#edge)"/><path d="M96 102L108 112 96 125 84 112Z" fill="url(#edge)"/>
+  <path d="M54 63Q55 38 78 42L86 61 72 70ZM113 65Q139 32 153 73L132 78Z" fill="url(#jade)" stroke="url(#edge)"/>
+  <path d="M72 39Q97 26 126 47L114 73 96 84 76 64Z" fill="#121925"/><path d="M75 51Q94 81 121 53M84 69L99 75 114 65" fill="none" stroke="#35444b"/>
+  <path d="M96 7L114 25 110 49 99 62 82 47 78 27Z" fill="url(#ivory)"/>
+  <path d="M96 10L97 37 99 59 108 44 111 27Z" fill="#514e52" opacity=".6" stroke="none"/><path d="M81 30L94 38 96 47 86 41ZM113 30L103 39 102 47 110 40Z" fill="#65ffff" stroke-width="2"/>
+ </g>
+</g></svg>

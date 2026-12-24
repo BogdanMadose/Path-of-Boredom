@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 560" width="400" height="560">
+<title>Void Sorcerer — bearer of the violet star</title>
+<metadata id="animation-config">{"fps":60,"scale":0.17,"anchor":[200,345],"poses":{
+"walk":[{"leg-left":[-7,0,-6],"leg-right":[7,0,6],"cape":[-4],"cloth":[3],"weapon":[3],"offhand":[-5]},{"leg-left":[7,0,6],"leg-right":[-7,0,-6],"cape":[4],"cloth":[-3],"weapon":[-3],"offhand":[5]}],
+"attack":[{"weapon":[12,0,-9],"offhand":[-20],"root":[-3]},{"weapon":[-18,0,-14],"offhand":[-65,0,-8],"root":[4],"cape":[-7]}],
+"cast":[{"weapon":[8,0,-12],"offhand":[-30,0,-8],"head":[-4]},{"weapon":[-12,0,-23],"offhand":[-90,-8,-16],"cape":[-10],"cloth":[5],"root":[0,0,-5]}],
+"guard":[{},{"weapon":[-12,12,0],"offhand":[-60,-14,-8],"root":[-4,0,4]}],
+"dodge":[{},{"root":[14,0,6,1,0.86],"cape":[-24],"cloth":[-12],"leg-left":[-20],"leg-right":[18],"weapon":[-15]}],
+"flask":[{},{"offhand":[95,-24,-10],"flask":[90,-20,-15],"head":[-5],"weapon":[8]}],
+"hurt":[{},{"root":[-9,0,-4],"head":[8],"cape":[12]}],
+"death":[{},{"root":[78,0,20],"weapon":[-24],"offhand":[18],"head":[12]}]}}</metadata>
+<defs>
+<linearGradient id="robe" x2="1" y2=".4"><stop stop-color="#655775"/><stop offset=".16" stop-color="#292237"/><stop offset=".29" stop-color="#453850"/><stop offset=".5" stop-color="#12111b"/><stop offset=".74" stop-color="#352b48"/><stop offset=".84" stop-color="#514363"/><stop offset="1" stop-color="#14121e"/></linearGradient>
+<linearGradient id="silk" x2=".9" y2="1"><stop stop-color="#a18ab7"/><stop offset=".3" stop-color="#59416e"/><stop offset=".7" stop-color="#2b213c"/><stop offset="1" stop-color="#100e1a"/></linearGradient>
+<linearGradient id="plate" x2=".8" y2="1"><stop stop-color="#b5a2c6"/><stop offset=".25" stop-color="#6c5186"/><stop offset=".6" stop-color="#382c51"/><stop offset="1" stop-color="#171721"/></linearGradient>
+<linearGradient id="gold" x2="1" y2="1"><stop stop-color="#e1d3ac"/><stop offset=".3" stop-color="#9c8b65"/><stop offset=".66" stop-color="#443b31"/><stop offset="1" stop-color="#c6b28a"/></linearGradient>
+<linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#d9d3cb"/><stop offset=".45" stop-color="#999393"/><stop offset="1" stop-color="#45414f"/></linearGradient>
+<linearGradient id="wood" x2="1"><stop stop-color="#968990"/><stop offset=".25" stop-color="#39313d"/><stop offset=".65" stop-color="#16151d"/><stop offset="1" stop-color="#625560"/></linearGradient>
+<radialGradient id="orb"><stop stop-color="#f9ebff"/><stop offset=".2" stop-color="#dab5ff"/><stop offset=".55" stop-color="#9361d4"/><stop offset="1" stop-color="#38205d"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#d1a0ff" stop-opacity=".6"/><stop offset=".5" stop-color="#a56ee7" stop-opacity=".2"/><stop offset="1" stop-color="#9258e5" stop-opacity="0"/></radialGradient>
+<pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#292330"/><path d="m0 1 8 6M0 5 5 8M3 0 8 3" fill="none" stroke="#9b859c" stroke-width=".6" opacity=".4"/></pattern>
+<g id="crystal"><path d="M0-12 6 0 0 12-6 0Z" fill="#745296" stroke="#c6a9dc" stroke-width="1"/><path d="M0-9 2 0 0 9-3 0Z" fill="#ddc2ff" stroke="none"/></g>
+<g id="rivet"><circle r="2.5" fill="url(#gold)" stroke="#201c26" stroke-width=".8"/><circle cx="-.6" cy="-.7" r=".7" fill="#eee1bf" stroke="none"/></g>
+<g id="rune"><path d="m0-16 9 16-9 16L-9 0Zm0 6V10m-5-10H5" fill="none" stroke="#b396cb" stroke-width="1.3"/></g>
+</defs>
+<g stroke="#17141f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<g data-layer="cape" data-pivot="200 159">
+<path d="m149 145 50-16 54 19 24 56 13 102 28 110 24 57-21-9 5 27-22-17-1 35-20-19-6 34-21-22-6 33-24-24-14 29-19-21-24 13-9-24-21 17 2-31-26 13 8-38-25 16 15-48-25 13 19-64-18 17 22-108Z" fill="url(#robe)"/>
+<path d="m158 182-12 112-14 109 33-73 1 137 29-183 17 177 18-158 24 163-1-189 35 134-24-157-13-77" fill="none" stroke="#0d0e18" stroke-width="9" opacity=".7"/>
+<path d="m148 230-6 72m24-64 4 76m71-93 17 75m10 60 17 67m-51-28 11 82m-66-73-9 68" fill="none" stroke="#938099" stroke-width="1.3" opacity=".45"/>
+<path d="m135 344-6 19 10-7m140 43 7 22-10-8m-31 80 7 11 1-17m-92-47-5 19 10-5" fill="#0c0d16" stroke="none"/>
+</g>
+<g data-layer="leg-left" data-pivot="176 347"><path d="m155 329 42 5-6 99-12 63-31 9-9-39Z" fill="url(#weave)"/><path d="m151 459 31 3-4 35-23 23-25-3-3-14Z" fill="url(#wood)" stroke="url(#gold)"/><path d="m135 502 29-10 13 4m-28-25 27 7m-28 3 25 7" fill="none" stroke="#94818d" stroke-width="1.2"/><use xlink:href="#crystal" transform="translate(166 482) scale(.6)"/></g>
+<g data-layer="leg-right" data-pivot="225 347"><path d="m207 333 39-4 7 133 10 34-28 13-23-51Z" fill="url(#weave)"/><path d="m229 466 29-7 12 41 2 21-24 19-21-21Z" fill="url(#wood)" stroke="url(#gold)"/><path d="m236 511 27-7m-30-28 24 2m-22 8 24 1" fill="none" stroke="#94818d" stroke-width="1.2"/><use xlink:href="#crystal" transform="translate(246 491) scale(.7)"/></g>
+<g data-layer="cloth" data-pivot="200 300">
+<path d="m155 294 83 1 23 173-18-10-3 38-20-14-14 32-16-29-16 16-4-31-23 17 2-32-20 8Z" fill="url(#robe)"/>
+<path d="m176 303 43 1 13 175-23 29-27-30Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="1.5"/>
+<path d="m182 318 24 30-22 32 33 33-26 35 23 44m-4-173-23 30 28 31-26 33 31 36-16 28" fill="none" stroke="#b297c6" stroke-width="1.2"/>
+<use xlink:href="#rune" transform="translate(199 348) scale(.7)"/><use xlink:href="#rune" transform="translate(202 413)"/><use xlink:href="#crystal" transform="translate(207 477) scale(.8)"/>
+<path d="m153 323-8 96m89-89 16 90m-89-66-6 48m81 20 7 31" fill="none" stroke="#9b849e" stroke-width="1" opacity=".5"/>
+</g>
+<g data-layer="torso" data-pivot="200 269">
+<path d="m149 164 49-22 49 23 10 53-18 77-39 21-43-22-14-76Z" fill="url(#weave)"/>
+<path d="m158 180 38-19 42 17 4 55-16 48-27 21-32-21-15-52Z" fill="url(#robe)"/>
+<path d="m162 191 35 29 39-30m-76 25 39 29 37-28m-70 25 32 27 34-24m-59 21 24 24 29-25" fill="none" stroke="#978095" stroke-width="2"/>
+<path d="m160 173 70 119m6-115-72 109" stroke="#18141e" stroke-width="9"/><path d="m160 173 70 119m6-115-72 109" stroke="url(#gold)" stroke-width="1.4"/>
+<path d="m152 145 45 15 46-17 12 20-16 32-38 15-44-21-13-26Z" fill="url(#silk)"/>
+<path d="m152 157 45 23 47-24m-86 18 42 20 37-18" fill="none" stroke="#b199bd" stroke-width="2"/>
+<path d="m148 284 48 13 49-13 7 22-53 18-56-17Z" fill="#302732" stroke="url(#gold)"/>
+<path d="m199 283 16 23-16 24-19-24Z" fill="url(#gold)"/><path d="m198 292 10 14-10 16-11-16Z" fill="#6b408e" stroke="#cbb2ea"/><path d="m198 297 4 9-4 9-3-9Z" fill="#e5c4ff" stroke="none"/>
+<path d="m213 310q15 22 33 4m-30 9q13 29 35 3m-88-20-6 31m80-19 4 35m-12-29 1 46" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+<use xlink:href="#crystal" transform="translate(157 342) scale(.65)"/><use xlink:href="#crystal" transform="translate(242 361) scale(.65)"/><use xlink:href="#crystal" transform="translate(230 376) scale(.5)"/>
+<path d="m155 165 5 38m77-37-4 38" stroke="url(#gold)" stroke-width="1.4"/><use xlink:href="#crystal" transform="translate(160 209) scale(.6)"/><use xlink:href="#crystal" transform="translate(233 211) scale(.6)"/>
+</g>
+<g data-layer="weapon" data-pivot="147 182">
+<path d="m135 182-14 55-15 58 22 8 21-58 17-44Z" fill="url(#robe)"/>
+<path d="m122 230 24 9-10 39-24-5Z" fill="url(#weave)"/><path d="m115 242 26 9m-29 0 27 9m-29 1 26 8m-24 2 22 6" stroke="#a4979f" stroke-width="2.5"/>
+<path d="m139 146 20 6 5 35-20 17-12-13-9 18-7-28-12-14Z" fill="url(#plate)" stroke="url(#gold)"/><path d="m113 169 26 9 16-14m-27 35-5 18-4-10-7 12-1-26" fill="url(#silk)"/>
+<use xlink:href="#rivet" transform="translate(140 161)"/>
+<path d="M99 514 85 213 77 146 61 118 48 91 51 59 72 26 80 20 77 33 62 57 60 84 78 108 92 116 107 96 117 67 110 43 101 27 105 23 123 43 131 68 123 105 101 139 98 213 109 510Z" fill="url(#wood)"/>
+<path d="m77 33-18 32 1 21 22 35 7 31 7 154 8 198m15-454 5 20-9 36-18 26" fill="none" stroke="#a395a3" stroke-width="1.5"/>
+<path d="m68 110 34 22-18 14 17 13-13 17 15 13-13 18 14 17-14 17 14 17-12 18 13 16-13 17 14 20-13 17 14 20-12 18 13 18-11 20 13 19-11 17 12 22-9 16 11 20" fill="none" stroke="#17141c" stroke-width="9"/>
+<path d="m68 110 34 22-18 14 17 13-13 17 15 13-13 18 14 17-14 17 14 17-12 18 13 16-13 17 14 20-13 17 14 20-12 18 13 18-11 20 13 19-11 17 12 22-9 16 11 20" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<circle cx="89" cy="78" r="40" fill="url(#halo)" stroke="none"/><circle cx="89" cy="78" r="20" fill="url(#orb)" stroke="#cfacff" stroke-width="1.5"/>
+<path d="m81 63 12 6-7 8 12 10-12 5m-13-14 7 1 5 10m12-25-2 9 9 6" fill="none" stroke="#edcfff" stroke-width="1"/>
+<ellipse cx="89" cy="80" rx="48" ry="10" transform="rotate(-20 89 80)" fill="none" stroke="#c3a0cf" stroke-width="1.5"/>
+<path d="m55 110 3 25m64-42 9 19" stroke="url(#gold)" stroke-width="1"/><use xlink:href="#crystal" transform="translate(58 142) scale(.55)"/><use xlink:href="#crystal" transform="translate(132 118) scale(.4)"/>
+<path d="m108 285 13-3 7 10-3 19-8 5-7-7-10-4-1-7 10 1-8-7Z" fill="url(#skin)"/><path d="m107 293 13 5m-12 3 13 5m-10 2 9 4" fill="none" stroke="#655d6b" stroke-width="1.2"/>
+</g>
+<g data-layer="offhand" data-pivot="251 180">
+<path d="m239 180 23-1 19 54 5 56-23 15-8-57-21-44Z" fill="url(#robe)"/>
+<path d="m258 235 25-2 5 44-25 4Z" fill="url(#weave)"/><path d="m261 241 23 5m-22 4 23 5m-22 5 23 5m-22 4 22 4m-22 4 21 5" stroke="#a4979f" stroke-width="2.5"/>
+<path d="m235 145 17-9 14 25 29 8-18 21-26 7-20-20Z" fill="url(#plate)" stroke="url(#gold)"/>
+<path d="m237 164 17 17 31-9m-38 23 4 23 8-13 9 12 1-18 11 10-2-24" fill="url(#silk)" stroke="url(#gold)" stroke-width="1.2"/>
+<path d="m250 152 6 7-2 8-7-4Z" fill="#cbb3f4" stroke="none"/><use xlink:href="#rivet" transform="translate(240 168)"/><use xlink:href="#rivet" transform="translate(274 180)"/>
+<path d="m265 282 20-2 4 16-5 20-5 4-1-17-3 22-5 2-1-24-3 19-5-1 1-25-5 10-5-3 8-17Z" fill="url(#skin)"/><path d="m269 292 13-1m-13 7 13-2" stroke="#69606e" stroke-width="1"/>
+</g>
+<g data-layer="flask" data-pivot="274 302"><path d="m271 290 9-1 1 10 7 6-1 16-17 4-5-16 7-9Z" fill="#bca5d9"/><path d="m269 312 16-3-1 10-13 3Z" fill="#9a66ce"/><path d="m270 290 12-2" stroke="#bcab85" stroke-width="4"/></g>
+<g data-layer="head" data-pivot="200 154">
+<path d="m158 141 11-56 14-28 19-21 21 23 15 31 8 53-22 22-25-4-22 5Z" fill="url(#silk)" stroke="#87718e"/>
+<path d="m170 134 14-33 17-13 17 13 15 35-14 26-21 14-22-20Z" fill="#100e1a"/>
+<path d="m181 123 18-15 18 14 1 26-18 18-17-17Z" fill="url(#skin)"/>
+<path d="m184 127 11 2m9 0 11-3" stroke="#3b3048" stroke-width="4"/>
+<path d="m181 124 15 4-3 10-7-4Zm37 0-15 4 3 10 7-4Z" fill="#302337" stroke="none"/>
+<path d="m185 130 9 1m11 0 9-2" stroke="#eacaff" stroke-width="2.7"/>
+<path d="M168 132l12-27 20-16 20 16 12 27-18-21-14-7-14 7Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="1.4"/>
+<path d="M200 80l5 14-5 10-5-10Z" fill="url(#orb)" stroke="url(#gold)" stroke-width="1.6"/>
+<path d="m199 132-3 12 7 1m-13 7 13 1m-16-18 3 8m20-8-3 8" fill="none" stroke="#5d5364" stroke-width="1.1"/>
+<path d="m173 100-6 39 15 20m45-57 8 35-17 24m-17-113-4 25-12 20m31-19 10 26" fill="none" stroke="#b096bd" stroke-width="1.2" opacity=".65"/>
+<path d="m177 146 23 25 23-25-11 27-13 9-17-14Z" fill="url(#robe)"/>
+<path d="m181 157 18 17 17-12" fill="none" stroke="#98849f" stroke-width="1.4"/>
+</g>
+</g></svg>

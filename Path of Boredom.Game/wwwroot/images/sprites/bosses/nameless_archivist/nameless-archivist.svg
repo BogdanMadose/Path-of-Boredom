@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="360" viewBox="0 0 480 360">
+  <title>The Nameless Archivist — author of the final page</title>
+  <metadata id="animation-config">
+  {"fps":60,"scale":0.265,"anchor":[240,178],
+   "drift":{"root":[0,0,7,0],"leafL":[1.8,0,0,0],"leafR":[-1.8,0,0,0.4],"rags":[3,0,2,2],"star":[6,0,5,3],"seal":[0,0,4,2],"pendants":[3,0,2,1]},
+   "poses":{"idle":{},"attacks":["edict","folio","tempest"],
+    "walkA":{"root":[-3,0,0],"rags":[7,0,0],"pendants":[-6,0,0]},"walkB":{"root":[3,0,0],"rags":[-7,0,0],"pendants":[6,0,0]},
+    "edictWindup":{"leafL":[15,0,0,0.6,1],"leafR":[-15,0,0,0.6,1],"seal":[0,0,-44],"star":[-25,0,-15]},
+    "edictImpact":{"leafL":[-7,0,0,1.07,1],"leafR":[7,0,0,1.07,1],"seal":[0,0,17],"star":[25,0,22],"rags":[0,0,18]},
+    "folioWindup":{"root":[-6,0,-5],"leafR":[-20,0,0,0.18,1],"leafL":[-5,0,0],"back":[-14,0,0],"front":[-14,0,0],"star":[-30,-42,0]},
+    "folioImpact":{"root":[7,0,5],"leafL":[18,0,0,0.24,1],"leafR":[6,0,0],"back":[17,0,0],"front":[17,0,0],"star":[30,42,0]},
+    "tempestWindup":{"front":[10,0,0,0.76,0.72],"back":[10,0,0,0.76,0.72],"star":[-45,0,33],"pendants":[9,0,-19],"seal":[0,0,-22]},
+    "tempestImpact":{"front":[-9,0,0,1.09,1.22],"back":[-9,0,0,1.09,1.22],"star":[45,0,-23],"pendants":[-9,0,20],"seal":[0,0,18]}
+  }}</metadata>
+  <defs>
+    <linearGradient id="gilt" x2=".72" y2="1"><stop stop-color="#fff0c2"/><stop offset=".2" stop-color="#a17b4f"/><stop offset=".43" stop-color="#513647"/><stop offset=".63" stop-color="#e1bd7b"/><stop offset="1" stop-color="#412c39"/></linearGradient>
+    <linearGradient id="skin"><stop stop-color="#897053"/><stop offset=".18" stop-color="#e6c89d"/><stop offset=".5" stop-color="#f2ddba"/><stop offset=".84" stop-color="#c6a77f"/><stop offset="1" stop-color="#624438"/></linearGradient>
+    <linearGradient id="silk"><stop stop-color="#100e20"/><stop offset=".27" stop-color="#5e427e"/><stop offset=".44" stop-color="#211a35"/><stop offset=".72" stop-color="#422659"/><stop offset="1" stop-color="#140e23"/></linearGradient>
+    <linearGradient id="arc"><stop stop-color="#734191"/><stop offset=".16" stop-color="#eac2ff"/><stop offset=".36" stop-color="#8454be"/><stop offset=".61" stop-color="#f4dfff"/><stop offset=".84" stop-color="#bf84fe"/><stop offset="1" stop-color="#482261"/></linearGradient>
+    <radialGradient id="soul"><stop stop-color="white"/><stop offset=".28" stop-color="#e8bbff"/><stop offset=".65" stop-color="#9654de"/><stop offset="1" stop-color="#2a144c"/></radialGradient>
+    <pattern id="script" width="56" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(17)">
+      <path d="M0 4h4l2-3 2 4h6l2-2 3 1h8m4 1h7l1-4 2 3h8l2-2 2 3h3M0 10h7l3-3 2 4h3m4-1h7l2 2 2-4 2 2h13m3 0h8M0 15h15m3 0h10l3-2 1 3h6m2-1h10l2-2 1 2h3" fill="none" stroke="#563a2c" stroke-width="1.15"/>
+    </pattern>
+    <g id="jewel" stroke="url(#gilt)" stroke-width="2.4">
+      <path d="M0-28Q3-10 23-8L14 1 19 13Q3 12 0 31Q-3 12-19 13L-14 1-23-8Q-3-10 0-28Z" fill="url(#silk)"/>
+      <path d="M0-15L12 0 0 17-12 0Z" fill="url(#soul)"/><path d="M0-11L2-2 9 0 2 2 0 12-2 2-9 0-2-2Z" fill="#fef0ff" stroke="none"/>
+    </g>
+    <g id="trail"><path d="M0 0Q-3 50-55 112L-25 92-42 141-10 111Q-26 153-3 177Q-19 128 26 97L14 100 42 28Z" fill="url(#silk)" stroke="#211729" stroke-width="2"/><path d="M8 21L-7 79 14 53-18 111" fill="none" stroke="#9062ae" stroke-width="2"/></g>
+    <g id="cover">
+      <path d="M239 123Q198 79 112 74L83 218 162 236 225 283 245 261Z" fill="url(#silk)" stroke="url(#gilt)" stroke-width="5"/>
+      <path d="M109 115Q95 145 63 157L93 155 92 179 120 148M91 196L113 178 128 213 107 204 90 216Z" fill="url(#silk)" stroke="url(#gilt)" stroke-width="3"/>
+      <path d="M112 94L109 128 128 117M115 219L187 238 218 268M141 210Q143 246 172 229T205 267" fill="none" stroke="url(#gilt)" stroke-width="3"/>
+      <path d="M240 119Q201 82 131 66L109 211Q211 203 240 236Z" fill="#533d39" stroke="#1a1221" stroke-width="4"/>
+      <path d="M126 104L114 206Q192 197 236 226M130 97L120 201Q191 188 236 220M133 78L125 195Q198 181 237 218M141 75L131 188Q199 173 236 212" stroke="#bb986d" stroke-width="2" fill="none"/>
+    </g>
+    <g id="leaf">
+      <path d="M240 115Q220 80 149 51L145 86 139 90 142 96 133 174Q209 181 240 223Z" fill="url(#skin)" stroke="#51382d" stroke-width="2.7"/>
+      <path d="M151 67Q218 92 233 119L234 194Q201 169 144 161Z" fill="url(#script)" opacity=".85"/>
+      <path d="M155 66L143 162Q200 168 233 201M149 172Q208 184 238 216" fill="none" stroke="#876545" stroke-width="1.5"/>
+      <path d="M240 115L227 144 225 191 240 223Z" fill="#49312e" opacity=".48"/>
+    </g>
+    <g id="rose" stroke="#694531" stroke-width="1.5" fill="none"><circle r="25" fill="#e8cda5"/><circle r="20"/><path d="M0-34L5-6 24-23 7-3 32 0 7 4 24 23 4 6 0 34-5 6-23 23-7 3-33 0-7-4-23-23-5-6Z"/><circle r="5" fill="#64423b"/></g>
+    <g id="halo" stroke-linecap="round" fill="none">
+      <path d="M39 161C49 95 139 46 240 46S430 95 441 161" stroke="#251538" stroke-width="10"/>
+      <path d="M39 161C49 95 139 46 240 46S430 95 441 161" stroke="url(#arc)" stroke-width="5"/>
+      <path d="M39 161C49 95 139 46 240 46S430 95 441 161" stroke="#f1d6ff" stroke-width="9" stroke-dasharray="1 18"/>
+      <path d="M22 147L48 106 69 102 97 73 133 64M350 62L386 78 395 97 424 103 464 154" stroke="#a576cf" stroke-width="2"/>
+      <use xlink:href="#jewel" transform="translate(44 118) rotate(-56) scale(.66)"/><use xlink:href="#jewel" transform="translate(436 118) rotate(56) scale(.66)"/>
+    </g>
+  </defs>
+  <g data-layer="back" data-pivot="240 164"><use xlink:href="#halo"/></g>
+  <g data-layer="rags" data-pivot="240 177"><use xlink:href="#trail" transform="translate(96 170)"/><use xlink:href="#trail" transform="translate(384 170) scale(-1 1)"/></g>
+  <g data-layer="pendants" data-pivot="240 220">
+    <path d="M166 218V299M314 218V299M119 211V251M361 211V251" stroke="url(#gilt)" stroke-width="3" stroke-dasharray="4 1"/>
+    <use xlink:href="#jewel" transform="translate(166 299) scale(.63)"/><use xlink:href="#jewel" transform="translate(314 299) scale(.63)"/><use xlink:href="#jewel" transform="translate(119 251) scale(.4)"/><use xlink:href="#jewel" transform="translate(361 251) scale(.4)"/>
+  </g>
+  <g data-layer="binding" data-pivot="240 220"><use xlink:href="#cover"/><use xlink:href="#cover" transform="translate(480 0) scale(-1 1)"/></g>
+  <g data-layer="leafL" data-pivot="240 220"><use xlink:href="#leaf"/><use xlink:href="#rose" transform="translate(169 96) scale(.43)"/></g>
+  <g data-layer="leafR" data-pivot="240 220"><use xlink:href="#leaf" transform="translate(480 0) scale(-1 1)"/><use xlink:href="#rose" transform="translate(298 112) rotate(12)"/></g>
+  <g data-layer="seal" data-pivot="240 165"><use xlink:href="#jewel" transform="translate(240 165) scale(1 1.33)"/></g>
+  <g data-layer="front" data-pivot="240 164"><use xlink:href="#halo" transform="translate(0 328) scale(1 -1)"/></g>
+  <g data-layer="clasp" data-pivot="240 241"><use xlink:href="#jewel" transform="translate(240 277) scale(1.9 2.18)"/></g>
+  <g data-layer="star" data-pivot="240 46"><use xlink:href="#jewel" transform="translate(240 46)"/></g>
+</svg>

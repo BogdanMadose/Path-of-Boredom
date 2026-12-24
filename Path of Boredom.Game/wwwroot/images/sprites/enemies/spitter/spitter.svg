@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="200" viewBox="0 0 240 200">
+<title>Spitter — mire toad</title>
+<metadata id="animation-config">{"anchor":[120,106],"scale":0.285}</metadata>
+<defs>
+ <radialGradient id="hide" cx=".42" cy=".24" r=".73"><stop stop-color="#ccbf77"/><stop offset=".37" stop-color="#858848"/><stop offset=".72" stop-color="#4c522b"/><stop offset="1" stop-color="#202717"/></radialGradient>
+ <radialGradient id="belly" cx=".42" cy=".45" r=".55"><stop stop-color="#d8bc7e"/><stop offset=".66" stop-color="#836f48"/><stop offset="1" stop-color="#35341d"/></radialGradient>
+ <linearGradient id="eye"><stop stop-color="#706328"/><stop offset=".45" stop-color="#fff8a2"/><stop offset="1" stop-color="#958237"/></linearGradient>
+ <pattern id="warts" width="24" height="23" patternUnits="userSpaceOnUse"><circle cx="8" cy="9" r="5" fill="url(#hide)"/><circle cx="6" cy="7" r="1.5" fill="#f0e297"/><circle cx="19" cy="17" r="3" fill="url(#hide)"/><path d="M2 20L5 17M17 4L19 7" stroke="#4b4c27" stroke-width="2"/></pattern>
+ <g id="limbs" fill="url(#hide)" stroke="#232716" stroke-width="3">
+  <path d="M77 79Q43 61 22 92Q6 113 33 116L22 128 4 137 30 132 11 150 40 133 34 150 58 117Z"/>
+  <path d="M77 92Q45 106 50 132L44 158 20 175 48 166 38 192 57 170 62 187 64 162 83 169 64 151 71 127 91 117Z"/>
+  <path d="M50 120Q53 107 75 97L63 127 53 147Z" fill="url(#warts)" stroke="none"/>
+ </g>
+ <g id="stalk"><path d="M-7 0Q-6-24-16-45L4-50Q1-27 18-4Z" fill="url(#hide)"/><circle cx="-6" cy="-47" r="16" fill="url(#hide)"/><circle cx="-7" cy="-46" r="10" fill="url(#eye)"/><path d="M-7-55Q0-44-7-37Q-14-45-7-55Z" fill="#17140f"/><circle cx="-10" cy="-50" r="2.6" fill="white" stroke="none"/></g>
+</defs>
+<g stroke="#241f14" stroke-width="2.5" stroke-linejoin="round">
+ <g data-layer="left" data-pivot="76 95"><use xlink:href="#limbs"/></g>
+ <g data-layer="right" data-pivot="164 95"><use xlink:href="#limbs" transform="translate(240 0) scale(-1 1)"/></g>
+ <g data-layer="hide" data-pivot="120 106">
+  <path d="M61 109Q58 41 118 35Q182 36 181 111Q159 158 121 158Q81 158 61 109Z" fill="url(#hide)"/>
+  <path d="M65 99Q69 39 119 38Q169 40 177 107L122 87Z" fill="url(#warts)" stroke="none"/>
+  <path d="M66 106Q87 68 123 81Q157 81 175 112L159 136H82Z" fill="#200f1a" stroke="#a29a56" stroke-width="5"/>
+  <path d="M76 98L84 91 85 102 89 87 95 99 100 84 105 94 110 82 115 96 120 82 125 95 131 83 136 98 141 87 147 101 150 91 156 105 160 99 165 111Q123 68 76 98Z" fill="#f1d9a0" stroke="none"/>
+  <path d="M96 126Q119 99 147 128Z" fill="#9c5c62"/><path d="M109 73L115 77M131 73L125 77" stroke-width="4"/>
+ </g>
+ <g data-layer="eyes" data-pivot="120 66"><use xlink:href="#stalk" transform="translate(91 68)"/><use xlink:href="#stalk" transform="translate(149 68) scale(-1 1)"/></g>
+ <g data-layer="jaw" data-pivot="120 110">
+  <path d="M65 104L79 105 84 97 89 110 95 101 100 109 107 99 112 111 118 103 125 111 131 101 138 111 143 103 149 113 155 105 161 115 173 109 157 128 85 124Z" fill="#dbc390"/>
+  <path d="M63 104Q121 99 176 111Q167 160 118 161Q77 158 63 104Z" fill="url(#belly)"/>
+  <path d="M63 103Q111 94 176 110L169 123 164 139 159 118 145 115 142 128 138 114 90 112 81 125 78 111 72 137Z" fill="url(#hide)"/><path d="M84 132Q124 149 154 133M99 145Q123 154 142 144" stroke="#59452e" fill="none" opacity=".65"/>
+ </g>
+</g></svg>

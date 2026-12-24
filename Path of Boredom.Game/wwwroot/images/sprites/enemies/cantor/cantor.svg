@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Cantor — keeper of the verdant hymn</title>
+<metadata id="animation-config">{"anchor":[100,112],"scale":0.32}</metadata>
+<defs>
+ <linearGradient id="veil"><stop stop-color="#130f20"/><stop offset=".19" stop-color="#514165"/><stop offset=".41" stop-color="#251e36"/><stop offset=".57" stop-color="#100f1b"/><stop offset=".83" stop-color="#423456"/><stop offset="1" stop-color="#191524"/></linearGradient>
+ <linearGradient id="stole"><stop stop-color="#23312c"/><stop offset=".36" stop-color="#557258"/><stop offset=".6" stop-color="#324c40"/><stop offset="1" stop-color="#182020"/></linearGradient>
+ <linearGradient id="bronze" x2="1" y2=".73"><stop stop-color="#ddcea0"/><stop offset=".45" stop-color="#564a43"/><stop offset=".71" stop-color="#aca387"/><stop offset="1" stop-color="#373438"/></linearGradient>
+ <radialGradient id="soul"><stop stop-color="#f6fff2"/><stop offset=".47" stop-color="#abffbd"/><stop offset="1" stop-color="#47ae80"/></radialGradient>
+ <radialGradient id="aura"><stop stop-color="#82ffae" stop-opacity=".9"/><stop offset="1" stop-color="#69ffb1" stop-opacity="0"/></radialGradient>
+ <g id="sleeve">
+  <path d="M78 44L51 53 37 68 22 73 32 86 36 155 44 132 47 142 54 103 70 86Z" fill="url(#veil)"/>
+  <path d="M34 81L51 71 42 98 43 117M53 67L73 55 61 86" fill="#635178" opacity=".65"/>
+  <path d="M24 69L30 65 39 84 31 89Z" fill="url(#bronze)"/>
+  <circle cx="19" cy="78" r="24" fill="url(#aura)" stroke="none"/>
+  <path d="M30 73L20 67 14 58 10 60 15 72 3 78 3 82 13 80 6 88 10 90 18 84 15 93 20 92 23 84 28 88 32 81Z" fill="url(#soul)" stroke="#346c55" stroke-width="1.5"/>
+  <path d="M13 77Q23 72 26 80" fill="none" stroke="#efffe1"/>
+ </g>
+ <g id="clasp"><path d="M0-17L6-5 14 0 6 6 0 18-6 6-14 0-6-5Z" fill="#212323" stroke="url(#bronze)"/><path d="M0-9L5 0 0 9-5 0Z" fill="url(#soul)"/></g>
+</defs>
+<g stroke="#100f19" stroke-width="2.4" stroke-linejoin="round">
+ <g data-layer="cape" data-pivot="100 78"><path d="M71 57Q76 152 30 182L52 173 38 206 63 189 67 227 86 208 94 235 102 213 118 230 113 206 140 222 134 189 163 211 151 181 171 192Q127 122 129 57Z" fill="url(#veil)"/>
+  <path d="M75 93L60 148 43 180 61 167 48 220 70 194ZM124 84L138 144 154 180 142 169 153 222 131 190Z" fill="url(#stole)"/>
+ </g>
+ <g data-layer="palmL" data-pivot="72 55"><use xlink:href="#sleeve"/></g>
+ <g data-layer="palmR" data-pivot="128 55"><use xlink:href="#sleeve" transform="translate(200 0) scale(-1 1)"/></g>
+ <g data-layer="vestment" data-pivot="100 67">
+  <path d="M68 59L99 76 132 59 123 148 134 199 114 184 100 220 85 189 62 208 77 143Z" fill="url(#veil)"/>
+  <path d="M82 63L100 72 117 63 111 185 100 208 88 184Z" fill="url(#stole)" stroke="url(#bronze)"/>
+  <path d="M99 99L108 131 94 155 104 173 100 193 94 174 106 154 92 131ZM74 75L81 139 68 168M125 75L118 135 129 163" fill="none" stroke="url(#bronze)"/>
+  <use xlink:href="#clasp" x="100" y="94"/><use xlink:href="#clasp" transform="translate(100 173) scale(.65)"/>
+ </g>
+ <g data-layer="hood" data-pivot="100 62">
+  <path d="M47 44L61 45 58 26 75 47 100 55 125 47 143 26 139 45 153 44 125 65 100 79 72 64Z" fill="url(#bronze)"/>
+  <path d="M100 5Q79 16 77 40L62 39 75 58 99 73 128 57 139 37 122 40Q118 16 100 5Z" fill="url(#veil)"/>
+  <path d="M81 46L100 24 119 46 101 61Z" fill="#060910" stroke="#686757"/>
+  <path d="M87 36L97 39 95 44 89 43ZM113 36L103 39 105 44 111 43Z" fill="url(#soul)" stroke="none"/>
+  <path d="M68 56L99 70 133 54" fill="none" stroke="#8a9171" stroke-width="3"/>
+  <circle cx="72" cy="57" r="5" fill="url(#bronze)"/><circle cx="128" cy="57" r="5" fill="url(#bronze)"/>
+ </g>
+</g></svg>

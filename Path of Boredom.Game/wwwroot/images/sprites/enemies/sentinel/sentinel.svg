@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Sentinel — watch of the iron cross</title>
+<metadata id="animation-config">{"anchor":[100,122],"scale":0.385}</metadata>
+<defs>
+ <linearGradient id="plate" x2=".9" y2=".36"><stop stop-color="#231c2a"/><stop offset=".27" stop-color="#a2979f"/><stop offset=".47" stop-color="#574754"/><stop offset=".81" stop-color="#312837"/><stop offset="1" stop-color="#130f1b"/></linearGradient>
+ <linearGradient id="edge" x2=".65" y2="1"><stop stop-color="#ffefcf"/><stop offset=".35" stop-color="#967f71"/><stop offset=".6" stop-color="#554744"/><stop offset=".86" stop-color="#d9c4a4"/><stop offset="1" stop-color="#625252"/></linearGradient>
+ <radialGradient id="dome" cx=".38" cy=".22" r=".75"><stop stop-color="#d0bcc1"/><stop offset=".34" stop-color="#796670"/><stop offset="1" stop-color="#231c2a"/></radialGradient>
+ <pattern id="mail" width="7" height="6" patternUnits="userSpaceOnUse"><rect width="7" height="6" fill="#221f28"/><path d="M0 0Q3 8 7 0" stroke="#6a5860" fill="none"/></pattern>
+ <g id="leg" fill="url(#plate)"><path d="M-13 0H13L8 78 12 96-4 89-10 62Z"/><path d="M-13 39L0 28 11 40 1 53-10 49ZM-9 70L8 64 12 84-4 81Z" stroke="url(#edge)"/></g>
+</defs>
+<g stroke="#120f19" stroke-width="2.5" stroke-linejoin="round">
+ <g data-layer="cape" data-pivot="100 85"><path d="M70 81L128 68 179 151 188 205 170 180 174 209 148 187 147 219 113 184 100 207 61 174 45 201 51 159Z" fill="url(#plate)"/><path d="M69 97L53 179 76 151M113 98L156 190 135 111" fill="#211a28"/></g>
+ <g data-layer="left" data-pivot="85 133"><use xlink:href="#leg" transform="translate(85 133) rotate(14) scale(-1 .93)"/></g>
+ <g data-layer="right" data-pivot="117 133"><use xlink:href="#leg" transform="translate(117 133) rotate(-7)"/></g>
+ <g data-layer="armor" data-pivot="100 123">
+  <path d="M65 75L122 61 148 100 129 144 65 144 73 104 49 145 36 140Z" fill="url(#mail)"/>
+  <path d="M65 71L102 56 137 72 124 118 139 150 102 140 65 148 76 116Z" fill="url(#plate)"/>
+  <path d="M68 84L97 99 128 82 119 116 99 129 77 114Z" fill="url(#dome)" stroke="url(#edge)"/>
+  <path d="M78 124L101 136 119 126 109 202 104 188 96 206 91 188 81 198Z" fill="url(#plate)"/><path d="M87 138L95 181 111 138 99 148Z" fill="none" stroke="#847064"/>
+  <path d="M50 89Q51 58 81 65L89 83 80 79 72 94 64 88 59 96ZM114 77L121 61Q150 62 151 92L137 86 129 94Z" fill="url(#dome)" stroke="url(#edge)"/>
+  <path d="M100 47Q90 13 73 35L55 42Q82 47 87 33L98 55Z" fill="#873046"/><path d="M97 34Q81 19 71 38" stroke="#d2646a" fill="none"/>
+  <path d="M81 58Q80 37 99 35Q118 37 118 57L111 76 98 84 86 75Z" fill="url(#plate)" stroke="url(#edge)"/>
+  <path d="M81 55L99 64 118 55 104 67 99 83 94 67Z" fill="#0e0a10"/><path d="M85 58L99 64 114 58M99 64V76" stroke="#ffbe65" fill="none"/><path d="M99 33V61M86 51L98 54 112 51" fill="none" stroke="#c2ac96"/>
+ </g>
+ <g data-layer="halberd" data-pivot="40 138">
+  <path d="M31 20L50 222" stroke="#0b0910" stroke-width="8"/><path d="M31 20L50 222" stroke="url(#edge)" stroke-width="4"/>
+  <path d="M29 4L37 26 30 34 26 24ZM36 51Q18 61 15 31Q-4 66 28 103Q13 69 40 64L52 54 42 57Z" fill="url(#edge)"/><path d="M14 44Q8 63 19 82L22 57Z" fill="#493d44" stroke="none"/>
+  <path d="M26 49H40V57H26ZM32 129L46 128 51 139 43 149 32 144ZM45 213H56L51 230Z" fill="url(#plate)" stroke="url(#edge)"/>
+ </g>
+ <g data-layer="shield" data-pivot="137 123"><path d="M113 108L149 82 181 94Q194 156 156 205Q122 182 113 108Z" fill="url(#edge)"/><path d="M120 111L149 90 176 100Q184 154 155 194Q129 174 120 111Z" fill="url(#plate)"/>
+  <path d="M146 90L151 86 156 124 178 119 176 128 156 134 157 180 153 189 149 135 127 139 125 131 148 126Z" fill="url(#edge)" stroke="#46363a" stroke-width="1.5"/>
+  <path d="M152 119L160 128 152 137 145 129Z" fill="#ede0bb"/><path d="M123 113L141 99M164 165L173 132" stroke="#e4d6ca" opacity=".65" fill="none" stroke-width="1.3"/>
+ </g>
+</g></svg>

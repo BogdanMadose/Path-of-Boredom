@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="560" viewBox="0 0 480 560">
+  <title>The Unmaking — the hunger beyond the bell</title>
+  <metadata id="animation-config">
+  {"fps":60,"anchor":[240,280],"scale":0.265,
+   "drift":{"root":[0,0,4,0],"north":[4,0,-8,0],"ne":[5,6,-6,0.79],"east":[5,8,0,1.57],"se":[5,6,6,2.36],"south":[4,0,8,3.14],"sw":[5,-6,6,3.93],"west":[5,-8,0,4.71],"nw":[5,-6,-6,5.5],"iris":[0,4,6,1.6],"web":[3,0,0,1]},
+   "poses":{"idle":{},"attacks":["gaze","rend","collapse"],
+    "walkA":{"web":[-6,0,0],"iris":[0,-8,0],"shell":[3,0,0]},"walkB":{"web":[6,0,0],"iris":[0,8,0],"shell":[-3,0,0]},
+    "gazeWindup":{"iris":[0,0,-33],"north":[0,0,28],"south":[0,0,-30],"ne":[-30,-22,0],"nw":[30,22,0],"sw":[-20,18,0],"se":[20,-18,0]},
+    "gazeImpact":{"iris":[0,0,32],"north":[0,0,-18],"south":[0,0,24],"east":[-35,18,-20],"west":[35,-18,-20],"se":[-22,12,24],"sw":[22,-12,24]},
+    "rendWindup":{"root":[-16,0,0],"shell":[16,0,0],"north":[30,24,0],"east":[30,0,24],"south":[30,-24,0],"west":[30,0,-24],"iris":[16,-12,0]},
+    "rendImpact":{"root":[18,0,0],"shell":[-18,0,0],"ne":[-55,-18,-14],"se":[-55,14,-18],"sw":[-55,18,14],"nw":[-55,-14,18],"iris":[-18,12,0]},
+    "collapseWindup":{"north":[-24,0,45],"ne":[-24,-32,32],"east":[-24,-42,0],"se":[-24,-32,-32],"south":[-24,0,-45],"sw":[-24,32,-32],"west":[-24,42,0],"nw":[-24,32,32],"web":[-15,0,0]},
+    "collapseImpact":{"north":[11,0,-32],"ne":[11,26,-26],"east":[11,30,0],"se":[11,26,26],"south":[11,0,32],"sw":[11,-26,26],"west":[11,-30,0],"nw":[11,-26,-26],"web":[11,0,0]}
+  }}</metadata>
+  <defs>
+    <linearGradient id="obsidian" x2=".85" y2=".32"><stop stop-color="#c2b8d5"/><stop offset=".17" stop-color="#726382"/><stop offset=".35" stop-color="#36263f"/><stop offset=".56" stop-color="#171122"/><stop offset=".83" stop-color="#483454"/><stop offset="1" stop-color="#130f1f"/></linearGradient>
+    <linearGradient id="vein" x2=".4" y2="1"><stop stop-color="#32213f"/><stop offset=".3" stop-color="#f18bea"/><stop offset=".48" stop-color="#8f39af"/><stop offset=".72" stop-color="#562566"/><stop offset="1" stop-color="#f974d1"/></linearGradient>
+    <radialGradient id="void"><stop stop-color="#120623"/><stop offset=".6" stop-color="#030112"/><stop offset=".85" stop-color="#18072a"/><stop offset=".94" stop-color="#42104d"/><stop offset="1" stop-color="#b33eaa"/></radialGradient>
+    <radialGradient id="nova"><stop stop-color="#fff"/><stop offset=".13" stop-color="#ffdfff"/><stop offset=".32" stop-color="#da67f1"/><stop offset=".62" stop-color="#8c23be" stop-opacity=".56"/><stop offset="1" stop-color="#591380" stop-opacity="0"/></radialGradient>
+    <pattern id="clefts" width="31" height="39" patternUnits="userSpaceOnUse"><path d="M0 4L10 19 19 13 31 4 21 32 10 19 5 39Z" fill="#080312" opacity=".52"/><path d="M0 4L10 19 5 39M10 19L19 13 21 32" stroke="#c09dc5" stroke-width=".9" opacity=".48" fill="none"/></pattern>
+    <g id="thorn">
+      <path d="M0-79L13-31 30-7 19 20 26 16 8 44 0 69-17 28-31 9-22 11-28-12-13-34Z" fill="url(#obsidian)" stroke="#0b0613" stroke-width="3"/>
+      <path d="M0-79L4-21 22 3 0 56-6 20-23-6Z" fill="url(#clefts)"/>
+      <path d="M0-73L-14-17-25-8-10-33ZM-21 2L-8 19 0 60-14 23Z" fill="#ae9dbb" opacity=".65"/>
+      <path d="M-28-3Q-48 19-30 36L-36 18-27 11M26-12L39 13 30 20 25 40 25 15Z" fill="url(#obsidian)"/>
+      <path d="M0-39L4-6 20 10 5 21 0 49-4 21-18 7-5-6Z" fill="#240e35" stroke="url(#vein)" stroke-width="2"/>
+      <circle cy="8" r="22" fill="url(#nova)"/><circle cy="8" r="11" fill="none" stroke="#f6afea" stroke-width="1.7"/>
+      <path d="M0-24L4 5 12 8 3 11 0 31-3 11-12 8-4 5Z" fill="#ffe3ff"/>
+    </g>
+    <g id="cord" fill="none" stroke-linecap="round">
+      <path id="curl" d="M0-188C32-139 64-192 66-155S134-173 136-128Q151-68 111-100T68-48" stroke="#26152f" stroke-width="13"/>
+      <path d="M0-188C32-139 64-192 66-155S134-173 136-128Q151-68 111-100T68-48" stroke="url(#obsidian)" stroke-width="7"/>
+      <path d="M34-167Q51-169 62-149T96-151M136-130Q127-96 147-84M81-91Q46-66 68-48" stroke="url(#vein)" stroke-width="2.4"/>
+    </g>
+    <g id="rim">
+      <path d="M0-99L-15-136-21-101-44-125-39-89Q-74-91-72-125Q-88-89-65-61L-97-80-83-30-102-40-79 10-93 22-68 37-85 71-51 58-60 93-26 91-8 126 0 149 8 126 19 86-3 77-45 39-52-11-30-66 6-77Z" fill="url(#obsidian)" stroke="#150e20" stroke-width="3"/>
+      <path d="M-14-119L-22-89-61-93-49-66-85-65-68-21-79 22-53 29-65 64-43 56-47 84-13 85 0 131 0 67-43 37-36-62Z" fill="url(#clefts)"/>
+      <path d="M-14-98L-23-71-54-64-44-56-70-35-56-22-64 10-45 43-52 67-27 65 0 115" stroke="url(#vein)" stroke-width="4" fill="none"/>
+    </g>
+  </defs>
+  <g data-layer="web" data-pivot="240 280" transform="translate(240 280)">
+    <use xlink:href="#cord"/><use xlink:href="#cord" transform="rotate(45)"/><use xlink:href="#cord" transform="rotate(90)"/><use xlink:href="#cord" transform="rotate(135)"/><use xlink:href="#cord" transform="rotate(180)"/><use xlink:href="#cord" transform="rotate(225)"/><use xlink:href="#cord" transform="rotate(270)"/><use xlink:href="#cord" transform="rotate(315)"/>
+  </g>
+  <g data-layer="north" data-pivot="240 87"><use xlink:href="#thorn" transform="translate(240 87)"/></g>
+  <g data-layer="ne" data-pivot="375 144"><use xlink:href="#thorn" transform="translate(375 144) rotate(43)"/></g>
+  <g data-layer="east" data-pivot="416 280"><use xlink:href="#thorn" transform="translate(416 280) rotate(90) scale(.78 .76)"/></g>
+  <g data-layer="se" data-pivot="375 416"><use xlink:href="#thorn" transform="translate(375 416) rotate(137)"/></g>
+  <g data-layer="south" data-pivot="240 479"><use xlink:href="#thorn" transform="translate(240 479) rotate(180) scale(.85 .86)"/></g>
+  <g data-layer="sw" data-pivot="105 416"><use xlink:href="#thorn" transform="translate(105 416) rotate(223)"/></g>
+  <g data-layer="west" data-pivot="64 280"><use xlink:href="#thorn" transform="translate(64 280) rotate(-90) scale(.78 .76)"/></g>
+  <g data-layer="nw" data-pivot="105 144"><use xlink:href="#thorn" transform="translate(105 144) rotate(-43)"/></g>
+  <g data-layer="shell" data-pivot="240 280" transform="translate(240 280)">
+    <use xlink:href="#rim"/><use xlink:href="#rim" transform="scale(-1 1)"/>
+    <path d="M0-88C-74-65-70 56 0 90C70 56 74-65 0-88Z" fill="url(#void)" stroke="url(#vein)" stroke-width="4"/>
+    <path d="M-8-78L-26-60-26-49-45-37-37-24-50-3-42 22-29 31-32 44-15 62M10 74L29 53 31 34 45 21 42 8 51-12 34-44 21-49 10-73" fill="none" stroke="#a84eb8" stroke-width="1.5" opacity=".68"/>
+  </g>
+  <g data-layer="iris" data-pivot="240 280" transform="translate(240 280)"><ellipse rx="29" ry="66" fill="url(#nova)"/><path d="M0-43L5-6 12 0 5 5 0 43-5 5-12 0-5-6Z" fill="#fff1ff"/></g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Bomber — last spark</title>
+<metadata id="animation-config">{"anchor":[100,127],"scale":0.295}</metadata>
+<defs>
+ <radialGradient id="skin" cx=".39" cy=".25" r=".75"><stop stop-color="#cbc875"/><stop offset=".46" stop-color="#888b40"/><stop offset="1" stop-color="#34371c"/></radialGradient>
+ <linearGradient id="oak"><stop stop-color="#291b17"/><stop offset=".22" stop-color="#805539"/><stop offset=".4" stop-color="#9d714e"/><stop offset=".8" stop-color="#523423"/><stop offset="1" stop-color="#221716"/></linearGradient>
+ <linearGradient id="steel"><stop stop-color="#201e21"/><stop offset=".27" stop-color="#aca399"/><stop offset=".48" stop-color="#625b57"/><stop offset="1" stop-color="#242328"/></linearGradient>
+ <radialGradient id="ember"><stop stop-color="#fffec2"/><stop offset=".4" stop-color="#ffab2a"/><stop offset="1" stop-color="#f84909" stop-opacity="0"/></radialGradient>
+ <g id="leg"><path d="M-11 0H12L5 28 12 50 3 45 0 59-6 50-14 55-10 33-15 20Z" fill="url(#skin)"/><path d="M-12 18L6 23 4 38-12 34Z" fill="url(#oak)"/></g>
+ <g id="arm"><path d="M55 103Q16 108 15 142L7 163 14 178 15 160 21 174 22 152 30 160 27 140 48 128Z" fill="url(#skin)"/><path d="M15 128L32 135 28 146 11 140Z" fill="url(#oak)"/></g>
+ <g id="hoop"><path d="M39 93Q97 150 161 93L166 110Q99 166 34 110Z" fill="url(#steel)"/><g fill="#c5b9a7" stroke-width="1.6"><circle cx="48" cy="113" r="3"/><circle cx="100" cy="132" r="3"/><circle cx="152" cy="113" r="3"/></g></g>
+</defs>
+<g stroke="#231914" stroke-width="2.6" stroke-linejoin="round">
+ <g data-layer="left" data-pivot="75 174"><use xlink:href="#leg" transform="translate(75 174) rotate(9)"/></g>
+ <g data-layer="right" data-pivot="126 174"><use xlink:href="#leg" transform="translate(126 174) rotate(-14) scale(-1 .85)"/></g>
+ <g data-layer="barrel" data-pivot="100 128">
+  <use xlink:href="#arm"/><use xlink:href="#arm" transform="translate(200 0) scale(-1 1)"/>
+  <path d="M45 80Q19 130 50 177Q98 214 150 177Q180 134 155 80Z" fill="url(#oak)"/>
+  <path d="M56 97Q42 143 64 185M75 103Q66 148 83 192M100 104V195M125 103Q135 151 119 191M147 94Q155 153 138 183" fill="none" stroke="#382316"/>
+  <ellipse cx="100" cy="79" rx="56" ry="37" fill="url(#oak)"/><ellipse cx="100" cy="80" rx="48" ry="29" fill="#251914"/>
+  <use xlink:href="#hoop" transform="translate(7 -19) scale(.93 .98)"/><use xlink:href="#hoop" transform="translate(6 60) scale(.94 .91)"/>
+  <path d="M77 149Q65 120 99 119Q134 121 122 149L114 153 111 166 105 164 102 151 99 167 94 166 91 154 89 163 83 151Z" fill="#dfc095" stroke="none"/>
+  <path d="M80 130Q90 128 95 140Q81 148 80 130ZM119 130Q109 128 104 140Q118 148 119 130ZM99 140L94 149H105Z" fill="#3a251e" stroke="none"/>
+ </g>
+ <g data-layer="goblin" data-pivot="100 92">
+  <path d="M79 67L38 45 58 81 79 87M121 68L166 49 143 81 120 87" fill="url(#skin)"/><path d="M52 59L68 79 79 73ZM150 62L130 79 122 72Z" fill="#48431e"/>
+  <path d="M72 82Q66 50 100 47Q133 50 128 82L116 99 102 94 85 99Z" fill="url(#skin)"/>
+  <path d="M77 73L94 81Q81 93 77 73ZM123 73L106 81Q119 93 123 73Z" fill="#ffce36"/>
+  <path d="M97 80L105 82 96 105 92 92Z" fill="#ae7239"/><path d="M82 89L89 92 87 98ZM116 89L109 92 112 98Z" fill="#efe5b8" stroke-width="1"/>
+  <path d="M88 53L92 41 110 42 115 54Q100 64 88 53Z" fill="url(#steel)"/>
+ </g>
+ <g data-layer="fuse" data-pivot="101 46"><path d="M101 46L117 16" stroke-width="8"/><path d="M101 46L117 16" stroke="#d7a058" stroke-width="5" stroke-dasharray="4 2"/></g>
+ <g data-layer="spark" data-pivot="117 16" stroke="none"><circle cx="117" cy="16" r="16" fill="url(#ember)"/><path d="M117 2L120 12 130 7 123 16 131 21 120 20 116 30 114 20 104 23 111 16 106 7 115 12Z" fill="#fff6b6"/></g>
+</g></svg>

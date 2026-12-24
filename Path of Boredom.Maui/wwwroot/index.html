@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="_content/PathOfBoredom.Game/css/intermissions.css" />
     <!-- Keep shared menus on desktop, but not the touch layout or joystick. -->
     <script>
+        window.pobNativeApp = true;
         window.pobDesktopShell = !(navigator.maxTouchPoints > 0);
         if (window.pobDesktopShell) {
             document.getElementById("mobile-shell-css").disabled = true;

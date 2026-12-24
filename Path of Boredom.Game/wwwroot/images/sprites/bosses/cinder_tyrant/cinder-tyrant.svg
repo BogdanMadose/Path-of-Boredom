@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="560" viewBox="0 0 480 560">
+  <title>The Cinder Tyrant — smith of daylight's cage</title>
+  <metadata id="animation-config">
+  {"fps":60,"scale":0.24,"anchor":[240,298],"grips":{"armL":[-115,184],"armR":[132,99]},"maulAngle":-21,
+   "drift":{"breastplate":[0,0,2,0],"helm":[1,0,3,0.3],"maul":[1.1,0,3,0.6],"cape":[2.2,0,1,2],"apron":[-1.4,0,0,1]},
+   "poses":{
+    "attacks":["forge","sweep","inferno"],"idle":{},
+    "walkA":{"left":[4,-4,-9],"right":[-4,4,6],"apron":[-5,0,2],"cape":[4,0,3],"maul":[2,0,-3]},
+    "walkB":{"right":[-4,4,-9],"left":[4,-4,6],"apron":[5,0,-2],"cape":[-4,0,-3],"maul":[-2,0,3]},
+    "forgeWindup":{"root":[6,0,-8],"maul":[43,-18,-54],"helm":[-6,0,-3],"cape":[-9,0,-14]},
+    "forgeImpact":{"root":[-7,0,13],"maul":[-9,0,18],"helm":[6,0,8],"apron":[8,0,8]},
+    "sweepWindup":{"root":[-10,0,6],"maul":[12,-42,-35],"helm":[10,0,2],"apron":[-8,0,0]},
+    "sweepImpact":{"root":[10,0,-4],"maul":[24,54,-14],"helm":[-12,0,0],"cape":[14,-3,7]},
+    "infernoWindup":{"root":[0,0,14],"maul":[21,0,6],"helm":[0,0,12],"apron":[0,0,-5]},
+    "infernoImpact":{"root":[0,0,-13],"maul":[21,0,-103],"helm":[0,0,-12],"cape":[-7,0,-20],"apron":[-10,0,3]}
+  }}</metadata>
+  <defs>
+    <linearGradient id="iron" x2=".92" y2=".38"><stop stop-color="#100f13"/><stop offset=".15" stop-color="#433b39"/><stop offset=".27" stop-color="#746052"/><stop offset=".42" stop-color="#403938"/><stop offset=".78" stop-color="#211e22"/><stop offset="1" stop-color="#100e12"/></linearGradient>
+    <linearGradient id="brass" x2=".4" y2="1"><stop stop-color="#e9b975"/><stop offset=".25" stop-color="#835033"/><stop offset=".63" stop-color="#382220"/><stop offset=".86" stop-color="#9c663e"/><stop offset="1" stop-color="#49251a"/></linearGradient>
+    <linearGradient id="rag"><stop stop-color="#130e14"/><stop offset=".3" stop-color="#512729"/><stop offset=".45" stop-color="#24171c"/><stop offset=".74" stop-color="#442424"/><stop offset="1" stop-color="#160e13"/></linearGradient>
+    <linearGradient id="fire"><stop stop-color="#a92d0f"/><stop offset=".22" stop-color="#ff751a"/><stop offset=".48" stop-color="#fff6a0"/><stop offset=".65" stop-color="#ffce46"/><stop offset="1" stop-color="#d13f0c"/></linearGradient>
+    <radialGradient id="heat"><stop stop-color="#ffad25" stop-opacity=".95"/><stop offset=".5" stop-color="#ff5207" stop-opacity=".48"/><stop offset="1" stop-color="#c72300" stop-opacity="0"/></radialGradient>
+    <pattern id="slag" width="41" height="54" patternUnits="userSpaceOnUse">
+      <path d="M0 6L10 13 9 21 20 27 23 40 41 51M20 27L28 18 31 4M0 51L7 47 10 54" fill="none" stroke="#170f10" stroke-width="2"/>
+      <path d="M7 12L11 14 10 21 14 23M22 34L24 40 34 46M31 9L29 16" fill="none" stroke="#d1682a" stroke-width="1.3"/>
+      <path d="M2 28L9 24M30 49L33 48M22 3L25 1" stroke="#d5a26a" opacity=".5"/><circle cx="34" cy="27" r="1.8" fill="#fb7127"/>
+    </pattern>
+    <g id="vent">
+      <path d="M-14 34V-29Q-13-41 0-45Q13-41 14-29V34L0 39Z" fill="#170f10" stroke="url(#brass)" stroke-width="3"/>
+      <ellipse rx="29" ry="58" fill="url(#heat)"/>
+      <path d="M-8 30V-25L-4-33 0-36 6-31 8-23 7 30 0 33Z" fill="url(#fire)" stroke="#ff7e21" stroke-width="1.4"/>
+      <path d="M-2 24L-4 0 0-11-1-24 4-16 1 7 3 18Z" fill="#fff9b7"/>
+    </g>
+    <g id="leg" stroke="#161113" stroke-width="3">
+      <path d="M-36-10L34-15 39 86 23 168-30 174-43 69Z" fill="url(#iron)"/>
+      <path d="M-39 50L-4 25 39 56 27 96-9 111-44 80Z" fill="url(#iron)" stroke="url(#brass)"/>
+      <path d="M-33 60L-6 43 25 60 19 79-7 98-31 79Z" fill="url(#slag)"/>
+      <path d="M-36 102L-7 117 28 100 21 165-5 183-31 162Z" fill="url(#iron)" stroke="url(#brass)"/>
+      <path d="M-34 154Q-62 166-66 206Q-42 225 22 202L28 171-5 155Z" fill="url(#iron)"/>
+      <path d="M-57 182Q-28 165-14 201M-44 167Q-14 154 1 205M-66 205Q-36 217 20 198" fill="none" stroke="url(#brass)"/>
+      <path d="M-32 104L-9 121 21 108 17 158-49 186-18 148Z" fill="url(#slag)" stroke="none"/>
+    </g>
+    <g id="arm" stroke="#160e11" stroke-width="4">
+      <path d="M-36-7L20-3 26 53 18 113 25 173-26 171-43 85Z" fill="url(#iron)"/>
+      <path d="M-45 32L-10 57 25 42 24 65-12 79-46 54Z" fill="url(#iron)" stroke="url(#brass)"/>
+      <ellipse cx="-9" cy="82" rx="45" ry="29" fill="url(#heat)" stroke="none"/>
+      <path d="M-41 72L-23 79-15 74-9 85 19 68" fill="none" stroke="#ff8a2c" stroke-width="3"/>
+      <path d="M-58 61L-38 84-11 94 26 80 32 112 20 160 29 184-35 187-32 139-51 109Z" fill="url(#iron)" stroke="url(#brass)"/>
+      <path d="M-43 86L-12 100 23 85 15 159-28 178Z" stroke="none" fill="url(#slag)"/>
+      <path d="M-46 117Q-11 97 32 119M-34 163Q-9 146 21 159" fill="none" stroke="url(#brass)"/>
+    </g>
+    <g id="mantle">
+      <path d="M-47-5L-66-39-40-25-22-62-8-36 20-77 27-31 51-45 45-16 73-5 50 5 20 38-10 13-40 25Z" fill="url(#iron)" stroke="url(#brass)" stroke-width="3"/>
+      <path d="M-42-14L-11-35 26-29 47-8 24 17-7 3-29 14Z" fill="url(#slag)"/>
+      <path d="M-58-24L-17-13 16 12 48-10M-5-25L17-54 26-29" fill="none" stroke="#161214" stroke-width="4"/>
+    </g>
+    <g id="fist" stroke="#1a1213" stroke-width="3">
+      <path d="M-24-14L-15-36 16-31 28-6 21 19-19 20Z" fill="url(#iron)"/>
+      <path d="M-24-8L-13-12-7 15-14 23-23 16ZM-12-12L0-12 5 19-6 23ZM0-13L11-11 17 17 6 20ZM12-11L23-9 26 14 17 18Z" fill="url(#iron)" stroke="url(#brass)" stroke-width="2"/>
+      <path d="M-21-14L-1-21 12-15 7-5-17 0Z" fill="url(#slag)"/>
+    </g>
+  </defs>
+  <g data-layer="cape" data-pivot="240 162">
+    <path d="M136 140L338 128Q312 244 397 405L368 393 399 457 364 425 376 468 322 414 312 445 253 403 221 464 189 407 125 451 149 398 89 435 117 366 83 383Q147 245 136 140Z" fill="url(#rag)" stroke="#181116" stroke-width="4"/>
+    <path d="M149 181L139 332 113 395 181 287M314 196L327 345 383 431 338 338" fill="#6a3530" opacity=".62"/>
+  </g>
+  <g data-layer="left" data-pivot="183 318"><use xlink:href="#leg" transform="translate(183 318) rotate(5)"/></g>
+  <g data-layer="right" data-pivot="297 318"><use xlink:href="#leg" transform="translate(297 318) scale(-1 1) rotate(5)"/></g>
+  <g data-layer="apron" data-pivot="240 275">
+    <path d="M188 266L299 273 278 392 291 428 260 410 253 465 235 443 225 479 212 427 195 451 202 397 177 423Z" fill="url(#rag)" stroke="#1e1517" stroke-width="3"/>
+    <path d="M207 288L234 321 264 298 249 411 242 397 232 440Z" fill="url(#slag)" opacity=".65"/>
+  </g>
+  <g data-layer="armL" data-pivot="135 167"><use xlink:href="#arm" transform="translate(135 167)"/></g>
+  <g data-layer="armR" data-pivot="347 166"><use xlink:href="#arm" transform="translate(347 166) scale(-.92 .54)"/></g>
+  <g data-layer="breastplate" data-pivot="240 274">
+    <path d="M135 133L199 103 284 102 347 135 312 242 326 282 347 335 282 302 241 329 192 302 131 338 162 254Z" fill="url(#iron)" stroke="#181114" stroke-width="5"/>
+    <path d="M167 139L238 157 316 139 304 230 242 266 172 238Z" fill="url(#slag)" stroke="url(#brass)" stroke-width="3"/>
+    <path d="M161 238L238 261 313 237 300 280 241 315 176 280Z" fill="url(#iron)" stroke="url(#brass)" stroke-width="3"/>
+    <path d="M173 251L241 279 307 249M188 261L198 288M293 261L281 289M238 277L240 307" fill="none" stroke="#886045" stroke-width="3"/>
+    <use xlink:href="#vent" transform="translate(203 206) rotate(-5) scale(.96 1.04)"/><use xlink:href="#vent" transform="translate(240 206) scale(1.12 1.24)"/><use xlink:href="#vent" transform="translate(277 206) rotate(5) scale(.96 1.04)"/>
+    <use xlink:href="#mantle" transform="translate(144 163) scale(-.95 .9)"/><use xlink:href="#mantle" transform="translate(336 163) scale(.95 .9)"/>
+    <path d="M183 90Q239 155 296 90L295 130 261 155 240 145 222 158 189 136Z" fill="url(#rag)" stroke="url(#brass)" stroke-width="3"/>
+    <path d="M192 109Q241 182 291 104M195 122Q241 190 288 119" fill="none" stroke="#140e11" stroke-width="5"/>
+  </g>
+  <g data-layer="helm" data-pivot="240 133">
+    <path d="M211 79L213 115 240 140 267 115 271 79 242 59Z" fill="url(#iron)" stroke="url(#brass)" stroke-width="3"/>
+    <path d="M215 91L240 101 266 90 257 109 244 112 240 135 235 111 222 106Z" fill="#100c0f"/>
+    <path d="M219 95L232 105M261 95L248 105M238 121L240 134 244 123" fill="none" stroke="url(#fire)" stroke-width="3.5"/>
+    <path d="M210 87L202 24 219 62 228 27 239 61 251 19 259 59 276 26 270 87 240 98Z" fill="url(#fire)" stroke="#42201a" stroke-width="4"/>
+    <path d="M211 87L202 20 212 32 222 80 223 28 231 21 237 83 244 82 248 17 256 23 258 79 272 26 278 21 269 90 240 99Z" fill="url(#iron)" stroke="url(#brass)" stroke-width="2"/>
+    <path d="M212 80L242 86 269 79 242 96Z" fill="url(#slag)"/>
+  </g>
+  <g data-layer="maul" data-pivot="240 324" transform="translate(240 324) rotate(-21)">
+    <rect x="-187" y="-10" width="392" height="20" rx="6" fill="#211b1e" stroke="#0c0a0d" stroke-width="4"/>
+    <path d="M-170-6H195" stroke="#776457" stroke-width="3"/><path d="M-151 0H-72M94 0H184" stroke="url(#brass)" stroke-width="25" stroke-dasharray="5 4"/>
+    <path d="M178-14L196-26 216-13 234 0 214 12 196 24 178 14Z" fill="url(#iron)" stroke="url(#brass)" stroke-width="3"/>
+    <g transform="translate(-184 0)">
+      <path d="M-38-77L-24-90H27L41-73 36-46 33 47 42 75 29 89H-31L-41 74-34 43-36-41Z" fill="url(#iron)" stroke="#140e10" stroke-width="5"/>
+      <use xlink:href="#vent" transform="translate(-14 0) scale(.72 1.32)"/><use xlink:href="#vent" transform="translate(15 0) scale(.72 1.32)"/>
+      <path d="M-42-68H42V-44H-42ZM-42 44H42V68H-42Z" fill="url(#iron)" stroke="url(#brass)" stroke-width="3"/>
+      <path d="M-37-76H36L38-47H-38ZM-36 47H36V81H-36Z" fill="url(#slag)"/>
+      <path d="M-32-55H34M-32 56H34" stroke="#c18a59" stroke-width="5" stroke-dasharray="5 15"/>
+    </g>
+    <use xlink:href="#fist" transform="translate(-115 0)"/><use xlink:href="#fist" transform="translate(132 0) scale(-1 1)"/>
+  </g>
+</svg>

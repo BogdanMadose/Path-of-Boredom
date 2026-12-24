@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="260" viewBox="0 0 200 260">
+<title>Hexer — the rose eclipse</title>
+<metadata id="animation-config">{"anchor":[100,133],"scale":0.31}</metadata>
+<defs>
+ <linearGradient id="silk"><stop stop-color="#100e19"/><stop offset=".2" stop-color="#493548"/><stop offset=".36" stop-color="#201a29"/><stop offset=".54" stop-color="#493c50"/><stop offset=".73" stop-color="#191420"/><stop offset="1" stop-color="#532539"/></linearGradient>
+ <linearGradient id="rose" x2=".6" y2="1"><stop stop-color="#74324b"/><stop offset=".25" stop-color="#ffc3cf"/><stop offset=".48" stop-color="#93415d"/><stop offset=".8" stop-color="#db769e"/><stop offset="1" stop-color="#68324b"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#fff6fc"/><stop offset=".18" stop-color="#ffb4e2"/><stop offset=".4" stop-color="#d75198"/><stop offset=".68" stop-color="#581542"/><stop offset="1" stop-color="#f94695" stop-opacity="0"/></radialGradient>
+ <g id="orb"><circle r="15" fill="url(#aura)"/><path d="M-11 1Q-6-16 6-8T3 10Q-9 14-10-3M-6-15Q-8-8 7-4T-4 9M-9-6Q8 9 10-7" fill="none" stroke="#fc90ba" stroke-width="1.3"/><path d="M0-8L2-2 7 0 2 2 0 8-2 2-7 0-2-2Z" fill="#fff4fd"/></g>
+ <g id="sleeve"><path d="M75 72L56 80 46 106 37 118 49 129 40 171 52 160 52 183 67 139 79 104Z" fill="url(#silk)"/><path d="M39 116Q58 111 59 142L47 163 50 137Z" fill="#5a233e" stroke="url(#rose)"/><path d="M41 119L29 124 38 125 27 136 30 144 34 135 39 132 36 143 42 149 41 138 47 133 47 143 53 140 51 128Z" fill="#e583af" stroke="#651d44" stroke-width="1.5"/><path d="M41 111Q54 104 63 122M48 103L57 103 62 110" stroke="url(#rose)" fill="none"/></g>
+ <g id="jewel"><path d="M0-12L10 0 0 13-10 0Z" fill="#271727" stroke="url(#rose)"/><path d="M0-6L4 0 0 7-4 0Z" fill="#ffa1d8" stroke="none"/></g>
+</defs>
+<g stroke="#110e18" stroke-width="2.4" stroke-linejoin="round">
+ <g data-layer="orbs" data-pivot="100 84" stroke="none"><use xlink:href="#orb" x="100" y="20"/><use xlink:href="#orb" x="37" y="63"/><use xlink:href="#orb" transform="translate(165 60) scale(.87)"/><use xlink:href="#orb" transform="translate(26 104) scale(.67)"/></g>
+ <g data-layer="cape" data-pivot="100 126"><path d="M74 117L128 119Q128 189 158 217L130 207 149 238 120 225 127 248 107 235 82 256 87 230 55 247 69 222 42 228Q72 189 74 117Z" fill="url(#silk)"/><path d="M82 128L74 205 82 194 89 136M115 133L118 198 130 210 122 125" fill="#76354e" stroke="url(#rose)" stroke-width="1.7"/><path d="M95 142L87 222 104 201 110 232 115 153" fill="#211b2b"/></g>
+ <g data-layer="palmL" data-pivot="71 82"><use xlink:href="#sleeve"/></g>
+ <g data-layer="palmR" data-pivot="129 82"><use xlink:href="#sleeve" transform="translate(200 0) scale(-1 1)"/></g>
+ <g data-layer="vestment" data-pivot="100 86"><path d="M52 77L80 68 119 67 148 77 131 95 124 136 100 148 73 134 69 94Z" fill="url(#silk)"/><path d="M61 69L100 88 139 69 129 88 100 119 71 88Z" fill="#312233" stroke="url(#rose)" stroke-width="4"/><path d="M71 131L100 137 129 130M74 129Q65 163 100 136Q135 163 126 129M100 144V172" fill="none" stroke="#b99691" stroke-dasharray="4 2"/><use xlink:href="#jewel" x="100" y="135"/><use xlink:href="#jewel" transform="translate(100 166) scale(.5)"/></g>
+ <g data-layer="hood" data-pivot="100 87"><path d="M100 32Q84 41 80 62L71 77 100 101 130 77 120 62Q116 42 100 32Z" fill="url(#silk)"/><path d="M100 49L79 76 100 92 120 76Z" fill="#0f0915" stroke="url(#rose)"/><path d="M100 36V53M84 60L92 61 100 52 109 61 116 59" fill="none" stroke="#d487a2" stroke-width="1.6"/><path d="M86 62L97 67 94 71 89 69ZM114 62L103 67 106 71 111 69Z" fill="#ff8acb" stroke="none"/><use xlink:href="#jewel" transform="translate(100 97) scale(.6)"/></g>
+</g></svg>

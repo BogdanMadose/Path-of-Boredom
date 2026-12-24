@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Lancer — the broken sun</title>
+<metadata id="animation-config">{"anchor":[100,106],"scale":0.32}</metadata>
+<defs>
+ <linearGradient id="gold" x2=".9" y2=".45"><stop stop-color="#493022"/><stop offset=".28" stop-color="#ffe6a0"/><stop offset=".48" stop-color="#b08245"/><stop offset=".78" stop-color="#513728"/><stop offset="1" stop-color="#2b1b1a"/></linearGradient>
+ <linearGradient id="wine"><stop stop-color="#310e1a"/><stop offset=".39" stop-color="#a43b33"/><stop offset=".7" stop-color="#5f1923"/><stop offset="1" stop-color="#290e17"/></linearGradient>
+ <linearGradient id="steel"><stop stop-color="#514745"/><stop offset=".5" stop-color="#fff6d9"/><stop offset="1" stop-color="#817465"/></linearGradient>
+ <g id="boot" fill="url(#gold)" stroke="#21171a" stroke-width="2"><path d="M-11 0H11L7 45 10 62-3 76-9 68-8 38Z"/><path d="M-12 22L0 13 11 23 3 38-9 32ZM-8 55L5 49 9 61-6 66Z"/><path d="M-6 36L0 53 4 34" fill="#47352b"/></g>
+</defs>
+<g stroke="#24151a" stroke-width="2" stroke-linejoin="round">
+ <g data-layer="cape" data-pivot="106 60"><path d="M75 55Q118 34 147 70Q191 81 196 121L183 109Q202 145 159 174L172 149 159 152Q182 117 141 102L151 134 134 118 126 159 102 130 60 162 62 146 43 166 50 136 72 97Z" fill="url(#wine)"/><path d="M117 60Q182 93 185 116L162 93 176 121 138 86M70 106L55 146 86 111" fill="#cf6350" stroke="none" opacity=".58"/><path d="M135 65Q193 99 190 130L172 152" fill="none" stroke="#b77c42"/></g>
+ <g data-layer="left" data-pivot="86 115"><use xlink:href="#boot" transform="translate(86 115) rotate(7)"/></g>
+ <g data-layer="right" data-pivot="114 115"><use xlink:href="#boot" transform="translate(114 115) rotate(-6) scale(1 .87)"/></g>
+ <g data-layer="armor" data-pivot="100 104">
+  <path d="M68 54L99 42 137 56 128 98 141 124 111 118 100 130 66 126 75 97Z" fill="url(#gold)"/>
+  <path d="M69 58L100 76 132 58 119 92 99 107 78 90Z" fill="url(#gold)"/><path d="M99 76V103M79 100L100 113 122 100M68 117L85 110 76 127" fill="none" stroke="#f4cd7a"/>
+  <path d="M87 107L101 115 112 106 108 164 103 156 97 176 93 158 87 166Z" fill="url(#wine)" stroke="#b28c50"/>
+  <path d="M78 51Q107 62 129 42L146 59 128 72 113 65 97 74 72 63Z" fill="url(#wine)"/>
+  <path d="M77 61L63 73 51 117 63 120 80 83Z" fill="url(#gold)"/><path d="M54 74L68 40 75 55 92 61 76 77Z" fill="url(#gold)"/><path d="M72 45L76 67 59 72" fill="#fff0bc" stroke="none"/>
+  <circle cx="100" cy="30" r="19" fill="none" stroke="#d7ad60" stroke-width="2.5"/><path d="M100 3V26M77 17L85 23M123 17L115 23M74 30H126M86 9L93 19M114 9L107 19" stroke="#dbb774"/>
+  <path d="M85 40Q85 25 100 20Q115 24 115 40L111 54 100 63 88 53Z" fill="url(#gold)"/><path d="M100 10L104 36 100 46 96 36Z" fill="#ffe8a2"/><path d="M87 37L100 45 114 37 103 49 100 61 97 49Z" fill="#211616"/><path d="M88 39L100 46 112 39M100 46V57" stroke="#fff5a3" fill="none" stroke-width="2.7"/>
+ </g>
+ <g data-layer="shield" data-pivot="139 88"><path d="M121 78L148 54 165 69 160 102 143 134 125 111Z" fill="url(#gold)"/><path d="M126 80L148 61 159 71 155 100 143 124 129 107Z" fill="url(#steel)"/><path d="M145 67L149 88 157 93 148 95 143 115 141 96 130 91 142 88Z" fill="url(#gold)" stroke="#805726" stroke-width="1"/></g>
+ <g data-layer="lance" data-pivot="56 116"><path d="M67 78L25 191" stroke="#2c1c18" stroke-width="7"/><path d="M67 78L25 191" stroke="url(#gold)" stroke-width="4"/><path d="M27 176L36 169 34 186 12 234 17 181Z" fill="url(#steel)"/><path d="M27 181L12 234 34 186Z" fill="#595655"/><path d="M23 168L33 172 30 184 19 180ZM48 108L61 107 64 118 54 125 46 119Z" fill="url(#gold)"/></g>
+</g></svg>

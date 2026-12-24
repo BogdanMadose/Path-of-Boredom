@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Reaver — the split carapace</title>
+<metadata id="animation-config">{"anchor":[100,112],"scale":0.32}</metadata>
+<defs>
+ <linearGradient id="iron" x2=".93" y2=".25"><stop stop-color="#121c27"/><stop offset=".29" stop-color="#788999"/><stop offset=".46" stop-color="#e1e3d6"/><stop offset=".52" stop-color="#485b68"/><stop offset=".83" stop-color="#273844"/><stop offset="1" stop-color="#10161f"/></linearGradient>
+ <radialGradient id="hide" cx=".4" cy=".24" r=".73"><stop stop-color="#608699"/><stop offset=".45" stop-color="#284b5c"/><stop offset="1" stop-color="#101721"/></radialGradient>
+ <linearGradient id="fang" x2=".25" y2="1"><stop stop-color="#687886"/><stop offset=".33" stop-color="#f4f1db"/><stop offset=".6" stop-color="#5aa5b1"/><stop offset="1" stop-color="#b4d8dd"/></linearGradient>
+ <g id="limb"><path d="M-14 0L14 0 11 45 4 76 9 94-3 111-11 94-6 76-17 41Z" fill="url(#hide)"/><path d="M-17 38L-3 21 13 37 0 53Z M-12 49L0 56 12 46 4 76-5 81Z M-8 81L6 77 9 94-4 107Z" fill="url(#iron)"/><path d="M-9 92L-3 86 8 90" fill="none" stroke="#83949a"/></g>
+ <g id="arm"><path d="M-18 0Q-43 33-34 92L-43 114-31 103-22 119-17 103-7 109-17 87 12 27Z" fill="url(#hide)"/><path d="M-33 50L-21 63-5 46-14 91-32 85Z M-36 30L-47-7-23 7-3-14 11 17-18 39Z" fill="url(#iron)"/><path d="M-31 69L-21 76-10 66M-33 84L-14 90" fill="none" stroke="#6f929c"/></g>
+ <path id="plate" d="M-39 4L-32-15-13-20 2-34 11-22 31-15 42 4 29 24 0 11-28 24Z" fill="url(#iron)"/>
+ <g id="tusk"><path d="M0 0Q-52 38-25 97Q-36 44 10 11Z" fill="url(#fang)"/><path d="M2 6Q-38 39-28 79" stroke="#ffffff" opacity=".6" stroke-width="1.5" fill="none"/><path d="M-23 36L-32 41-26 51" stroke="#5ef9ff" fill="none"/></g>
+</defs>
+<g stroke="#0b121b" stroke-width="2.6" stroke-linejoin="round">
+ <g data-layer="left" data-pivot="79 120"><use xlink:href="#limb" transform="translate(79 120) rotate(8)"/></g>
+ <g data-layer="right" data-pivot="122 120"><use xlink:href="#limb" transform="translate(122 120) rotate(-13) scale(-1 .78)"/></g>
+ <g data-layer="carapace" data-pivot="100 132">
+  <path d="M45 100Q32 35 98 19Q170 36 156 100L141 145 130 129 111 177 107 155 84 191 91 149 67 165Z" fill="#17202b"/>
+  <use xlink:href="#arm" transform="translate(53 68) scale(.8 .8)"/><use xlink:href="#arm" transform="translate(147 68) scale(-.89 1)"/>
+  <path d="M39 80Q20 43 92 16Q165 24 163 82L137 103 104 86 60 102Z" fill="url(#hide)"/>
+  <path d="M42 68L57 47 64 49 78 32M116 31L135 43 132 49 152 65" stroke="#36ddec" stroke-width="3" fill="none"/>
+  <use xlink:href="#plate" x="101" y="39"/><use xlink:href="#plate" x="99" y="57"/><use xlink:href="#plate" x="96" y="76"/>
+  <path d="M67 57L62 27 79 47M125 71L142 48 136 77" fill="url(#iron)"/>
+ </g>
+ <g data-layer="tuskL" data-pivot="75 91"><use xlink:href="#tusk" transform="translate(75 91)"/></g>
+ <g data-layer="tuskR" data-pivot="121 91"><use xlink:href="#tusk" transform="translate(121 91) scale(-1 1)"/></g>
+ <g data-layer="mask" data-pivot="98 89">
+  <path d="M65 86L97 63 130 86 118 115 98 151 76 112Z" fill="url(#iron)"/>
+  <path d="M97 68L98 145 86 114Z" fill="#e6e9dc" opacity=".48" stroke="none"/>
+  <path d="M69 87L91 109 95 133 73 105ZM126 87L105 109 101 133 121 105Z" fill="#071720"/>
+  <path d="M73 95L89 112 92 122M122 95L107 112 104 122" stroke="#59ffff" stroke-width="4" fill="none"/>
+ </g>
+</g></svg>

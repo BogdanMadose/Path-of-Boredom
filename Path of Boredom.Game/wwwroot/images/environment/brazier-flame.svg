@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<title>Living ember — layered brazier fire</title>
+<metadata id="animation-config">{"fps":60,"frames":[
+{"left":[-6,0,0,0.96,1.05],"right":[5,0,0,1.04,0.94],"core":[-3,0,0,0.94,1.02],"sparks":[0,0,0]},
+{"left":[-2,0,0,1,1.09],"right":[8,0,0,0.97,1],"core":[1,0,0,1.02,0.95],"sparks":[0,2,-5]},
+{"left":[4,0,0,1.04,1.02],"right":[4,0,0,0.93,1.08],"core":[4,0,0,1,1.04],"sparks":[0,-1,-11]},
+{"left":[8,0,0,0.98,0.94],"right":[-2,0,0,1,1.1],"core":[2,0,0,0.96,1.08],"sparks":[0,-4,-16]},
+{"left":[5,0,0,0.92,1],"right":[-7,0,0,1.05,1.03],"core":[-2,0,0,1.04,1],"sparks":[0,-2,-21]},
+{"left":[0,0,0,1,1.08],"right":[-9,0,0,1,0.96],"core":[-5,0,0,1,0.93],"sparks":[0,2,-26]},
+{"left":[-5,0,0,1.05,1.1],"right":[-4,0,0,0.95,1.04],"core":[-3,0,0,0.95,1],"sparks":[0,5,-12]},
+{"left":[-8,0,0,1,1.02],"right":[2,0,0,1,1.08],"core":[-1,0,0,1,1.08],"sparks":[0,3,-4]}
+]}</metadata>
+<defs>
+<radialGradient id="halo"><stop stop-color="#ffdf7955"/><stop offset=".35" stop-color="#f58d2738"/><stop offset=".75" stop-color="#dc52120e"/><stop offset="1" stop-color="#c83b0000"/></radialGradient>
+<linearGradient id="outer" x2=".15" y2="1"><stop stop-color="#ffdf74"/><stop offset=".45" stop-color="#ffad30"/><stop offset=".8" stop-color="#ef5815"/><stop offset="1" stop-color="#8d2504" stop-opacity=".35"/></linearGradient>
+<linearGradient id="inner" x2="0" y2="1"><stop stop-color="#fff5b5"/><stop offset=".55" stop-color="#ffe27b"/><stop offset="1" stop-color="#ffb43f"/></linearGradient>
+<linearGradient id="white" x2="0" y2="1"><stop stop-color="#fffbe2"/><stop offset="1" stop-color="#ffe8a0"/></linearGradient>
+</defs>
+<g data-layer="glow" data-pivot="128 112"><ellipse cx="128" cy="112" rx="103" ry="111" fill="url(#halo)"/></g>
+<g data-layer="left" data-pivot="128 204"><path d="M128 205C91 211 72 186 82 158c7-21 25-32 19-60 18 12 20 24 20 34 8-30-10-47 10-81-1 35 33 49 24 89 9-6 13-14 14-24 23 32 20 73-10 85-9 4-21 6-31 4Z" fill="url(#outer)"/><path d="M98 183c-8-16 7-27 5-44 12 13 0 24 10 35" fill="#ffb840" opacity=".8"/></g>
+<g data-layer="right" data-pivot="128 204"><path d="M128 204c35 7 59-17 52-43-5-20-24-30-20-53-15 9-14 22-16 32-1-26-17-40-8-62-23 23-19 47-12 68-14-6-20-21-19-33-25 34-28 69 0 84 7 4 15 7 23 7Z" fill="url(#outer)"/><path d="M154 184c16-16 5-28 7-39-15 14-9 26-18 33" fill="#ffcb58"/></g>
+<g data-layer="core" data-pivot="128 204"><path d="M128 204c-29-1-41-22-29-45 5-9 15-17 14-33 10 10 6 24 12 28 1-27 19-40 12-61 24 26 15 44 14 57 9-5 12-14 12-20 18 27 13 67-35 74Z" fill="url(#inner)"/><path d="M126 202c-15-3-19-17-12-29 6-10 13-15 12-27 13 15 2 22 11 26 1-9 5-14 7-20 13 23 7 45-18 50Z" fill="url(#white)"/><ellipse cx="128" cy="204" rx="28" ry="4" fill="#ffd883" opacity=".65"/></g>
+<g data-layer="sparks" data-pivot="128 204" fill="#ffd27b"><path d="m94 109 2-8 2 8-2 4Zm59-52 2-7 1 7-2 4Zm-29-29 2-5 1 5-1 3Z"/><circle cx="169" cy="93" r="1.7"/><circle cx="109" cy="71" r="1.2"/></g>
+</svg>

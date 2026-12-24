@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="240" viewBox="0 0 200 240">
+<title>Artillerist — violet siege mortar</title>
+<metadata id="animation-config">{"anchor":[100,130],"scale":0.325}</metadata>
+<defs>
+ <linearGradient id="iron"><stop stop-color="#100e1b"/><stop offset=".22" stop-color="#534663"/><stop offset=".36" stop-color="#837298"/><stop offset=".6" stop-color="#3d324e"/><stop offset="1" stop-color="#151422"/></linearGradient>
+ <linearGradient id="brass" x2=".8" y2=".48"><stop stop-color="#503934"/><stop offset=".34" stop-color="#d6b782"/><stop offset=".55" stop-color="#75604b"/><stop offset=".85" stop-color="#b49667"/><stop offset="1" stop-color="#302329"/></linearGradient>
+ <radialGradient id="hull" cx=".36" cy=".24" r=".78"><stop stop-color="#676376"/><stop offset=".55" stop-color="#282732"/><stop offset="1" stop-color="#10101a"/></radialGradient>
+ <radialGradient id="fire"><stop stop-color="#fffaff"/><stop offset=".27" stop-color="#da9aff"/><stop offset=".68" stop-color="#913aea"/><stop offset="1" stop-color="#431675" stop-opacity="0"/></radialGradient>
+ <g id="wheel"><rect x="-12" y="-24" width="24" height="48" rx="8" fill="url(#iron)"/><path d="M-10-17H10M-12-6H12M-12 6H12M-10 17H10" stroke="#18141c" stroke-width="4"/><path d="M-4-23H4V23H-4Z" fill="url(#brass)"/><circle r="4" fill="#e3c991"/></g>
+ <g id="rail"><path d="M-11 65H9L13 194H-15Z" fill="url(#iron)"/><path d="M-14 78H12V90H-14ZM-15 146H14V158H-15Z" fill="url(#brass)"/><path d="M0 52L7 68 0 77-7 68ZM0 182L7 191 0 207-7 191Z" fill="url(#brass)"/><circle cy="152" r="4" fill="#e0c18f"/></g>
+</defs>
+<g stroke="#100f18" stroke-width="2.5" stroke-linejoin="round">
+ <g data-layer="wheels" data-pivot="100 138"><path d="M20 96H180V114H20ZM17 172H183V193H17Z" fill="url(#brass)"/><use xlink:href="#wheel" x="25" y="103"/><use xlink:href="#wheel" x="175" y="103"/><use xlink:href="#wheel" x="19" y="181"/><use xlink:href="#wheel" x="181" y="181"/></g>
+ <g data-layer="frame" data-pivot="100 140"><path d="M39 87H161V191H39Z" fill="#322932"/><path d="M47 131H155V153H47ZM43 172H158V184H43Z" fill="url(#iron)"/><use xlink:href="#rail" x="43"/><use xlink:href="#rail" x="157"/>
+ <ellipse cx="100" cy="105" rx="49" ry="47" fill="url(#hull)"/><path d="M52 99Q100 145 148 99L146 110Q100 156 54 110Z" fill="url(#brass)"/><path d="M64 123L67 133M74 131L76 140M136 123L133 133M126 131L124 140" stroke="#b572fc" stroke-width="4"/><circle cx="100" cy="124" r="14" fill="url(#brass)"/><circle cx="100" cy="124" r="9" fill="url(#hull)"/></g>
+ <g data-layer="banner" data-pivot="100 145"><path d="M71 140L100 151 129 140 116 167 122 219 110 207 101 234 96 218 80 229 85 170Z" fill="url(#iron)"/><path d="M72 141L87 155 90 177 100 188 110 177 113 155 128 141M100 164L92 176 100 198 108 176Z" fill="#392448" stroke="url(#brass)" stroke-width="4"/></g>
+ <g data-layer="mortar" data-pivot="100 91"><ellipse cx="100" cy="90" rx="30" ry="18" fill="url(#brass)"/><path d="M75 35H125L124 90Q100 110 76 90Z" fill="url(#iron)"/><path d="M74 46Q100 68 126 46V54Q100 76 74 54ZM74 71Q100 91 126 71V78Q100 98 74 78Z" fill="url(#brass)"/><ellipse cx="100" cy="35" rx="26" ry="20" fill="url(#iron)"/><ellipse cx="100" cy="35" rx="20" ry="15" fill="#512682" stroke="#a583be"/></g>
+ <g data-layer="muzzle" data-pivot="100 35" stroke="none"><ellipse cx="100" cy="35" rx="26" ry="20" fill="url(#fire)"/><path d="M100 20L103 32 116 35 103 38 100 49 97 38 84 35 97 32Z" fill="#f7daff"/></g>
+</g></svg>

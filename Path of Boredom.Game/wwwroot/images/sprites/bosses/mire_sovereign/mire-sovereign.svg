@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="560" viewBox="0 0 480 560">
+  <title>The Mire Sovereign — keeper of the drowned names</title>
+  <metadata id="animation-config">
+  {"fps":60,"anchor":[240,322],"scale":0.255,
+   "drift":{"crown":[3,0,4,0],"west":[-3,0,6,1],"east":[3,0,5,2],"head":[1,0,3,0],"jaw":[1,0,5,0.6]},
+   "poses":{
+    "attacks":["tide","spores","bloom"],"idle":{},
+    "walkA":{"left":[8,2,-14],"right":[-3,0,5],"crown":[-4,0,3],"jaw":[-2,0,4]},
+    "walkB":{"right":[-8,-2,-14],"left":[3,0,5],"crown":[4,0,3],"jaw":[2,0,4]},
+    "tideWindup":{"root":[0,0,-12],"head":[0,0,-25],"jaw":[0,0,-6],"west":[14,7,-8],"east":[-14,-7,-8],"crown":[-6,0,-14]},
+    "tideImpact":{"root":[0,0,16],"head":[0,0,11],"jaw":[0,0,32],"west":[-24,-16,15],"east":[24,16,15],"left":[-12,-5,6],"right":[12,5,6]},
+    "sporesWindup":{"root":[-7,0,6],"west":[-21,0,5],"east":[-12,0,-13],"crown":[-18,0,6],"head":[10,7,-8],"jaw":[8,6,-4]},
+    "sporesImpact":{"root":[6,0,-8],"west":[15,0,-16],"east":[28,0,0],"crown":[20,0,-22],"head":[-8,-5,-12],"jaw":[-7,-6,16]},
+    "bloomWindup":{"root":[0,0,15],"crown":[9,0,50],"west":[26,12,24],"east":[-26,-12,24],"left":[-16,8,-5],"right":[16,-8,-5]},
+    "bloomImpact":{"root":[0,0,-10],"crown":[-4,0,-26],"west":[-35,-17,-10],"east":[35,17,-10],"head":[0,0,-21],"jaw":[0,0,13],"left":[12,-13,0],"right":[-12,13,0]}
+  }}</metadata>
+  <defs>
+    <radialGradient id="bog" cx=".53" cy=".23" r=".74"><stop stop-color="#a7a957"/><stop offset=".26" stop-color="#687038"/><stop offset=".55" stop-color="#394125"/><stop offset=".83" stop-color="#232c20"/><stop offset="1" stop-color="#0c1511"/></radialGradient>
+    <radialGradient id="skull" cx=".54" cy=".42" r=".55"><stop stop-color="#e0d692"/><stop offset=".23" stop-color="#a1a561"/><stop offset=".6" stop-color="#4d5530"/><stop offset="1" stop-color="#1a271d"/></radialGradient>
+    <linearGradient id="bark"><stop stop-color="#101913"/><stop offset=".28" stop-color="#41472c"/><stop offset=".57" stop-color="#8b9053"/><stop offset=".69" stop-color="#b5b572"/><stop offset=".82" stop-color="#596035"/><stop offset="1" stop-color="#192013"/></linearGradient>
+    <radialGradient id="sap"><stop stop-color="#fffed5"/><stop offset=".42" stop-color="#eefb79"/><stop offset="1" stop-color="#829538"/></radialGradient>
+    <pattern id="lichen" width="37" height="29" patternUnits="userSpaceOnUse">
+      <path d="M-3 7Q8 1 12 12T27 15L38 5M8 32Q3 17 16 18T27 0" fill="none" stroke="#b9bc6e" stroke-width="1.2" opacity=".42"/>
+      <path d="M1 10Q7 4 11 15T29 17M29 28Q18 25 31 16" fill="none" stroke="#152419" stroke-width="2" opacity=".5"/>
+      <circle cx="18" cy="6" r="3" fill="#28301b"/><circle cx="18" cy="5" r="1.8" fill="#a3a95f"/><circle cx="4" cy="22" r="2" fill="#73803b"/>
+    </pattern>
+    <g id="fringe" stroke-linecap="round" fill="none">
+      <path d="M-20 0Q-17 19-25 33M-16 1Q-12 9-18 45M-9 0Q-13 16-7 30T-14 56M0 0Q7 27-1 40M6 0Q3 18 10 33T7 62M14 0Q11 22 19 38M19 0Q24 10 21 23" stroke="#333821" stroke-width="4"/>
+      <path d="M-19 2Q-15 13-19 33M-10 2Q-10 25-5 28T-10 49M1 0Q-2 14 4 25M9 1Q6 22 12 33T10 51M16 1Q15 13 20 26" stroke="#979551" stroke-width="1.5"/>
+    </g>
+    <g id="bud">
+      <path d="M0 4Q-17-8-8-24L-4-14Q-6-33 8-46Q0-27 6-19L12-26Q14-6 0 4Z" fill="url(#bark)" stroke="#32371e" stroke-width="2"/>
+      <path d="M0-4Q-8-14 1-27Q8-11 0-4Z" fill="url(#sap)"/>
+      <path d="M0 7Q-7-4-21-3M0 13Q8-6 19-8" fill="none" stroke="#98985c" stroke-width="2"/>
+    </g>
+    <g id="spire">
+      <path id="root" d="M-34 9Q-11-37-22-87T-1-164Q17-184-4-215Q-20-241-7-260Q-5-232 16-217Q41-191 15-153Q-5-122 10-83L23-106 16-64Q17-28 43 4Z" fill="url(#bark)" stroke="#162015" stroke-width="3"/>
+      <path d="M-30 2Q-6-30-17-88T4-164Q19-195-4-215M14 0Q-13-70-6-114T20-182M6-83L-5-69-1-45" fill="none" stroke="#b8ba79" stroke-width="2" opacity=".65"/>
+      <path d="M-22-38Q-42-71-29-100T-7-144M13-169Q39-185 28-225M10-24Q-13-53 0-110" fill="none" stroke="#424b27" stroke-width="4"/>
+      <use xlink:href="#fringe" transform="translate(7 -169) scale(.52 .84)"/><use xlink:href="#bud" transform="translate(-7 -237) rotate(-12)"/>
+    </g>
+    <g id="fan"><use xlink:href="#spire" transform="translate(-97 39) rotate(-36) scale(.52 .51)"/><use xlink:href="#spire" transform="translate(-62 10) rotate(-16) scale(.79 .71)"/><use xlink:href="#spire" transform="rotate(-10) scale(.94 .86)"/></g>
+    <g id="foot">
+      <path d="M-7-18Q-65-16-55 39L-47 84-65 115-39 104-30 127-10 104 15 116 6 88Q49 46 25 9Z" fill="url(#bog)" stroke="#121b13" stroke-width="4"/>
+      <path d="M-48 12Q-57 40-38 77L-12 91 10 68 21 24Z" fill="url(#lichen)"/>
+      <path d="M-53 100Q-60 110-72 119L-49 111M-32 108L-33 136-22 111M3 102L21 125 13 103" fill="url(#bark)"/>
+      <use xlink:href="#fringe" transform="translate(-20 34) scale(1.3 .8)"/>
+    </g>
+    <g id="bank">
+      <path d="M-5 0Q-112-16-181 52L-164 49Q-203 70-211 104L-233 132-186 111-161 125-150 117-139 149-128 129-78 160-31 127Z" fill="url(#bog)"/>
+      <path d="M-6 9Q-161 14-203 100L-156 113-98 142-35 120Z" fill="url(#lichen)"/>
+      <path d="M-6 20Q-57 16-88 58T-201 98M-64 28Q-126 62-169 56M-62 92Q-78 120-137 112T-183 154M-151 64Q-153 33-179 45M-163 74Q-183 54-202 64" fill="none" stroke="#828849" stroke-width="2.6"/>
+      <use xlink:href="#fringe" transform="translate(-185 100) scale(.97 .72)"/><use xlink:href="#fringe" transform="translate(-127 120) scale(1.1 1.1)"/>
+    </g>
+    <g id="eyes">
+      <path d="M-72-28Q-36-27-24 28Q-62 18-72-28Z" fill="#0b150e" stroke="#626b3e" stroke-width="3"/>
+      <path d="M-78-27Q-67-39-53-32L-31-10-54-19Z" fill="url(#bark)"/>
+      <g fill="url(#sap)" stroke="#131b0b" stroke-width="2"><ellipse cx="-59" cy="-14" rx="4.8" ry="9" transform="rotate(-17 -59 -14)"/><ellipse cx="-51" cy="-2" rx="4.6" ry="8" transform="rotate(-32 -51 -2)"/><ellipse cx="-42" cy="9" rx="4" ry="7" transform="rotate(-34 -42 9)"/><ellipse cx="-32" cy="19" rx="3.5" ry="6" transform="rotate(-29 -32 19)"/></g>
+    </g>
+  </defs>
+  <g data-layer="west" data-pivot="193 293"><use xlink:href="#fan" transform="translate(193 293)"/></g>
+  <g data-layer="east" data-pivot="287 293"><use xlink:href="#fan" transform="translate(287 293) scale(-1 1)"/></g>
+  <g data-layer="crown" data-pivot="240 297"><use xlink:href="#spire" transform="translate(240 298) scale(1.2 .99)"/></g>
+  <g data-layer="left" data-pivot="124 363"><use xlink:href="#foot" transform="translate(124 363)"/></g>
+  <g data-layer="right" data-pivot="356 363"><use xlink:href="#foot" transform="translate(356 363) scale(-1 1)"/></g>
+  <g data-layer="mantle" data-pivot="240 320" transform="translate(240 258)">
+    <use xlink:href="#bank"/><use xlink:href="#bank" transform="scale(-1 1)"/>
+    <path d="M-140 115Q-145 4-51 5L-35-18-23 3 0-22 18 0 47-13 56 4Q145 25 140 115L80 168-78 168Z" fill="url(#bog)"/>
+    <path d="M-123 108Q-131 41-34 3L0-9 42 3Q133 49 117 111L74 156-72 149Z" fill="url(#lichen)"/>
+  </g>
+  <g data-layer="jaw" data-pivot="240 414" transform="translate(240 411)">
+    <path d="M-85-32Q-111 24-63 63L-45 55-28 78 0 65 25 78 46 56 69 64Q111 16 83-32Z" fill="url(#bog)" stroke="#142116" stroke-width="4"/>
+    <path d="M-72-12Q0 18 72-12Q24 70-35 43Z" fill="#11100c"/>
+    <path d="M-51 28L-50 11-39 34-34 18-24 40-18 26-8 44 0 23 6 45 15 20 19 40 30 19 36 34 49 11 46 29Q0 70-51 28Z" fill="url(#bark)"/>
+    <use xlink:href="#fringe" transform="translate(-50 29) scale(1.1 .96)"/><use xlink:href="#fringe" transform="translate(50 29) scale(-1.1 .96)"/><use xlink:href="#fringe" transform="translate(0 43) scale(1.45 1.15)"/>
+  </g>
+  <g data-layer="head" data-pivot="240 360" transform="translate(240 385)">
+    <path d="M-94 22Q-110-8-73-49Q-58-85 0-91Q54-83 74-49Q107-13 94 21L70 8Q0 92-69 9Z" fill="url(#skull)" stroke="#242c15" stroke-width="3"/>
+    <path d="M-85-11Q-66-71 0-83Q65-69 87-7L62 16 0 49-63 12Z" fill="url(#lichen)" opacity=".8"/>
+    <use xlink:href="#eyes"/><use xlink:href="#eyes" transform="scale(-1 1)"/>
+    <path d="M-24-30Q0-61 25-30L14 35 0 45-15 33Z" fill="url(#skull)" opacity=".83"/>
+    <path d="M-74 9Q0 80 74 9L58 32 54 24 43 43 39 34 29 50 25 41 17 54 11 44 4 59-2 46-10 56-15 44-25 53-30 40-41 45-45 31-56 35-59 25Z" fill="#a4a15e" stroke="#393e1a" stroke-width="1.6"/>
+    <path d="M-79 15Q-99 22-96 62Q-88 36-75 33M79 15Q99 22 96 62Q88 36 75 33" fill="url(#bark)"/>
+    <use xlink:href="#bud" transform="translate(0 -30) scale(.67)"/>
+  </g>
+</svg>

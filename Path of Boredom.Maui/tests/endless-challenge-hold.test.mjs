@@ -7,7 +7,7 @@ import { needsSkillChoice } from '../../Path of Boredom.Game/wwwroot/js/arpg-ski
 // only after the player taps View challenges or Later.
 const ui = fs.readFileSync(new URL('../../Path of Boredom.Game/wwwroot/js/arpg.js', import.meta.url), 'utf8');
 assert.match(ui, /holdForChallenge = endlessTravel && !challengeNudge\.hidden;/, 'nudge visibility drives the hold');
-assert.match(ui, /loreReader\.hidden && !holdForChallenge\) step\(/, 'render loop skips step() while held');
+assert.match(ui, /loreReader\.hidden\s*&&\s*!holdForChallenge\s*\)\s*\{?\s*step\s*\(/, 'render loop skips step() while held');
 const dismissStart = ui.indexOf('on(root.querySelector("[data-dismiss-challenges]")');
 const dismiss = ui.slice(dismissStart, ui.indexOf('});', dismissStart));
 assert.match(dismiss, /holdForChallenge = false/, 'Later releases the hold');

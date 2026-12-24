@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BOSS_PROFILES, bossProfile, drawBoss } from '../../Path of Boredom.Game/wwwroot/js/arpg-bosses.js';
+import { BOSS_PROFILES, bossProfile } from '../../Path of Boredom.Game/wwwroot/js/arpg-boss-combat.js';
+import { drawBoss } from '../../Path of Boredom.Game/wwwroot/js/arpg-boss-renderer.js';
 import { MAPS } from '../../Path of Boredom.Game/wwwroot/js/arpg-campaign.js';
 import { startEndlessRun, step } from '../../Path of Boredom.Game/wwwroot/js/arpg-engine.js';
 import { captureSnapshot, restoreSnapshot } from '../../Path of Boredom.Game/wwwroot/js/arpg-save.js';

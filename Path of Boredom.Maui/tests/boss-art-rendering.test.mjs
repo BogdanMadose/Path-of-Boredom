@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { dumpBrowserDom } from './browser-dom.mjs';
 const modules = fileURLToPath(new URL('../../Path of Boredom.Game/wwwroot/js/', import.meta.url));
 const html = `<html><body><canvas width="180" height="180"></canvas><script type="module">
-import { drawBoss } from '/js/arpg-bosses.js';
+import { drawBoss } from '/js/arpg-boss-renderer.js';
 import { MAPS } from '/js/arpg-campaign.js';
 try {
  const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');

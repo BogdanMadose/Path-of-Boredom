@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BOSS_PROFILES } from '../../Path of Boredom.Game/wwwroot/js/arpg-bosses.js';
+import { BOSS_PROFILES } from '../../Path of Boredom.Game/wwwroot/js/arpg-boss-combat.js';
 import { bossShapes, bossDanger, drawBossDanger, bossWarning } from '../../Path of Boredom.Game/wwwroot/js/arpg-boss-patterns.js';
 import { ELITE_FORMATIONS, encounterFormation, encounterKind, encounterElite } from '../../Path of Boredom.Game/wwwroot/js/arpg-encounters.js';
 import { BUILD_SYNERGIES, buildSynergy, checkpointReport } from '../../Path of Boredom.Game/wwwroot/js/arpg-adventures.js';

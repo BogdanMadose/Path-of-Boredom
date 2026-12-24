@@ -1,3 +1,4 @@
+import { VIEW_WIDTH, VIEW_HEIGHT } from '../../Path of Boredom.Game/wwwroot/js/arpg-arena-camera.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -104,7 +105,7 @@ const countdown = source.slice(source.indexOf('function drawCountdown('), source
 const labels = [];
 const brush = new Proxy({}, { get: (object, key) => key in object ? object[key] : key === 'fillText' ? text => labels.push(text) : () => {},
     set: (object, key, value) => { object[key] = value; return true; } });
-const drawing = vm.createContext({ reducedMotion: { matches: false }, WIDTH: 1100, HEIGHT: 650, mapForWave });
+const drawing = vm.createContext({ reducedMotion: { matches: false }, VIEW_WIDTH, VIEW_HEIGHT, mapForWave });
 vm.runInContext(countdown, drawing);
 drawing.drawCountdown(brush, { status: 'playing', resumeDelay: 2, wave: 35 }, true);
 assert.ok(labels.every(label => !label.includes('P to pause')));

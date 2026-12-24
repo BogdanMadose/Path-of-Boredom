@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { startRun, startEndlessRun, step, pendingSpawns, LAST_WAVE } from '../../Path of Boredom.Game/wwwroot/js/arpg-engine.js';
 import { captureSnapshot, restoreSnapshot } from '../../Path of Boredom.Game/wwwroot/js/arpg-save.js';
-import { bossProfile } from '../../Path of Boredom.Game/wwwroot/js/arpg-bosses.js';
+import { bossProfile } from '../../Path of Boredom.Game/wwwroot/js/arpg-boss-combat.js';
 import { bossShapes, bossDanger, bossWarning } from '../../Path of Boredom.Game/wwwroot/js/arpg-boss-patterns.js';
 import { DIFFICULTIES } from '../../Path of Boredom.Game/wwwroot/js/arpg-difficulty.js';
 

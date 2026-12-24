@@ -11,7 +11,7 @@ if (!fs.existsSync(edge)) {
     const home = fs.readFileSync(new URL('../../Path of Boredom.Game/Components/Pages/Home.razor', import.meta.url), 'utf8');
     const camp = home.slice(home.indexOf('<section class="ember-camp"'), home.indexOf('</section>', home.indexOf('<section class="ember-camp"')) + 10);
     assert.doesNotMatch(camp, /relic codex|data-relic-codex/i, 'run relic records are no longer shown in Account Progression');
-    const css = ['../../Path of Boredom.Game/Components/Pages/Home.razor.css', '../wwwroot/css/mobile-shell.css', '../wwwroot/css/mobile-menu.css']
+    const css = ['../../Path of Boredom.Game/Components/Pages/Home.razor.css', '../wwwroot/css/mobile-shell.css', '../wwwroot/css/mobile-menu.css', '../../Path of Boredom.Game/wwwroot/css/desktop-shell.css']
         .map(file => fs.readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('::deep ', '').replaceAll('@media (pointer: coarse)', '@media all')).join('\n');
     const node = (name, detail, price, cls = '') => `<button class="quiet-button camp-node ${cls}"><b>${name}</b><small>${detail}</small><small>${price}</small></button>`;
     const nodes = node('Ember might 0/10', '+2% base damage per rank.', '40 Embers · need 26 more', 'is-unaffordable')
@@ -30,6 +30,15 @@ if (!fs.existsSync(edge)) {
             q('[data-camp-balance]').textContent = '14 Embers · earned every run, even when you fall.';
             q('[data-camp-nodes]').innerHTML = ${JSON.stringify(nodes)};
             q('[data-camp-mastery]').innerHTML = ${JSON.stringify(mastery)};
+            document.querySelectorAll('.camp-node').forEach((item, i) => {
+                item.dataset.campUpgrade = ['might', 'flask', 'purse', 'reroll'][i];
+                item.style.setProperty('--rank-fill', '40%');
+            });
+            document.querySelectorAll('.camp-mastery-row').forEach((item, i) => {
+                item.dataset.portrait = ['knight', 'ranger', 'warden', 'sorcerer'][i];
+                item.dataset.unlocked = String(i < 2);
+                item.style.setProperty('--medal', '#ff8fb1');
+            });
             const overlay = q('[data-ember-camp]'), card = q('.ember-camp-card');
             const style = getComputedStyle(overlay);
             if (style.position !== 'fixed') report.push('camp is not an overlay (' + style.position + ')');

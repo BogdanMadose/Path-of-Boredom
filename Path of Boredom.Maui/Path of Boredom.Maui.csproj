@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <Version>1.0.2</Version>
+    <Version>1.0.3</Version>
     <!-- iOS only enters the build on a Mac (or a Windows box paired to one). Including it
          unconditionally would break `dotnet build` of the solution on a plain Windows dev machine,
          which is where this project is actually developed. Android is the shipping target for now;
@@ -24,7 +24,7 @@
          can never be changed or reused afterwards. -->
     <ApplicationId>com.madbone.pathofboredom</ApplicationId>
     <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
-    <ApplicationVersion>3</ApplicationVersion>
+    <ApplicationVersion>4</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
@@ -103,8 +103,17 @@
     <None Include="tests\achievement-overflow.test.mjs" />
     <None Include="tests\achievement-toast-browser.test.mjs" />
     <None Include="tests\achievements.test.mjs" />
+    <None Include="tests\combat-art.test.mjs" />
+    <None Include="tests\environment-art.test.mjs" />
+    <None Include="tests\hero-rig.bench.mjs" />
+    <None Include="tests\hero-rig.test.mjs" />
+    <None Include="tests\hero-svg.test.mjs" />
+    <None Include="tests\boss-svg.test.mjs" />
     <None Include="tests\intermissions.test.mjs" />
     <None Include="tests\itch-demo.test.mjs" />
+    <None Include="tests\mob-svg.test.mjs" />
+    <None Include="tests\svg-smoothing.test.mjs" />
+    <None Include="tests\ui-art.test.mjs" />
   </ItemGroup>
 
   <ItemGroup>

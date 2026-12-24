@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { WIDTH, HEIGHT, MARGIN } from '../../Path of Boredom.Game/wwwroot/js/arpg-arena-geometry.js';
+import { VIEW_WIDTH, VIEW_HEIGHT, arenaCamera, worldPoint } from '../../Path of Boredom.Game/wwwroot/js/arpg-arena-camera.js';
+import { hudInset } from '../../Path of Boredom.Game/wwwroot/js/arpg-hud.js';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createState, startRun, startEndlessRun, step } from '../../Path of Boredom.Game/wwwroot/js/arpg-engine.js';
@@ -7,9 +10,32 @@ import { ENEMY_KINDS, mapForWave } from '../../Path of Boredom.Game/wwwroot/js/a
 import { HERO_CLASSES } from '../../Path of Boredom.Game/wwwroot/js/arpg-classes.js';
 import { drawHero, drawOrb } from '../../Path of Boredom.Game/wwwroot/js/arpg-graphics.js';
 import { turnToward } from '../../Path of Boredom.Game/wwwroot/js/arpg-facing.js';
-import { drawBoss } from '../../Path of Boredom.Game/wwwroot/js/arpg-bosses.js';
+import { drawBoss } from '../../Path of Boredom.Game/wwwroot/js/arpg-boss-renderer.js';
 import { enemyDefense } from '../../Path of Boredom.Game/wwwroot/js/arpg-damage.js';
-import { ELITE_MODIFIERS } from '../../Path of Boredom.Game/wwwroot/js/arpg-modifiers.js';
+import { ELITE_MODIFIERS } from '../../Path of Boredom.Game/wwwroot/js/arpg-elite-modifiers.js';
+
+assert.ok(WIDTH > VIEW_WIDTH && HEIGHT > VIEW_HEIGHT);
+for (const [width, height, desktop] of [[640, 320, false], [1280, 756, true]]) {
+    for (const boss of [false, true]) {
+        const top = hudInset(width, height, desktop, boss);
+        const center = { x: WIDTH / 2, y: HEIGHT / 2 };
+        const start = arenaCamera(center, top, false);
+        const kick = arenaCamera(center, top, false, 0.16);
+        assert.ok(Math.hypot(kick.x - start.x, kick.y - start.y) > 4);
+        assert.notDeepEqual(kick, arenaCamera(center, top, false, 0.13));
+        assert.deepEqual(arenaCamera(center, top, true, 0.16), arenaCamera(center, top, true));
+        assert.equal(start.x + center.x * start.zoom, VIEW_WIDTH / 2);
+        for (const x of [MARGIN, WIDTH - MARGIN]) for (const y of [MARGIN, HEIGHT - MARGIN]) {
+            const camera = arenaCamera({ x, y }, top, false);
+            assert.ok(camera.zoom < start.zoom);
+            assert.equal(arenaCamera(center, top, true).zoom, arenaCamera({ x, y }, top, true).zoom);
+            const point = { x: camera.x + x * camera.zoom, y: camera.y + y * camera.zoom };
+            assert.ok(point.x > 0 && point.x < VIEW_WIDTH && point.y > top + 65 && point.y < VIEW_HEIGHT);
+            const aim = worldPoint(point, camera);
+            assert.ok(Math.hypot(aim.x - x, aim.y - y) < 1e-8);
+        }
+    }
+}
 
 for (let run = 0; run < 40; run++) {
     const state = createState(() => run / 40);
@@ -24,9 +50,9 @@ for (let run = 0; run < 40; run++) {
         assert.ok(hazards.length >= 2 && hazards.length <= 5);
         for (const hazard of hazards) {
             assert.ok(hazard.radius >= 48 && hazard.radius <= 100);
-            assert.ok(hazard.x - hazard.radius >= 42 && hazard.x + hazard.radius <= 1058);
-            assert.ok(hazard.y - hazard.radius >= 42 && hazard.y + hazard.radius <= 608);
-            assert.ok(Math.hypot(hazard.x - 550, hazard.y - 325) >= hazard.radius + 80);
+            assert.ok(hazard.x - hazard.radius >= MARGIN && hazard.x + hazard.radius <= WIDTH - MARGIN);
+            assert.ok(hazard.y - hazard.radius >= MARGIN && hazard.y + hazard.radius <= HEIGHT - MARGIN);
+            assert.ok(Math.hypot(hazard.x - WIDTH / 2, hazard.y - HEIGHT / 2) >= hazard.radius + 80);
             assert.ok(hazardPhase(hazard, hazard.start) < 4, 'no immediate burning');
             assert.ok(hazardPhase(hazard, hazard.start + hazard.delay + hazard.period / 2) >= 2);
             assert.ok(hazardPhase(hazard, hazard.start + hazard.delay + hazard.period * 0.8) >= 4);

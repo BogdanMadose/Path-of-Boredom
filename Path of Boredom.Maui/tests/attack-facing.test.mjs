@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { startRun, startEndlessRun, step } from '../../Path of Boredom.Game/wwwroot/js/arpg-engine.js';
 import { angleDifference, turnToward, updateCombatFacing, MAX_WEAPON_TWIST, WEAPON_TURN_SPEED } from '../../Path of Boredom.Game/wwwroot/js/arpg-facing.js';
 import { drawHero } from '../../Path of Boredom.Game/wwwroot/js/arpg-graphics.js';
+import { heroRigFrame, projectHeroPoint } from '../../Path of Boredom.Game/wwwroot/js/arpg-hero-rig.js';
 import { HERO_CLASSES } from '../../Path of Boredom.Game/wwwroot/js/arpg-classes.js';
 import { captureSnapshot, restoreSnapshot } from '../../Path of Boredom.Game/wwwroot/js/arpg-save.js';
 
@@ -113,15 +114,23 @@ for (let frame = 0, player = { facing: 0, weaponFacing: 0 }; frame < 120; frame+
 
 function context(rotations = []) {
     return new Proxy({}, { get: (target, key) => key in target ? target[key]
+        : key === 'getTransform' ? () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 })
         : key === 'rotate' ? angle => rotations.push(angle)
         : key === 'createLinearGradient' || key === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {},
         set: (target, key, value) => { target[key] = value; return true; } });
 }
 globalThis.document = { createElement: () => ({ getContext: () => context() }) };
-for (const hero of Object.values(HERO_CLASSES)) {
-    const rotations = [];
-    drawHero(context(rotations), { facing: 0, weaponFacing: 0.5, invulnerable: 0, swing: 0 }, hero, 0, 0, 0, false);
-    if (hero.weaponType !== 'staff') assert.ok(rotations.includes(0.5 * 0.45), 'torso follows aim partially');
-    assert.ok(rotations.includes(0.5), 'weapon follows its attack heading');
+for (const [id, hero] of Object.entries(HERO_CLASSES)) {
+    const subject = { health: 100, facing: 0, weaponFacing: 0.5, invulnerable: 0, swing: 0 };
+    heroRigFrame(subject, id, 0); subject.swing = 0.26;
+    heroRigFrame(subject, id, 1 / 60);
+    const frame = heroRigFrame(subject, id, 16 / 60);
+    const origin = projectHeroPoint(frame.body([0, 0, 52], true));
+    const chest = projectHeroPoint(frame.body([0, 10, 52], true));
+    const torsoAim = Math.atan2(chest[1] - origin[1], chest[0] - origin[0]);
+    assert.ok(torsoAim > 0 && torsoAim < subject.weaponFacing, 'jointed upper body follows aim partially without spinning the camera');
+    const weapon = projectHeroPoint([-Math.sin(frame.aimYaw), Math.cos(frame.aimYaw), 0]);
+    assert.ok(Math.abs(angleDifference(Math.atan2(weapon[1], weapon[0]), subject.weaponFacing)) < 1e-8, 'projected weapon heading follows attack aim');
+    assert.doesNotThrow(() => drawHero(context(), subject, hero, 0, 0, 16 / 60, false));
 }
 console.log('PASS: immediate accurate attacks in every direction, unchanged attack cadence, quick cosmetic turning, dodge, desktop aiming, and valid current saves');

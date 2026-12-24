@@ -12,7 +12,11 @@ async function run() {
         if (event.type === 'mobile-menu' && event.detail?.open) this.dataset.menuOpen = 'on';
     } };
     let submissions = 0;
+    let notificationsCleared = false;
+    let reporterResets = 0;
     const context = vm.createContext({
+        achievementReporter: { reset() { reporterResets++; } },
+        achievementNotifications: { clear() { notificationsCleared = true; } },
         root, releaseRankings: true, disposed: false, accountGeneration: 0, reporting: false, syncProfile() {},
         pendingScores: new Map([['old', {}]]), reportedScores: new Map([['old', 100]]),
         rankingStatus: { textContent: '' }, saveStatus: { textContent: '' },
@@ -28,6 +32,7 @@ async function run() {
     assert.ok(returnStart > 0);
     vm.runInContext('bridge = ' + engine.slice(returnStart + '    return '.length, engine.lastIndexOf('\n}')), context);
     context.bridge.resetAfterDeletion();
+    assert.equal(notificationsCleared, true, 'deletion clears achievement notifications');
     assert.equal(root.dataset.cloudSignedIn, 'off');
     assert.equal(root.dataset.gameStatus, 'ready');
     assert.equal(context.pendingScores.size, 0);
@@ -45,6 +50,7 @@ async function run() {
     context.bridge.accountChanged(true);
     assert.equal(root.dataset.cloudSignedIn, 'on');
     context.bridge.accountChanged(false);
+    assert.equal(reporterResets, 2, 'sign-in and sign-out reset the achievement reporter');
     assert.equal(root.dataset.cloudSignedIn, 'off');
 
     let deletedHandler;

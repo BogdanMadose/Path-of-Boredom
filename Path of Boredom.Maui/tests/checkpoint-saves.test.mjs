@@ -5,6 +5,18 @@ import { SLOTTABLE_SKILLS } from '../../Path of Boredom.Game/wwwroot/js/arpg-ski
 import { captureSnapshot, restoreSnapshot } from '../../Path of Boredom.Game/wwwroot/js/arpg-save.js';
 import { resetToReleaseRankings } from '../../Path of Boredom.Game/wwwroot/js/arpg-ranking.js';
 
+{
+    const state = startRun(() => 0.5, 'hard', 'knight', true);
+    step(state, {}, 0.05);
+    Object.assign(state.player, { x: 1498, y: 868 });
+    const length = Math.hypot(1456, 826);
+    Object.assign(state.enemies[0], { kind: 'lancer', x: 42, y: 42, attackX: 1498, attackY: 868,
+        charging: length / 1200, chargeX: 1456 / length, chargeY: 826 / length });
+    const restored = restoreSnapshot(captureSnapshot(state));
+    assert.equal(restored.player.x, 1498);
+    assert.equal(restored.enemies[0].charging, length / 1200);
+}
+
 const fixtures = [];
 for (const hero of ['knight', 'ranger', 'warden', 'sorcerer']) {
     for (const starter of SLOTTABLE_SKILLS) {

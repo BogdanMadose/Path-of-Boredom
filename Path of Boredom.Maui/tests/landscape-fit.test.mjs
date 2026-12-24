@@ -34,11 +34,11 @@ if (!fs.existsSync(edge)) {
     const saveDialog = home.slice(saveDialogStart, home.indexOf('</dialog>', saveDialogStart) + '</dialog>'.length);
     const runMenuStart = home.indexOf('<div class="overlay-card" data-run-menu>');
     const runMenu = home.slice(runMenuStart, home.lastIndexOf('</div>', home.indexOf('<div class="arena-overlay skill-choice-overlay"')));
-    const css = ['../../Path of Boredom.Game/Components/Pages/Home.razor.css', '../wwwroot/css/mobile-shell.css', '../wwwroot/css/mobile-menu.css', '../../Path of Boredom.Game/wwwroot/css/intermissions.css']
+    const css = ['../../Path of Boredom.Game/Components/Pages/Home.razor.css', '../wwwroot/css/mobile-shell.css', '../wwwroot/css/mobile-menu.css', '../../Path of Boredom.Game/wwwroot/css/desktop-shell.css', '../../Path of Boredom.Game/wwwroot/css/intermissions.css']
         .map(file => fs.readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('::deep ', '').replaceAll('@media (pointer: coarse)', '@media all')).join('\n');
     const html = `<html><head><style>html,body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}${css}
         .arena-overlay{position:fixed;inset:0;display:grid;place-items:center}
-        body.mobile-shell[data-test-safe-area="notched"]{--safe-top:24px!important;--safe-right:44px!important;--safe-bottom:12px!important;--safe-left:44px!important}</style></head>
+        </style></head>
         <body class="mobile-shell" data-test-safe-area="none"><div class="arpg" data-canvas-hud="on" data-main-menu="on" data-game-status="paused" data-game-mode="campaign">
         <div class="skill-bar" data-test="combat-skills"><button>Skill one</button><button>Skill two</button></div>
         <div data-test="main">${mainMenu}</div>
@@ -165,8 +165,22 @@ if (!fs.existsSync(edge)) {
         }
         const overlays = { level: '[data-test="level"]', death: '[data-test="death"]', camp: '[data-test="camp"]', 'endless-camp': '[data-test="endless-camp"]', summary: '[data-test="run-summary"]', skill: '[data-skill-choice]', setup: '[data-setup]', tutorial: '[data-setup]', main: '.main-menu', pause: '[data-test="pause"]', save: '.save-slots-dialog' };
         window.measure = () => {
-            document.body.dataset.testSafeArea = new URLSearchParams(location.search).get('safe') === 'notched' ? 'notched' : 'none';
-            const insets = { top: document.body.dataset.testSafeArea === 'notched' ? 24 : 0, right: document.body.dataset.testSafeArea === 'notched' ? 44 : 0, bottom: document.body.dataset.testSafeArea === 'notched' ? 12 : 0, left: document.body.dataset.testSafeArea === 'notched' ? 44 : 0 };
+            const safe = new URLSearchParams(location.search).get('safe');
+            const insets = { top: safe === 'none' ? 0 : 24, right: safe === 'notched' || safe === 'right' ? 44 : 0, bottom: safe === 'none' ? 0 : 12, left: safe === 'notched' || safe === 'left' ? 44 : 0 };
+            for (const [side, pixels] of Object.entries(insets)) document.body.style.setProperty('--safe-' + side, pixels + 'px', 'important');
+            const probe = document.createElement('div');
+            probe.className = 'arpg';
+            probe.innerHTML = '<dialog open class="achievements-dialog">Achievements</dialog><dialog open class="game-confirm">Confirm</dialog>' +
+                '<div class="mm-account-body"><div class="account-confirm">Account</div></div>' +
+                '<div class="main-menu-card"><div class="main-play-menu"><button>Play</button></div></div>' +
+                '<div class="achievement-toast">Achievement</div>';
+            document.body.append(probe);
+            for (const control of probe.querySelectorAll('dialog,.account-confirm,.main-play-menu,.achievement-toast')) {
+                const box = control.getBoundingClientRect();
+                if (!box.width || box.left < insets.left - 1 || box.right > innerWidth - insets.right + 1 ||
+                    box.top < insets.top - 1 || box.bottom > innerHeight - insets.bottom + 1) report.push(control.className + ' outside usable display');
+            }
+            probe.remove();
             for (const [name, selector] of Object.entries(overlays)) {
                 gameRoot.dataset.mainMenu = name === 'main' ? 'on' : 'off';
                 gameRoot.dataset.gameStatus = name === 'level' ? 'choosing' : name === 'death' ? 'dead' : name === 'camp' || name === 'endless-camp' ? 'camp' : 'paused';
@@ -395,7 +409,7 @@ if (!fs.existsSync(edge)) {
     try {
         for (const [width, height] of [[640, 360], [740, 360], [844, 390], [915, 412], [1280, 720], [1366, 768], [1920, 1080]]) {
             // Headless Edge reserves 24px x 92px of window chrome; compensate so the page itself is phone-sized.
-            for (const safe of ['none', 'notched']) {
+            for (const safe of ['none', 'notched', 'left', 'right']) {
                 const output = await dumpBrowserDom(edge, ['--virtual-time-budget=3000', `--window-size=${width + 24},${height + 92}`, `http://127.0.0.1:${server.address().port}/?safe=${safe}`]);
                 const result = output.match(/data-result="([^"]*)"/)?.[1];
                 if (result !== 'PASS') failures.push(`${width}x${height} (${safe}): ${result}`);

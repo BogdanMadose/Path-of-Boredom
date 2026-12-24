@@ -26,7 +26,7 @@ if (!fs.existsSync(edge)) {
         .replace(/@foreach \(var skill in StarterSkills\)\s*\{([\s\S]*?)\n\s*\}/g, (_, inner) => STARTER_SKILLS.map(skill => inner.replaceAll('@skill', skill)).join(''))
         .replace(/@for \(var slot = 0; slot < 1; slot\+\+\)\s*\{([\s\S]*?)\n\s*\}/, (_, inner) => inner.replaceAll('@slot', '0'))
         .replace(/@\w+/g, '');
-    const css = ['../../Path of Boredom.Game/Components/Pages/Home.razor.css', '../wwwroot/css/mobile-shell.css', '../wwwroot/css/mobile-menu.css']
+    const css = ['../../Path of Boredom.Game/Components/Pages/Home.razor.css', '../wwwroot/css/mobile-shell.css', '../wwwroot/css/mobile-menu.css', '../../Path of Boredom.Game/wwwroot/css/desktop-shell.css']
         .map(file => fs.readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('::deep ', '').replaceAll('@media (pointer: coarse)', '@media all')).join('\n');
     const harness = `
         let state = Object.assign(startRun(Math.random, "hard", "knight"), { status: "ready" });
@@ -54,6 +54,7 @@ if (!fs.existsSync(edge)) {
         <script>window.addEventListener('error', event => document.body.dataset.result = 'script error: ' + event.message);</script>
         <script type="module">
         import * as skills from "/js/arpg-skills.js";
+        import * as edition from "/js/arpg-edition.js";
         import * as meta from "/js/arpg-meta.js";
         import * as relics from "/js/arpg-relics.js";
         import { HERO_CLASSES } from "/js/arpg-classes.js";
@@ -64,9 +65,10 @@ if (!fs.existsSync(edge)) {
         const check = (ok, message) => { if (!ok) throw new Error(message); };
         try {
             const root = document.querySelector(".arpg");
-            const game = new Function("root", "skills", "meta", "relics", "HERO_CLASSES", "DIFFICULTIES", "LAST_WAVE", "startRun", "startEndlessRun",
+            const game = new Function("root", "skills", "meta", "relics", "HERO_CLASSES", "DIFFICULTIES", "LAST_WAVE", "startRun", "startEndlessRun", "edition",
+                "const { isDemo, classAvailable } = edition;" +
                 "const { STARTER_SKILLS, validLoadout, skillName, skillIcon, combatSkillDefinition } = skills;" + ${JSON.stringify(harness)})
-                (root, skills, meta, relics, HERO_CLASSES, DIFFICULTIES, LAST_WAVE, startRun, startEndlessRun);
+                (root, skills, meta, relics, HERO_CLASSES, DIFFICULTIES, LAST_WAVE, startRun, startEndlessRun, edition);
             const setup = root.querySelector("[data-setup]"), next = root.querySelector("[data-setup-next]"), skip = root.querySelector("[data-setup-skip]");
             const setupLoadoutPanel = root.querySelector("[data-setup-loadout]");
             const visible = element => element.getBoundingClientRect().height > 0;
@@ -75,6 +77,21 @@ if (!fs.existsSync(edge)) {
 
             // 1. A new run opens on class/difficulty before showing starting skills.
             const original = game.state;
+            root.dataset.canvasHud = 'off';
+            game.openSetup('campaign');
+            const picker = setup.querySelector('[data-hero-class]');
+            const ranger = setup.querySelector('button[data-portrait="ranger"]');
+            const warden = setup.querySelector('button[data-portrait="warden"]');
+            check(warden.disabled && warden.title.includes('unlock'), 'locked portrait explains unlock');
+            ranger.click();
+            check(picker.value === 'ranger' && ranger.getAttribute('aria-pressed') === 'true', 'portrait selects class');
+            warden.click();
+            check(picker.value === 'ranger', 'locked portrait cannot start a class');
+            picker.value = 'knight';
+            picker.dispatchEvent(new Event('change'));
+            check(setup.dataset.portrait === 'knight' && ranger.getAttribute('aria-pressed') === 'false', 'picker updates art');
+            setup.querySelector('[data-setup-cancel]').click();
+            root.dataset.canvasHud = 'on';
             game.openSetup("campaign");
             check(!setup.hidden, "setup opens");
             check(!next.disabled, "Start must be tappable before a skill is chosen");

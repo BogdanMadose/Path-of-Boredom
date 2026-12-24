@@ -1,11 +1,21 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { drawHud } from '../../Path of Boredom.Game/wwwroot/js/arpg-hud.js';
+import { drawBossBar, drawHud } from '../../Path of Boredom.Game/wwwroot/js/arpg-hud.js';
 import { createState } from '../../Path of Boredom.Game/wwwroot/js/arpg-engine.js';
 
 const client = fs.readFileSync(new URL('../../Path of Boredom.Game/wwwroot/js/arpg.js', import.meta.url), 'utf8');
 assert.ok(!client.includes('KeyQ:'), 'automatic skills have no Q shortcut');
 assert.ok(!client.includes('manual ? "Q"'), 'skill bar never advertises the removed Q shortcut');
+for (const [health, active] of [[301, 2], [201, 2], [200, 1], [101, 1], [100, 0], [0, 0]]) {
+    const markers = [], fills = [];
+    const ctx = new Proxy({
+        fill() { if (this.fillStyle === '#e47133') markers.push(this.fillStyle); },
+        fillRect(x, y, w, h) { if (h === 8) fills.push(w); }
+    }, { get: (obj, key) => obj[key] ?? (() => {}) });
+    drawBossBar(ctx, { health, maxHealth: 300 }, '#fff', 0, 0, 300);
+    assert.equal(markers.length, active, 'phase marker changes at the combat threshold');
+    assert.ok(Math.abs(fills[0] - Math.min(300, health)) < 1e-6, 'boss health preserves exact fill');
+}
 for (const autoAttack of [false, true]) for (const [width, height] of [[844, 390], [1100, 650], [1280, 756], [1827, 1080]]) {
     const labels = [], stack = [];
     const state = createState();

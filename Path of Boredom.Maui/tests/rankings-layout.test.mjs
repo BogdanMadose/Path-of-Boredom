@@ -6,7 +6,8 @@ import { dumpBrowserDom } from './browser-dom.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const page = fs.readFileSync(path.join(root, 'Path of Boredom.Game/Components/Pages/Rankings.razor'), 'utf8');
-const css = fs.readFileSync(path.join(root, 'Path of Boredom.Game/Components/Pages/Rankings.razor.css'), 'utf8');
+const css = ['Components/Pages/Rankings.razor.css', 'wwwroot/css/desktop-shell.css']
+    .map(file => fs.readFileSync(path.join(root, 'Path of Boredom.Game', file), 'utf8')).join('\n');
 assert.match(page, /class="class-boards"/);
 assert.match(page, /rows\.GroupBy\(row => row\.HeroClass\)/);
 assert.match(page, /data-hero-class="@board.Key"/);

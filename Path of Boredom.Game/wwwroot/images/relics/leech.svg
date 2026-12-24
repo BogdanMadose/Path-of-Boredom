@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Leech Fang</title>
+  <defs><radialGradient id="blood"><stop stop-color="#a5294b"/><stop offset="1" stop-color="#210e22"/></radialGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#blood)" stroke="#e5ad5a" stroke-width="2"/>
+  <path fill="#c3234b" d="M10 44Q2 22 25 13Q10 25 18 41L19 32 29 47Z M28 56Q49 56 55 29L47 37 48 30Z"/>
+  <path fill="#edceb0" stroke="#fff3d1" stroke-width="2" d="M24 23L44 13Q51 42 13 51Q30 37 24 23Z"/>
+  <path fill="#984355" d="M42 21Q43 39 17 49Q34 39 34 24Z"/><path fill="#fff9dc" d="M28 25L31 25 29 38Z"/>
+  <path fill="#9c5d33" stroke="#ffe092" stroke-width="2" d="M18 15L39 7 48 19 23 28Z"/>
+  <path fill="#ff4265" stroke="#ffd598" d="M33 9L40 16 32 24 25 17Z M45 39Q57 54 45 56Q34 54 45 39Z"/>
+  <path fill="#fff3db" d="M28 17L33 11V17Z M44 44L44 51 41 50Z"/>
+</svg>

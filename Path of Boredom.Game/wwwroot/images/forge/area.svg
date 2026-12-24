@@ -7,4 +7,8 @@
   <circle cx="32" cy="32" r="9" fill="url(#orb)" stroke="#ffe6aa" stroke-width="1.5"/>
   <path d="M32 3v8m0 42v8M3 32h8m42 0h8M12 12l6 6m28 28 6 6m0-40-6 6M18 46l-6 6" stroke="#e9c47f" stroke-width="1.5" stroke-linecap="round"/>
   <path d="m32 22 2 8 8 2-8 2-2 8-2-8-8-2 8-2Z" fill="#fff6ce" opacity=".8"/>
+  <path d="M7 32Q11 8 32 7L24 11 29 13Q16 13 7 32Z M57 32Q53 56 32 57L40 53 35 51Q48 51 57 32Z" fill="#ffa44b" stroke="#fff0ae"/>
+  <path fill="#88f3ef" d="M12 33Q14 48 33 51L24 46 27 45Q17 43 12 33Z M52 31Q50 16 31 13L40 18 37 19Q47 21 52 31Z"/>
+  <path fill="#fffddc" d="M32 18L35 29 46 32 35 35 32 46 29 35 18 32 29 29Z"/>
+  <rect x="2" y="2" width="60" height="60" rx="11" fill="none" stroke="#eab96c" stroke-width="2"/>
 </svg>

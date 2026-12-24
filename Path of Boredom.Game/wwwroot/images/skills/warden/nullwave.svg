@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Siege wave</title><rect width="64" height="64" rx="12" fill="#152330"/><g stroke="#c3d9ef" stroke-width="2.5" fill="#6785a2" stroke-linejoin="round"><path d="M15 12l11-5 3 12-8 3zM37 7l12 5-7 10-9-3zM52 17l6 11-12 4-3-8zM58 37l-6 11-10-7 3-8zM48 52l-11 6-4-12 8-3zM27 58l-12-6 7-10 8 3zM12 48L6 37l12-4 3 8zM6 27l6-11 10 7-3 8z"/><circle cx="32" cy="32" r="9" fill="none" stroke-dasharray="3 4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Siege wave</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#223d60"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#caefff"/><stop offset=".48" stop-color="#6089ab"/><stop offset="1" stop-color="#223d60"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#caefff"/><stop offset=".48" stop-color="#6089ab"/><stop offset="1" stop-color="#223d60"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M8 49Q35 45 14 14Q45 15 41 35L51 23 56 41 30 55Z" fill="url(#flare)" stroke="#6089ab" stroke-width="1.6"/>
+    <path d="M12 16L24 12 43 31 25 52 13 48 29 31Z M35 14L44 13 57 30 44 48 38 47 48 30Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M12 16L24 12 43 31 25 52 13 48 29 31Z M35 14L44 13 57 30 44 48 38 47 48 30Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M17 17L24 16 38 31 25 45 33 31Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

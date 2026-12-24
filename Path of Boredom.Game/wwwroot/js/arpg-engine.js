@@ -19,24 +19,21 @@ export { LAST_WAVE } from "./arpg-campaign.js";
 import { LEVEL_CARDS, drawLevelCards, levelCardAvailable } from "./arpg-cards.js";
 import { DIFFICULTIES, difficultyFor } from "./arpg-difficulty.js";
 import { HERO_CLASSES, classFor } from "./arpg-classes.js";
-import { ELITE_MODIFIERS, enemyDamageSource } from "./arpg-modifiers.js";
+import { ELITE_MODIFIERS, enemyDamageSource } from "./arpg-elite-modifiers.js";
 import { SKILL_KEYS, SLOTTABLE_SKILLS, AUTO_COOLDOWN, EXTRA_SKILLS, NEW_SKILLS, combatSkillDefinition, newSkillTree, skillUnlocked, skillSelected, needsSkillChoice } from "./arpg-skills.js";
 import { updateCombatFacing } from "./arpg-facing.js";
 import { skillRangeBonus } from "./arpg-skill-trees.js";
 import { arenaHazards, hazardPhase } from "./arpg-hazards.js";
 import { encounterForWave, encounterKind, encounterElite, encounterFormation } from "./arpg-encounters.js";
 import { newRunSystems, equipmentStyle, resolveChallenge } from "./arpg-run-systems.js";
-import { bossProfile } from "./arpg-bosses.js";
+import { bossProfile, observeBossRecovery, beginBossRecovery } from "./arpg-boss-combat.js";
 import { skillDamageType, incomingDamageType, mitigateDamage, enemyDamageType, hazardDamageType, enemyDefense } from "./arpg-damage.js";
 import { newAdventures, awardBossRelic, discoverChapter, buildSynergy } from "./arpg-adventures.js";
 import { bossDanger, bossShapes } from "./arpg-boss-patterns.js";
 import { RELICS, hasRelic, rollRelic } from "./arpg-relics.js";
-import { observeBossRecovery, beginBossRecovery } from './arpg-boss-combat.js';
 import { isDemo, classAvailable, campaignWaveLimit, demoComplete, requireEditionState } from './arpg-edition.js';
-// Logical canvas resolution (not the real on-screen pixel size — arpg-graphics.js scales this to
-// fit the actual canvas). All position math throughout this file is in these logical units.
-export const WIDTH = 1100;
-export const HEIGHT = 650;
+import { WIDTH, HEIGHT, MARGIN } from './arpg-arena-geometry.js';
+export { WIDTH, HEIGHT };
 // Maximum number of health flasks a player can carry at once, regardless of class or upgrades.
 export const MAX_FLASKS = 5;
 // Class-mastery relay forks (extra chain jumps), set from the meta profile when a run starts/loads.
@@ -55,8 +52,6 @@ export const MASTERY = {
     critDamage: { name: "Endless ruin", detail: "+2 percentage points critical damage" },
     warding: { name: "Warding sigil", detail: "+0.5 percentage points spell resistance; total capped at 60%" }
 };
-// How far from the canvas edge the player and enemies are clamped to.
-const MARGIN = 42;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -490,7 +485,7 @@ function hitEnemy(state, enemy, damage, piercing = false, skill = "attack") {
     if (critical && (enemy.kind === "boss" || enemy.health <= 0) && state.time - (state.lastHitStop ?? -Infinity) > 0.8) {
         state.lastHitStop = state.time;
         state.hitStop = Math.max(state.hitStop ?? 0, 0.03);
-        state.shake = Math.max(state.shake ?? 0, 0.06);
+        state.shake = Math.max(state.shake ?? 0, 0.16);
     }
     if (!state.effects.some(item => item.kind === 'impact' && item.target === enemy && item.life > 0.12)) {
         const impact = effect(state, 'impact', enemy.x, enemy.y, damageType === 'magical' ? '#b6a0ff' : '#ffd5a0', '', enemy.radius + 5);

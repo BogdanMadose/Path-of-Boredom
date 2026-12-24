@@ -4,13 +4,13 @@
   {"fps":60,"scale":0.24,"anchor":[240,298],"grips":{"armL":[-115,184],"armR":[132,99]},"maulAngle":-21,
    "drift":{"breastplate":[0,0,2,0],"helm":[1,0,3,0.3],"maul":[1.1,0,3,0.6],"cape":[2.2,0,1,2],"apron":[-1.4,0,0,1]},
    "poses":{
-    "attacks":["forge","sweep","inferno"],"idle":{},
+    "attacks":["forge","sweep","inferno"],"idle":{},"strikeStart":[0.74,0.78,0.82],
     "walkA":{"left":[4,-4,-9],"right":[-4,4,6],"apron":[-5,0,2],"cape":[4,0,3],"maul":[2,0,-3]},
     "walkB":{"right":[-4,4,-9],"left":[4,-4,6],"apron":[5,0,-2],"cape":[-4,0,-3],"maul":[-2,0,3]},
     "forgeWindup":{"root":[6,0,-8],"maul":[43,-18,-54],"helm":[-6,0,-3],"cape":[-9,0,-14]},
     "forgeImpact":{"root":[-7,0,13],"maul":[-9,0,18],"helm":[6,0,8],"apron":[8,0,8]},
-    "sweepWindup":{"root":[-10,0,6],"maul":[12,-42,-35],"helm":[10,0,2],"apron":[-8,0,0]},
-    "sweepImpact":{"root":[10,0,-4],"maul":[24,54,-14],"helm":[-12,0,0],"cape":[14,-3,7]},
+    "sweepWindup":{"root":[-10,0,6],"maul":[-5,-42,-35],"helm":[10,0,2],"apron":[-8,0,0]},
+    "sweepImpact":{"root":[10,0,-4],"maul":[43,54,-14],"helm":[-12,0,0],"cape":[14,-3,7]},
     "infernoWindup":{"root":[0,0,14],"maul":[21,0,6],"helm":[0,0,12],"apron":[0,0,-5]},
     "infernoImpact":{"root":[0,0,-13],"maul":[21,0,-103],"helm":[0,0,-12],"cape":[-7,0,-20],"apron":[-10,0,3]}
   }}</metadata>

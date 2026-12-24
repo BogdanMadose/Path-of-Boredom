@@ -5,6 +5,7 @@
 // cheap animated parts (legs, blades, glows) are drawn live. A hit-flash variant is baked lazily the
 // first time it's needed, so flashing costs the same as normal drawing. The cache is capped.
 import { drawGlow } from "./arpg-sprite-cache.js";
+import { drawMobSvg } from "./arpg-mob-svg.js";
 
 const SCALE = 2;
 const sprites = new Map();
@@ -448,7 +449,8 @@ for (const [kind, color] of Object.entries(CASTER_COLORS)) {
 }
 
 // Draws the enemy if this module has art for its kind; returns false so the caller can fall back.
-export function drawMob(ctx, actor, facing, stride, strike, time) {
+export function drawMob(ctx, actor, facing, stride, strike, time, reduced = false) {
+    if (drawMobSvg(ctx, actor, facing, stride, strike, time, reduced)) return true;
     const art = ART[actor.kind];
     if (!art) return false;
     const key = actor.kind;

@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Execution arc</title><rect width="64" height="64" rx="12" fill="#281a13"/><g stroke="#ffc397" stroke-width="2.5" stroke-linejoin="round"><path d="M14 12c34-6 49 29 23 43 16-24 5-35-23-43z" fill="#e9784f"/><path d="M10 52l32-32M7 43l13 13" stroke="#fff1c0"/><path d="M17 26l-9 7M23 32l-9 7M28 39l-8 8" fill="none"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Execution arc</title>
+  <defs>
+    <radialGradient id="coal" cx=".63" cy=".42" r=".7"><stop stop-color="#922f1e"/><stop offset=".56" stop-color="#37151a"/><stop offset="1" stop-color="#0e0d15"/></radialGradient>
+    <linearGradient id="brass" x2=".65" y2="1"><stop stop-color="#fff2b8"/><stop offset=".28" stop-color="#d7984b"/><stop offset=".5" stop-color="#553023"/><stop offset=".77" stop-color="#f0bb68"/><stop offset="1" stop-color="#764025"/></linearGradient>
+    <linearGradient id="ember" x2=".8" y2="1"><stop stop-color="#a82c18"/><stop offset=".35" stop-color="#ff6b21"/><stop offset=".62" stop-color="#ffda75"/><stop offset="1" stop-color="#f34221"/></linearGradient>
+    <linearGradient id="silver" x2=".15" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#d5e9ea"/><stop offset="1" stop-color="#728794"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="11" fill="url(#coal)" stroke="url(#brass)" stroke-width="2"/>
+  <path d="M5 24V12L12 5H25M39 59H52L59 52V40" stroke="#c28a4d" fill="none"/>
+  <path d="M6 21Q34-5 54 18Q70 42 30 58Q54 39 40 24Q29 13 6 21Z" fill="#b52c1c"/>
+  <path d="M7 19C42-10 85 32 32 57L42 45 37 47 47 35 41 36Q48 23 31 17L32 20 21 16Z" fill="url(#ember)"/>
+  <path d="M8 18C39-5 84 29 33 56C75 29 39 0 8 18Z" fill="#fff8c4"/>
+  <path d="M14 24Q32 15 39 29M39 36L33 43M7 36L19 25" fill="none" stroke="#ff783c" stroke-width="1.6"/>
+  <g stroke="#180f18" stroke-width="2" stroke-linejoin="round">
+    <path d="M7 53L22 38 27 43 11 58Z" fill="#784135"/>
+    <path d="M17 39L40 14 55 8 48 23 25 47Z" fill="url(#silver)"/>
+    <path d="M9 34L19 36 28 45 30 55 24 51 22 45 16 40 11 40Z" fill="url(#brass)"/>
+    <path d="M7 49L15 56 8 59 4 55Z" fill="url(#brass)"/>
+  </g>
+  <path d="M21 41L53 10 47 22 25 45Z" fill="#506174"/>
+  <path d="M25 39L52 11 30 37Z" fill="#fff6d1"/>
+  <path d="M14 41L21 35 27 42 20 48Z" fill="#a6241d" stroke="#ffd47f" stroke-width="1.8"/>
+  <path d="M20 37L22 41 20 45 18 41Z M48 5L49 12 57 14 49 16 47 23 46 16 39 14 46 12Z" fill="#fffad9"/>
+  <path d="M12 23L14 27 12 31 10 27ZM34 48L36 51 33 54 32 51ZM54 38L56 41 53 45 52 42Z" fill="#ffbd52"/>
+</svg>

@@ -1,5 +1,5 @@
 // Stable rank keys and caps preserve existing saves; branch effects belong to each ability.
-import { SORCERER_TREES } from './arpg-sorcerer.js';
+import { SORCERER_TREES } from './arpg-sorcerer-skills.js';
 const branch = (name, detail, icon = '✦') => ({ name, detail, icon });
 const tree = (root, shape, keystone, mastery) => ({ potency: root, reach: shape, ember: branch(keystone, '', '◆'), recovery: mastery });
 export const CLASS_SKILL_TREES = {

@@ -1,19 +1,17 @@
-import { mapIndexForWave } from "./arpg-campaign.js";
-import { bossPose } from './arpg-boss-combat.js';
+import { drawBossSvg } from './arpg-boss-svg.js';
 
-export const BOSS_PROFILES = [
-    { id: "hollow", title: "The oath that outlived its king", radius: 135, fan: [-0.6, -0.3, 0, 0.3, 0.6], rays: 8, speed: 175, recovery: 1.2, interval: 3.2, warning: "BELLFALL — LEAVE THE CIRCLE", lore: "Once the king's shield, the Hollow Warden still guards an empty throne. Every toll of the bell is an order he can no longer refuse. Break his armor, and listen for the name he has forgotten." },
-    { id: "marsh", title: "Keeper of the drowned names", radius: 165, fan: [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75], rays: 10, speed: 130, recovery: 1.5, interval: 3.5, warning: "DROWNED TIDE — REACH DRY GROUND", lore: "The Mire Sovereign wears reeds where a crown should be. The drowned gave it their names so they would not vanish. Beneath its slow, widening tides, those names still call for shore." },
-    { id: "citadel", title: "The smith of daylight's cage", radius: 120, fan: [-0.4, -0.2, 0, 0.2, 0.4], rays: 8, speed: 230, recovery: 1, interval: 2.7, warning: "FURNACE STRIKE — CLEAR THE FORGE", lore: "The Cinder Tyrant forged the six cages that held the dawn. He mistook obedience for devotion, until his furnace consumed the hands that fed it. His hammer still strikes for a king who will never return." },
-    { id: "glacier", title: "A reflection that learned to rule", radius: 145, fan: [-0.9, -0.45, 0, 0.45, 0.9], rays: 6, speed: 165, recovery: 1.4, interval: 3.1, warning: "GLASS SHATTER — LEAVE THE FRACTURE", lore: "The Glass Regent remembers every face frozen in the Expanse. It borrowed those faces until none remained its own. Between its shards, your reflection waits with a warning it cannot speak." },
-    { id: "archive", title: "Author of the final page", radius: 110, fan: [-0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8], rays: 12, speed: 155, recovery: 1.3, interval: 3.3, warning: "ERASURE — LEAVE THE SEAL", lore: "The Nameless Archivist erased its own name to keep the prisoner's secret. Now it writes futures in lightning and burns every page that promises escape. Your sister left one sentence it could not destroy." },
-    { id: "rift", title: "The hunger beyond the bell", radius: 180, fan: [-0.7, -0.35, 0, 0.35, 0.7], rays: 14, speed: 145, recovery: 1.6, interval: 3.6, warning: "UNMAKING — ESCAPE THE VOID", lore: "The Unmaking is not a king or a god. It is the space left when a promise is broken. The bell kept it outside the world; carrying the six dawns, you must teach that darkness to end." }
-];
-const recoveryWindows = [0.75, 0.9, 0.7, 0.85, 0.8, 1];
-BOSS_PROFILES.forEach((profile, index) => { profile.recovery = recoveryWindows[index]; });
-export const bossProfile = wave => BOSS_PROFILES[mapIndexForWave(wave)];
+export function bossPose(actor, time, reduced = false) {
+    if (reduced) return { bob: 0, sway: 0, anticipation: 0, strike: 0, stride: 0 };
+    const windup = Math.max(actor.winding ?? 0, actor.attackWindup ?? 0);
+    const anticipation = windup > 0 ? Math.sin(Math.min(1, Math.max(0, 1 - windup / 1.1)) * Math.PI / 2) : 0;
+    const strike = Math.sin(Math.PI * Math.min(1, (actor.swing ?? 0) / 0.3));
+    const stride = actor.moving ? Math.sin(actor.stridePhase ?? 0) : 0;
+    return { bob: Math.sin(time * 2.1) * 1.5 - Math.abs(stride) * 1.5,
+        sway: Math.sin(time * 1.7) * 0.025 + stride * 0.025, anticipation, strike, stride };
+}
 
 export function drawBoss(ctx, actor, map, time, reduced = false) {
+    if (drawBossSvg(ctx, actor, map.id, time, reduced)) return;
     const r = actor.radius;
     const pose = bossPose(actor, time, reduced);
     const animationTime = reduced ? 0 : time;

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" fill="none" stroke="#ffd9a0">
+  <defs>
+    <g id="ray">
+      <path d="M150 24L157 50 150 69 143 50Z M140 77L150 67 160 77 150 110Z"/>
+      <path d="M150 37L153 50 150 56 147 50Z M150 76L154 80 150 99Z" fill="#ffd9a0"/>
+    </g>
+    <g id="quarter"><use href="#ray"/><use href="#ray" transform="rotate(45 150 150)"/></g>
+  </defs>
+  <g opacity=".18">
+    <circle cx="150" cy="150" r="111"/><circle cx="150" cy="150" r="104" stroke-width="4" stroke-dasharray="1 7.168"/>
+    <circle cx="150" cy="150" r="88"/><circle cx="150" cy="150" r="40"/>
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90 150 150)"/>
+    <use href="#quarter" transform="rotate(180 150 150)"/><use href="#quarter" transform="rotate(270 150 150)"/>
+    <path d="M150 110L190 150 150 190 110 150Z M150 122L178 150 150 178 122 150Z"/>
+  </g>
+</svg>

@@ -1,3 +1,5 @@
+import { drawBoltTrail, drawFacet, drawLaneMarks, drawWavefront, strokeWarning } from './arpg-combat-art.js';
+
 export const BOSS_MOVES = {
     hollow: ['BELLFALL — LEAVE THE CIRCLE', 'OATH CHARGE — STEP SIDEWAYS', 'BELL ECHO — CLOSE THE DISTANCE'],
     marsh: ['MIREFALL — LEAVE THE CIRCLE', 'DROWNED MARK — LEAVE YOUR OLD POSITION', 'REED TRAP — BETWEEN THE POOLS'],
@@ -67,11 +69,15 @@ export function drawBossDanger(ctx, profile, enemy) {
     for (const shape of bossShapes(profile, enemy)) {
         ctx.save(); ctx.translate(shape.x, shape.y);
         if (shape.kind === 'lane') {
-            ctx.rotate(shape.angle); ctx.fillRect(0, -shape.width / 2, shape.length, shape.width); ctx.strokeRect(0, -shape.width / 2, shape.length, shape.width);
+            ctx.rotate(shape.angle);
+            ctx.beginPath(); ctx.rect(0, -shape.width / 2, shape.length, shape.width); ctx.fill(); strokeWarning(ctx);
+            ctx.save(); ctx.strokeStyle = '#fff5d5'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
+            drawLaneMarks(ctx, shape.length, shape.width);
         } else {
             ctx.beginPath(); ctx.arc(0, 0, shape.radius, 0, Math.PI * 2);
-            if (shape.inner) ctx.arc(0, 0, shape.inner, 0, Math.PI * 2, true);
-            ctx.fill('evenodd'); ctx.stroke();
+            if (shape.inner) { ctx.moveTo(shape.inner, 0); ctx.arc(0, 0, shape.inner, 0, Math.PI * 2, true); }
+            ctx.fill('evenodd'); strokeWarning(ctx);
+            ctx.strokeStyle = '#fff5d5'; ctx.lineWidth = 1.2; ctx.stroke();
         }
         ctx.restore();
     }
@@ -133,14 +139,16 @@ function laneStrike(ctx, shape, t, progress, fade) {
 
 function circleStrike(ctx, shape, t, progress, fade) {
     const inner = shape.inner ?? 0, impact = Math.min(1, progress * 3.5);
-    const area = () => { ctx.beginPath(); ctx.arc(0, 0, shape.radius, 0, Math.PI * 2); if (inner) ctx.arc(0, 0, inner, 0, Math.PI * 2, true); };
+    const area = () => { ctx.beginPath(); ctx.arc(0, 0, shape.radius, 0, Math.PI * 2); if (inner) { ctx.moveTo(inner, 0); ctx.arc(0, 0, inner, 0, Math.PI * 2, true); } };
     const glow = ctx.createRadialGradient(0, 0, inner, 0, 0, shape.radius);
     glow.addColorStop(0, t.style === 'void' ? t.dark : t.core); glow.addColorStop(1, t.edge);
     ctx.globalAlpha = (progress < 0.12 ? 0.9 : 0.55) * fade; ctx.fillStyle = glow; area(); ctx.fill('evenodd');
+    ctx.clip('evenodd');
     // Shockwave: expands outward (or collapses inward for the void).
     const wave = t.style === 'void' ? shape.radius - (shape.radius - inner) * impact : inner + (shape.radius - inner) * impact;
-    ctx.globalAlpha = fade; ctx.strokeStyle = t.core; ctx.lineWidth = 6 * fade + 2;
-    ctx.beginPath(); ctx.arc(0, 0, Math.max(1, wave), 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = fade; ctx.strokeStyle = t.edge; ctx.lineWidth = 6 * fade + 2;
+    ctx.beginPath(); ctx.arc(0, 0, Math.max(1, wave), 0, Math.PI * 2); strokeWarning(ctx);
+    ctx.strokeStyle = t.core; ctx.lineWidth = 2.5; ctx.stroke();
     const count = Math.max(8, Math.round(shape.radius / 14));
     for (let i = 0; i < count; i++) {
         const r = jitter(i + shape.radius), a = i * Math.PI * 2 / count + r * 0.4;
@@ -180,17 +188,28 @@ export function drawBossStrike(ctx, item, progress) {
     const theme = STRIKE_THEMES[item.bossId] ?? STRIKE_THEMES.hollow, fade = 1 - progress;
     for (const shape of item.shapes ?? []) {
         ctx.save(); ctx.translate(shape.x, shape.y);
-        if (shape.kind === 'lane') { ctx.rotate(shape.angle); laneStrike(ctx, shape, theme, progress, fade); }
+        if (shape.kind === 'lane') {
+            ctx.rotate(shape.angle);
+            ctx.beginPath(); ctx.rect(0, -shape.width / 2, shape.length, shape.width); ctx.clip();
+            laneStrike(ctx, shape, theme, progress, fade);
+            const head = shape.length * Math.min(1, progress / 0.28);
+            ctx.globalAlpha = fade; ctx.strokeStyle = theme.edge; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.rect(0, -shape.width / 2, head, shape.width); strokeWarning(ctx);
+            ctx.lineWidth = 2; ctx.strokeStyle = theme.core; ctx.stroke();
+        }
         else circleStrike(ctx, shape, theme, progress, fade);
+        ctx.globalAlpha = fade;
+        drawWavefront(ctx, theme.style, theme.edge, theme.core, shape.length ?? shape.radius, progress * 2.4,
+            Math.PI, shape.inner ?? 0, shape.width ?? 0);
         ctx.restore();
     }
 }
 
 // Boss projectiles: larger than mob bolts and shaped per realm so they never blend in.
 const BOSS_IDS = ['hollow', 'marsh', 'citadel', 'glacier', 'archive', 'rift'];
-export function drawBossProjectile(ctx, bolt, time, lite = false) {
+export function drawBossProjectile(ctx, bolt, time, lite = false, reduced = false) {
     const t = STRIKE_THEMES[BOSS_IDS[(bolt.boss - 1) % 6]] ?? STRIKE_THEMES.hollow;
-    const angle = Math.atan2(bolt.vy, bolt.vx), spin = time * 8 + bolt.x * 0.05;
+    const angle = Math.atan2(bolt.vy, bolt.vx), spin = reduced ? 0 : time * 8 + bolt.x * 0.05;
     ctx.save(); ctx.translate(bolt.x, bolt.y);
     if (!lite) {
         ctx.globalAlpha = 0.35; ctx.fillStyle = t.edge;
@@ -198,9 +217,8 @@ export function drawBossProjectile(ctx, bolt, time, lite = false) {
         ctx.globalAlpha = 1;
     }
     ctx.rotate(angle);
-    // Trail
-    ctx.lineCap = 'round'; ctx.strokeStyle = t.edge; ctx.globalAlpha = 0.6; ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.moveTo(-38, 0); ctx.lineTo(0, 0); ctx.stroke(); ctx.globalAlpha = 1;
+    drawBoltTrail(ctx, t.edge, t.core, 38, lite);
+    if (!lite) drawFacet(ctx, t.style, t.edge, t.core, 1.35);
     ctx.fillStyle = t.edge; ctx.strokeStyle = t.dark; ctx.lineWidth = 2;
     switch (t.style) {
         case 'quake': // bell shard

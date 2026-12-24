@@ -5,6 +5,8 @@
 // frame, unlike enemies which are simpler shapes) and orb/glow primitives used throughout arpg.js's
 // enemy art. Nothing here reads or mutates game state beyond the read-only arguments passed in.
 import { angleDifference } from "./arpg-facing.js";
+import { drawHeroSvg } from "./arpg-hero-svg.js";
+import { drawHeroRig } from "./arpg-hero-rig.js";
 
 // Small LRU-ish cache of pre-rendered offscreen canvases (bodySprite/drawOrb), keyed by a string
 // describing the sprite's parameters (e.g. "orb:8:#ff0000"). Capped at 128 entries (see the
@@ -237,7 +239,76 @@ function drawTrimUnderlay(ctx, trim, time, reduced, flutter) {
     };
 }
 
-export function drawHero(ctx, actor, hero, stride, strike, time, reduced, trim = "") {
+const inscriptions = {
+    upgrade: 'M-4 2L0 -2 4 2M-3 -2L0 -5 3 -2M0 -2V5',
+    knight: 'M0 -5V5M-3 1H3M-2 -3L0 -5 2 -3M-4 -1L-3 3 0 5 3 3 4 -1',
+    ranger: 'M-4 3Q0 -6 4 3ZM0 4V-5M-2 -3L0 -5 2 -3',
+    warden: 'M-4 -4H4V-1H-4ZM0 -1V5M-2 4H2M-2 -4V-1M2 -4V-1',
+    sorcerer: 'M0 -5L3 0 0 5 -3 0ZM-5 2Q-4 -1 5 -2Q4 1 -5 2Z',
+    fury: 'M0 -5L2 -1 4 -2 3 3 0 5 -3 3 -4 -2 -2 0ZM0 4V1',
+    haste: 'M-5 -2H2Q5 -2 3 -5M-4 1H4M-2 4H1Q4 4 4 1',
+    ward: 'M0 -5L4 -3 3 2 0 5 -3 2 -4 -3ZM0 -2V2M-2 0H2',
+    magnet: 'M-4 -4V1A4 4 0 0 0 4 1V-4H1V1Q0 3 -1 1V-4ZM-4 -1H-1M1 -1H4'
+};
+const seals = new Map();
+function drawSeal(ctx, key, color, x, y, scale) {
+    if (!seals.has(key)) seals.set(key, new Path2D(inscriptions[key]));
+    ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(8, 0); ctx.lineTo(0, 9); ctx.lineTo(-8, 0); ctx.closePath();
+    ctx.fillStyle = '#10131e'; ctx.fill();
+    ctx.strokeStyle = '#090d14'; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = '#fff6d5'; ctx.lineWidth = 1.4; ctx.stroke(seals.get(key));
+    ctx.restore();
+}
+
+function drawMastery(ctx, id, trim, time, reduced) {
+    ctx.save();
+    ctx.globalAlpha *= reduced ? 0.9 : 0.88 + Math.sin(time * 2) * 0.1;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 26, 16, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = '#10131ecc'; ctx.lineWidth = 3.4; ctx.stroke();
+    ctx.strokeStyle = trim; ctx.lineWidth = 1.4;
+    ctx.stroke();
+    for (const x of [-26, 26]) polygon(ctx, [[x, -4], [x + 3, 0], [x, 4], [x - 3, 0]], trim, '#141922', 1);
+    drawSeal(ctx, id, trim, 0, 17, 0.95);
+    ctx.restore();
+}
+
+export function drawPickupAuras(ctx, player, powers, buffs, time, reduced) {
+    let count = 0;
+    for (const power of powers) if (buffs[power.key] > 0) count++;
+    if (!count) return;
+    ctx.save(); ctx.translate(player.x, player.y);
+    ctx.globalAlpha *= reduced ? 1 : 0.9 + Math.sin(time * 3) * 0.1;
+    const rx = 46, ry = 32;
+    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = '#100e19bb'; ctx.lineWidth = 4; ctx.stroke();
+    let index = 0;
+    for (const power of powers) {
+        if (!(buffs[power.key] > 0)) continue;
+        const start = Math.PI * index / count, end = Math.PI * ++index / count;
+        ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, start, end);
+        ctx.moveTo(rx * Math.cos(start), -ry * Math.sin(start));
+        ctx.ellipse(0, 0, rx, ry, 0, -start, -end, true);
+        ctx.strokeStyle = power.color + '36'; ctx.lineWidth = 6; ctx.stroke();
+        ctx.strokeStyle = power.color; ctx.lineWidth = 1.6; ctx.stroke();
+    }
+    index = 0;
+    for (const power of powers) {
+        if (!(buffs[power.key] > 0)) continue;
+        const angle = Math.PI * (index++ + 0.5) / count;
+        drawSeal(ctx, power.key, power.color, rx * Math.cos(angle), ry * Math.sin(angle), 0.82);
+    }
+    ctx.restore();
+}
+
+export function drawHero(ctx, actor, hero, stride, strike, time, reduced, trim = "", detail = 'balanced') {
+    const svgHero = { blade: 'knight', bow: 'ranger', hammer: 'warden', staff: 'sorcerer' }[hero.weaponType];
+    const underlay = trim ? () => drawMastery(ctx, svgHero, trim, time, reduced) : null;
+    if (svgHero && (drawHeroRig(ctx, actor, svgHero, time, reduced, underlay, detail, trim)
+        || drawHeroSvg(ctx, actor, svgHero, time, reduced, underlay))) return;
     if (hero.weaponType === "staff") {
         ctx.save(); ctx.rotate(actor.facing + Math.PI / 2);
         if (actor.invulnerable > 0) ctx.globalAlpha *= reduced ? 0.8 : 0.72 + Math.sin(time * 18) * 0.12;
@@ -377,13 +448,85 @@ export function decorateFloor(ctx, map, random, width, height) {
     ctx.restore();
 }
 
+// Keep decorative silhouettes along the walls, outside the main combat lane.
+function drawArenaDetails(ctx, map, t, width, height) {
+    for (let i = 0; i < 6; i++) {
+        const row = Math.floor(i / 2), phase = i * 2.4;
+        const sway = Math.sin(t * 1.6 + phase), lift = Math.sin(t * 2.3 + phase);
+        ctx.save();
+        ctx.translate(i % 2 ? width - 22 : 22, height * (0.24 + row * 0.26) + (i % 2 ? 12 : -12));
+        if (i % 2) ctx.scale(-1, 1);
+        ctx.lineJoin = 'round'; ctx.lineWidth = 1.3;
+        ctx.globalAlpha = 0.82;
+        ctx.fillStyle = '#070b1199'; ctx.beginPath(); ctx.ellipse(2, 13, 17, 5, 0, 0, Math.PI * 2); ctx.fill();
+        switch (map.id) {
+            case 'hollow': {
+                const d = 3 * sway;
+                polygon(ctx, [[-11,-19],[10,-19],[10+d,11],[4+d,6],[d,20],[-9+d,10]], '#632e29', '#ac8554', 1.2);
+                polygon(ctx, [[0,-14],[5,-5],[d,6],[-5,-5]], '#ca9959', '#432023', 1);
+                ctx.strokeStyle = '#d0ad72'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(-15,-19); ctx.lineTo(15,-19); ctx.stroke();
+                break;
+            }
+            case 'marsh': {
+                const ripple = (t * 0.38 + i * 0.37) % 1;
+                ctx.strokeStyle = '#94c8a5'; ctx.globalAlpha = 0.6 * (1 - ripple);
+                ctx.beginPath(); ctx.ellipse(5, 12, 7 + 18 * ripple, 3 + 6 * ripple, 0, 0, Math.PI * 2); ctx.stroke();
+                ctx.globalAlpha = 0.88;
+                for (let j = -2; j <= 2; j++) {
+                    const x = j * 6 + 3 * sway;
+                    polygon(ctx, [[j*3,12],[x-2,0],[x,-19+Math.abs(j)*5],[j*3+3,12]], j % 2 ? '#799054' : '#405b40', '#233830', 1);
+                }
+                break;
+            }
+            case 'citadel':
+                polygon(ctx, [[-13,-8],[9,-12],[15,9],[-8,13]], '#29232a', '#88644a', 2);
+                ctx.strokeStyle = '#ff994b'; ctx.lineWidth = 2.3; ctx.globalAlpha = 0.65 + 0.23 * lift;
+                ctx.beginPath();
+                for (let j = -1; j <= 1; j++) { ctx.moveTo(-7, j * 5 + 2); ctx.lineTo(8, j * 5 - 1); }
+                ctx.stroke();
+                for (let j = 0; j < 3; j++) {
+                    const rise = (t * 0.72 + i * 0.3 + j / 3) % 1;
+                    ctx.globalAlpha = 1 - rise; ctx.fillStyle = '#ffd191'; ctx.fillRect(j * 5 - 5 + sway * 3, -rise * 31, 2, 3);
+                }
+                break;
+            case 'glacier':
+                for (let j = -1; j <= 1; j++) {
+                    const x = j * 9, tip = -24 + Math.abs(j) * 13;
+                    polygon(ctx, [[x-6,6],[x+j*5,tip],[x+6,8],[x,14]], '#497691', '#aeddef', 1);
+                    polygon(ctx, [[x-6,6],[x+j*5,tip],[x,12]], '#bbebf5', null);
+                }
+                ctx.globalAlpha = 0.5 + 0.45 * lift;
+                polygon(ctx, [[0,-29],[1,-22],[6,-21],[1,-20],[0,-13],[-1,-20],[-6,-21],[-1,-22]], '#ffffff', null);
+                break;
+            case 'archive':
+                for (let j = 0; j < 2; j++) {
+                    ctx.save(); ctx.translate(j * 9 - 5, j ? -8 + 4 * lift : 3); ctx.rotate(j ? 0.32 + sway * 0.25 : -0.28);
+                    polygon(ctx, [[-9,-11],[8,-11],[9,8],[4,12],[-9,11]], '#ceba91', '#594435', 1);
+                    ctx.fillStyle = '#66534d'; ctx.fillRect(-6,-6,10,1.5); ctx.fillRect(-6,-2,12,1); ctx.fillRect(-6,2,7,1);
+                    ctx.restore();
+                }
+                break;
+            case 'rift':
+                ctx.translate(0, -5 + lift * 5); ctx.rotate(0.21 * sway);
+                polygon(ctx, [[0,-20],[10,-3],[0,15],[-10,-3]], '#291a37', '#9861a2', 1.5);
+                polygon(ctx, [[0,-20],[0,15],[-10,-3]], '#643866', null);
+                polygon(ctx, [[0,-10],[3,-2],[0,6],[-3,-2]], '#f4ace6', null);
+                ctx.fillStyle = '#bd87da'; ctx.fillRect(13, -9 - 6 * sway, 3, 5); ctx.fillRect(-14, 4 + 4 * sway, 3, 3);
+                break;
+        }
+        ctx.restore();
+    }
+}
+
 // Draws a field of slowly drifting/twinkling particles (snow-like on Glacier, embers/motes
 // elsewhere) for ambient atmosphere. Particle positions are a deterministic function of frame time
 // and index rather than stored state, so there's nothing to update/store between frames — just
 // recomputed fresh each call. Frozen in place (t = 0) under reduced-motion.
-export function drawAtmosphere(ctx, map, time, reduced, width, height) {
+export function drawAtmosphere(ctx, map, time, reduced, width, height, lite = false) {
     const t = reduced ? 0 : time;
     ctx.save();
+    drawArenaDetails(ctx, map, lite ? 0 : t, width, height);
     for (let i = 0; i < 28; i++) {
         const x = (i * 137.3 + Math.sin(t * 0.2 + i) * 16 + width) % width;
         const y = (i * 89.7 - t * (map.id === "glacier" ? -9 : 6) + height * 100) % height;
@@ -397,42 +540,50 @@ export function drawAtmosphere(ctx, map, time, reduced, width, height) {
 // Draws the small pickup icon for a ground loot drop: a shadow, an optional glowing ring + gentle
 // bob animation for "important" drops (power-ups/forge upgrades/flasks, to draw the eye compared to
 // routine gold/gear drops), and then a per-kind icon shape (handled further below this comment).
-export function drawLootIcon(ctx, drop, color, weaponType, time, reduced) {
+// Silhouette, inset and polished edge share the same small local coordinate space.
+const lootArt = {
+    gold: ['#a85a21', '#ffcd55', 'M-8 -2Q0 -10 8 -2V3Q0 11 -8 3Z', 'M-8 -2A8 5 0 1 0 8 -2A8 5 0 1 0 -8 -2Z', 'M-6 -2Q-4 -6 3 -5M-2 -2L0 -4 2 -2 0 0Z'],
+    health: ['#9f263d', '#ff6672', 'M0 9C-20 -4 -7 -14 0 -7C7 -14 20 -4 0 9Z', 'M0 6Q-12 -3 -6 -7Q-3 -8 0 -4Q7 -11 8 -4Z', 'M0 -5V3M-4 -1H4'],
+    flask: ['#426374', '#ec3650', 'M-4 -12H4V-6C16 3 5 12 -4 8Q-13 3 -4 -6Z', 'M-7 -1Q-3 -3 1 -1T7 -1Q7 7 0 7T-7 -1Z M-4 -12H4V-9H-4Z', 'M-4 -8H4M-3 -5Q-8 -1 -4 3M1 5L4 3'],
+    armor: ['#324461', '#9cc3e8', 'M-10 -8L0 -12 10 -8 8 4 0 11 -8 4Z', 'M0 -9L7 -6 6 2 0 8Z M-8 -7L-2 -9 -2 1Z', 'M-8 -7L0 -10 8 -7M0 -9V7M-4 -2L0 2 4 -2'],
+    upgrade: ['#946039', '#f4da98', 'M-9 -10Q-3 -12 6 -10Q11 -9 8 -5H6V5Q11 6 8 10H-6Q-10 9 -7 5V-5Q-11 -6 -9 -10Z', 'M-6 -7H5V6H-6Z M-8 -9H6V-8H-8Z M-6 7H7V9H-6Z', 'M-7 -9H6M-6 7H1'],
+    blade: ['#b68042', '#b6d3ec', 'M-11 8L-6 3 -9 0 -7 -2 -4 0 5 -10 11 -12 10 -5 0 4 2 7 0 9 -3 6 -8 11Z', 'M-4 1L6 -9 10 -11 9 -6 -1 4Z', 'M-3 2L9 -10M-8 0L0 8'],
+    hammer: ['#9d643a', '#95bad8', 'M-11 8L-1 -4 -5 -8 0 -13 12 -3 7 3 3 0 -7 11Z', 'M-4 -8L0 -12 11 -3 7 2Z', 'M-3 -8L0 -11 9 -4M5 0L9 -5M-8 8L0 -2'],
+    bow: ['#9b652c', '#a1ec9a', 'M-9 -10Q8 -10 10 9L6 10Q5 -5 -10 -6Z M-10 8L5 -7 3 -9 11 -11 9 -3 7 -5 -8 10Z', 'M-9 -9Q6 -8 9 8L7 8Q5 -5 -9 -7Z M5 -8L10 -10 8 -5Z', 'M-9 -8L-8 8 8 9M-8 8L9 -9'],
+    staff: ['#b97d41', '#bc8bff', 'M-10 9L0 -4 -1 -10 4 -7 10 -11 9 -5 12 -1 5 0 -7 11Z', 'M2 -7L7 -13 11 -8 6 -3Z', 'M5 -8L7 -11M0 -6Q3 0 9 -2M-8 8L0 -2']
+};
+const lootPaths = new Map();
+function drawLootArt(ctx, key, color) {
+    const art = lootArt[key];
+    if (!lootPaths.has(key)) lootPaths.set(key, art.slice(2).map(d => new Path2D(d)));
+    const [shape, inset, glint] = lootPaths.get(key);
+    ctx.strokeStyle = '#100c19'; ctx.lineWidth = 3.4; ctx.stroke(shape);
+    ctx.fillStyle = art[0]; ctx.fill(shape);
+    ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke(shape);
+    ctx.fillStyle = art[1]; ctx.fill(inset);
+    ctx.strokeStyle = '#fff8db'; ctx.lineWidth = 1.35; ctx.stroke(glint);
+    if (key === 'upgrade') drawSeal(ctx, key, color, 0, 0, 0.68);
+}
+
+export function drawLootIcon(ctx, drop, color, weaponType, time, reduced, powerKey) {
     ctx.save(); ctx.translate(drop.x, drop.y);
     ctx.fillStyle = "#030a0d77"; ctx.beginPath(); ctx.ellipse(1, 5, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
-    const important = ["power", "upgrade", "flask"].includes(drop.kind);
+    const important = drop.kind !== 'gold' && drop.kind !== 'health';
     if (important) {
         ctx.strokeStyle = color + "55"; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.ellipse(0, 4, 12, 5, 0, 0, Math.PI * 2); ctx.stroke();
     }
     if (!reduced && important) ctx.translate(0, Math.sin(time * 2.5 + drop.x) * 1.5);
     ctx.lineJoin = "round";
-    if (drop.kind === "gold") {
-        ctx.fillStyle = "#8e652e"; ctx.beginPath(); ctx.ellipse(0, 2, 7, 5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#e0be6b"; ctx.beginPath(); ctx.ellipse(0, 0, 7, 5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#ffebaa"; ctx.lineWidth = 1; ctx.stroke(); ctx.fillStyle = "#8e652e"; ctx.fillRect(-1, -3, 2, 6);
-    } else if (drop.kind === "flask") {
-        polygon(ctx, [[-3, -10], [3, -10], [3, -5], [7, -1], [6, 7], [-6, 7], [-7, -1], [-3, -5]], "#c7e0df", "#edf5dc", 1);
-        ctx.fillStyle = "#b84243"; ctx.fillRect(-4, 0, 8, 6); ctx.fillStyle = "#aa7c48"; ctx.fillRect(-4, -12, 8, 4);
-        ctx.fillStyle = "#fff4d4"; ctx.fillRect(-3, -3, 2, 5);
-    } else if (drop.kind === "health") {
-        ctx.fillStyle = "#d3776a"; ctx.fillRect(-3, -8, 6, 16); ctx.fillRect(-8, -3, 16, 6);
-    } else if (drop.kind === "armor") {
-        polygon(ctx, [[-9, -8], [0, -11], [9, -8], [7, 4], [0, 11], [-7, 4]], "#7e95bb", color, 1);
-        ctx.strokeStyle = "#e8d7a6"; ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(0, 7); ctx.stroke();
-    } else if (drop.kind === "upgrade") {
-        polygon(ctx, [[-7, -9], [6, -9], [8, 7], [-5, 9]], "#e5d8b3", "#887660", 1);
-        ctx.strokeStyle = "#866391"; ctx.lineWidth = 1; ctx.strokeRect(-3, -5, 6, 7);
-        ctx.fillStyle = "#c6a5df"; ctx.fillRect(4, 5, 4, 5);
-    } else if (drop.kind === "weapon") {
-        ctx.strokeStyle = color; ctx.lineWidth = 2;
-        if (weaponType === "bow") {
-            ctx.beginPath(); ctx.arc(-4, 0, 11, -1.2, 1.2); ctx.closePath(); ctx.stroke();
-        } else {
-            ctx.beginPath(); ctx.moveTo(-5, 9); ctx.lineTo(5, -9); ctx.stroke();
-            if (weaponType === "hammer") { ctx.fillStyle = color; ctx.fillRect(0, -11, 12, 6); }
-            else { ctx.beginPath(); ctx.moveTo(-6, 2); ctx.lineTo(2, 6); ctx.stroke(); }
-        }
+    ctx.lineCap = 'round';
+    const key = drop.kind === 'weapon' ? weaponType : drop.kind;
+    if (drop.kind === 'power' && powerKey) {
+        drawSeal(ctx, powerKey, color, 0, -2, 1.3);
+        ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(-6, -10); ctx.lineTo(0, -15); ctx.lineTo(6, -10);
+        ctx.moveTo(-6, 6); ctx.lineTo(0, 11); ctx.lineTo(6, 6); ctx.stroke();
+    } else if (lootArt[key] && typeof Path2D === 'function') {
+        drawLootArt(ctx, key, color);
     } else {
         polygon(ctx, [[0, -11], [8, -2], [0, 10], [-8, -2]], color, "#f8edcc", 1);
         polygon(ctx, [[0, -11], [0, 10], [-8, -2]], "#18243166", null);

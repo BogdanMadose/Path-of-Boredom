@@ -17,7 +17,7 @@ import { LEVEL_CARDS, normalizeCardChoices } from "./arpg-cards.js";
 import { DIFFICULTIES } from "./arpg-difficulty.js";
 import { MASTERY, MAX_FLASKS } from "./arpg-engine.js";
 import { HERO_CLASSES } from "./arpg-classes.js";
-import { ELITE_MODIFIERS } from "./arpg-modifiers.js";
+import { ELITE_MODIFIERS } from "./arpg-elite-modifiers.js";
 import { SKILL_KEYS, SLOTTABLE_SKILLS, TREE_NODES, NEW_SKILLS, skillCapacity, skillPointsLeft, skillUnlocked, validLoadout } from "./arpg-skills.js";
 import { EQUIPMENT_STYLES, CHALLENGES } from "./arpg-run-systems.js";
 import { exportProfile } from "./arpg-meta.js";
@@ -273,7 +273,7 @@ export function restoreSnapshot(snapshot, random = Math.random) {
             return hit;
         });
         require(enemy.combat.volleys.length <= 48 && new Set(enemy.combat.volleys.map(hit => hit.volley)).size === enemy.combat.volleys.length);
-        require(enemy.charging >= 0 && enemy.charging <= (item.kind === "lancer" ? 1.2 : 0.45) && Math.abs(enemy.chargeX) <= 1 && Math.abs(enemy.chargeY) <= 1);
+        require(enemy.charging >= 0 && enemy.charging <= (item.kind === "lancer" ? 1.4 : 0.45) && Math.abs(enemy.chargeX) <= 1 && Math.abs(enemy.chargeY) <= 1);
         require(ENEMY_KINDS.includes(item.kind));
         require(enemy.health > 0 && enemy.health <= enemy.maxHealth && enemy.radius > 0 && enemy.radius <= 100);
         require(enemy.speed >= 0 && enemy.damage >= 0 && enemy.winding >= 0 && enemy.winding <= 1.1);

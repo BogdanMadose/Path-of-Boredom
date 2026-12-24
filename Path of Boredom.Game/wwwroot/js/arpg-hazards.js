@@ -1,4 +1,5 @@
 import { mapForWave } from "./arpg-campaign.js";
+import { WIDTH, HEIGHT, MARGIN } from './arpg-arena-geometry.js';
 
 // Transient stage layouts are shared by simulation and rendering, without changing save data.
 const layouts = new WeakMap();
@@ -16,9 +17,10 @@ export function arenaHazards(state) {
     const count = map.hazard === "none" ? 0 : Math.max(2, map.hazards.length + Math.floor(random() * 3) - 1);
     for (let attempt = 0; hazards.length < count && attempt < 100; attempt++) {
         const radius = 48 + random() * 52;
-        const x = 42 + radius + random() * (1100 - 84 - radius * 2);
-        const y = 42 + radius + random() * (650 - 84 - radius * 2);
-        if (Math.hypot(x - 550, y - 325) < radius + 80) continue;
+        const inset = MARGIN + radius;
+        const x = inset + random() * (WIDTH - inset * 2);
+        const y = inset + random() * (HEIGHT - inset * 2);
+        if (Math.hypot(x - WIDTH / 2, y - HEIGHT / 2) < radius + 80) continue;
         if (hazards.some(other => Math.hypot(x - other.x, y - other.y) < radius + other.radius + 20)) continue;
         hazards.push({ x, y, radius, start: state.time, delay: random() * 2.5, period: 5.5 + random() * 3 });
     }

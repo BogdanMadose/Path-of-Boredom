@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Phantom Quiver</title>
+  <defs><radialGradient id="mist"><stop stop-color="#358ba6"/><stop offset="1" stop-color="#0d182e"/></radialGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#mist)" stroke="#e5ad5a" stroke-width="2"/>
+  <path fill="#4699cb" d="M7 39Q20 47 49 12L39 32 57 24Q47 48 22 50Z"/>
+  <path stroke="#bcf6ff" stroke-width="2.4" d="M27 12L25 32M40 10L31 34M52 19L36 36"/>
+  <path fill="#a6ecff" stroke="#fffad2" d="M22 8L31 13 30 22 23 17Z M43 6L45 17 36 24 34 14Z M56 14L54 24 43 28 46 19Z"/>
+  <path fill="#213c5c" stroke="#ffda81" stroke-width="2" d="M19 23L44 34 25 56 12 50Z"/>
+  <path fill="#5886a9" d="M21 28L28 32 17 50 14 48Z"/><path fill="#f4c676" d="M18 22L45 33 43 38 16 27Z M13 44L29 51 25 55 12 49Z"/>
+  <path fill="#e0ffff" d="M30 32L29 41 20 46 22 37Z M47 38L49 44 55 46 49 47 47 54 46 47 40 46 46 44Z"/>
+</svg>

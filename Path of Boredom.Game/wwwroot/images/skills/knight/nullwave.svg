@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Flamebreaker</title><rect width="64" height="64" rx="12" fill="#281a13"/><g stroke="#ffd08a" stroke-width="2.5" stroke-linejoin="round"><path d="M10 53L15 9c28-1 40 16 40 40z" fill="#853b25"/><path d="M13 48l9-25 3 16 13-20-2 21 16-8-11 17z" fill="#f29641"/><path d="M43 8l7 8M50 8l-7 8M55 19l4 4M59 19l-4 4" stroke="#fff0b8"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Flamebreaker</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#731e28"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#ffca58"/><stop offset=".48" stop-color="#f45121"/><stop offset="1" stop-color="#731e28"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#ffca58"/><stop offset=".48" stop-color="#f45121"/><stop offset="1" stop-color="#731e28"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M9 49Q37 31 14 10Q44 14 48 36L55 27Q56 54 9 49Z" fill="url(#flare)" stroke="#f45121" stroke-width="1.6"/>
+    <path d="M12 14L29 9 26 25 34 27 18 46Z M40 13L52 18 47 40 30 54 39 32 32 29Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M12 14L29 9 26 25 34 27 18 46Z M40 13L52 18 47 40 30 54 39 32 32 29Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M15 17L25 13 19 34Z M44 18L49 20 43 38Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

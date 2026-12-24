@@ -1,4 +1,4 @@
-// arpg-modifiers.js — elite enemy modifier definitions.
+// arpg-elite-modifiers.js — elite enemy modifier definitions.
 //
 // Starting from wave 11 (see ValidEliteModifier's wave check on the API side, which mirrors this),
 // regular enemies have a chance to spawn as an "elite" carrying exactly one of these traits.

@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Piercing rain</title><rect width="64" height="64" rx="12" fill="#13271e"/><g stroke="#cbe89e" stroke-width="2.5" fill="none" stroke-linejoin="round"><path d="M12 6v38l-5-7m5 7 5-7M25 16v38l-5-7m5 7 5-7M39 5v39l-5-7m5 7 5-7M52 15v39l-5-7m5 7 5-7M7 13l5 5 5-5M20 23l5 5 5-5M34 12l5 5 5-5M47 22l5 5 5-5"/><path d="M6 58h52" stroke="#688961"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Piercing rain</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#165343"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#dfff91"/><stop offset=".48" stop-color="#43c491"/><stop offset="1" stop-color="#165343"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#dfff91"/><stop offset=".48" stop-color="#43c491"/><stop offset="1" stop-color="#165343"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M7 34L42 7 20 39 54 16 34 51 13 54Z" fill="url(#flare)" stroke="#43c491" stroke-width="1.6"/>
+    <path d="M9 36L26 9 29 11 15 36 21 36 8 49Z M22 44L41 9 44 11 29 44 35 42 20 56Z M39 39L54 16 56 20 46 40 52 39 36 52Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M9 36L26 9 29 11 15 36 21 36 8 49Z M22 44L41 9 44 11 29 44 35 42 20 56Z M39 39L54 16 56 20 46 40 52 39 36 52Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M23 51L40 16 26 48Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="rim" x2=".1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".24" stop-color="#c49654"/><stop offset=".66" stop-color="#775036"/><stop offset="1" stop-color="#edc680"/></linearGradient>
+    <g id="leaf">
+      <path d="M1 22V9L9 1H22L15 5H10L5 10V15Z" fill="url(#rim)" stroke="#20141b"/>
+      <path d="M6 21Q6 6 21 6L15 10 11 10 10 15Z" fill="#dc9d50"/>
+      <path d="M3 10L10 3 13 3 7 7Z M12 12L18 14 20 20 14 18Z" fill="#fff3c0"/>
+      <path d="M13 13L17 15 19 19Z" fill="#bc4b25"/>
+    </g>
+  </defs>
+  <path d="M9 2H55L62 9V55L55 62H9L2 55V9Z" fill="none" stroke="#0c101a" stroke-width="4"/>
+  <path d="M9 2H55L62 9V55L55 62H9L2 55V9Z" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#d5a665" opacity=".56"/>
+  <use href="#leaf"/><use href="#leaf" transform="rotate(90 32 32)"/><use href="#leaf" transform="rotate(180 32 32)"/><use href="#leaf" transform="rotate(270 32 32)"/>
+</svg>

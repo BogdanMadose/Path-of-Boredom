@@ -2,7 +2,12 @@
   <title>Enduring ember heart</title>
   <defs><radialGradient id="bg"><stop stop-color="#743c42"/><stop offset="1" stop-color="#171e27"/></radialGradient><linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffbd81"/><stop offset="1" stop-color="#c74d55"/></linearGradient></defs>
   <rect width="64" height="64" rx="13" fill="url(#bg)"/>
+  <path fill="#ee712b" d="M10 35L6 13 18 23 24 6 32 14 40 6 45 23 58 13 53 36 32 58Z"/>
   <path d="M32 54S10 41 10 25c0-11 15-16 22-4 7-12 22-7 22 4 0 16-22 29-22 29Z" fill="url(#heart)" stroke="#ffd597" stroke-width="2" stroke-linejoin="round"/>
   <path d="M32 17c-2 8-9 11-9 19 0 7 6 11 12 10-4-4-4-8-1-12 3 4 8 5 10 2 3-6-3-11-3-16-2 2-3 4-4 7-2-4-3-7-5-10Z" fill="#fff0ba" opacity=".9"/>
   <path d="M8 30H4m56 0h-4M13 12l-3-3m44 3 3-3" stroke="#f0c478" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M12 25Q14 12 26 17L18 21 16 31Z M32 52L47 34 51 31Q46 43 32 52Z" fill="#ffad89"/>
+  <path fill="#f85b25" d="M32 43Q24 39 31 30L32 35 38 32Q39 39 32 43Z"/>
+  <path fill="#fff7dd" d="M17 14L19 21 25 22 19 23 17 30 16 23 10 22 16 21Z"/>
+  <rect x="2" y="2" width="60" height="60" rx="11" fill="none" stroke="#eab96c" stroke-width="2"/>
 </svg>

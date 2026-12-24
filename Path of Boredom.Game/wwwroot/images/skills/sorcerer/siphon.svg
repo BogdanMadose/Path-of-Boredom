@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Astral draught</title><path d="M26 8H38V22L49 41Q52 56 32 56Q12 56 15 41L26 22Z" fill="#254f52" stroke="#a4efdf" stroke-width="3"/><path d="M20 39Q32 29 44 39 M32 31V47 M24 39H40" fill="none" stroke="#dcfff5" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Astral draught</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#442373"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#90ebff"/><stop offset=".48" stop-color="#935aff"/><stop offset="1" stop-color="#442373"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#90ebff"/><stop offset=".48" stop-color="#935aff"/><stop offset="1" stop-color="#442373"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M8 34Q35 53 40 9Q60 34 32 55Z" fill="url(#flare)" stroke="#935aff" stroke-width="1.6"/>
+    <path d="M23 9H41L37 20 51 35 44 50 20 50 13 35 27 20Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M23 9H41L37 20 51 35 44 50 20 50 13 35 27 20Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M32 23L35 32 45 35 35 38 32 47 29 38 19 35 29 32Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

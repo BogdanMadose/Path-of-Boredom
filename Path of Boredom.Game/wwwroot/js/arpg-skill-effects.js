@@ -1,27 +1,31 @@
 // Ability-specific canvas art. All geometry is transient; no combat timers or saved fields live here.
+import { drawWavefront, strokeEdge } from './arpg-combat-art.js';
 const TAU = Math.PI * 2;
 function line(ctx, points) {
     ctx.beginPath();
     points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-    ctx.stroke();
+    strokeEdge(ctx);
 }
 function polygon(ctx, points, fill = true) {
     ctx.beginPath();
     points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
     ctx.closePath();
     if (fill) ctx.fill();
-    ctx.stroke();
+    strokeEdge(ctx);
 }
-function ring(ctx, x, y, radius) { ctx.beginPath(); ctx.arc(x, y, Math.max(1, radius), 0, TAU); ctx.stroke(); }
+function ring(ctx, x, y, radius) { ctx.beginPath(); ctx.arc(x, y, Math.max(1, radius), 0, TAU); strokeEdge(ctx); }
 function leaf(ctx, x, y, size, angle) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
     ctx.beginPath(); ctx.moveTo(-size, 0); ctx.quadraticCurveTo(0, -size, size, 0); ctx.quadraticCurveTo(0, size, -size, 0); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-size * 0.7, 0); ctx.lineTo(size, 0); ctx.strokeStyle = '#fff7cb'; ctx.lineWidth = 1; ctx.stroke();
     ctx.restore();
 }
 function arrow(ctx, length, width = 3) {
     ctx.lineWidth = width;
     line(ctx, [[0, 0], [length, 0]]);
     polygon(ctx, [[length, 0], [length - 15, -6], [length - 11, 0], [length - 15, 6]]);
+    ctx.save(); ctx.fillStyle = '#fff7ce';
+    ctx.beginPath(); ctx.moveTo(length, 0); ctx.lineTo(length - 15, -6); ctx.lineTo(length - 11, 0); ctx.fill(); ctx.restore();
 }
 function halo(ctx, radius, count, phase, stones = false) {
     for (let i = 0; i < count; i++) {
@@ -30,21 +34,105 @@ function halo(ctx, radius, count, phase, stones = false) {
         else leaf(ctx, x, y, 7, angle);
     }
 }
-export function drawClassSkillEffect(ctx, item, progress, reduced = false) {
+// SVG paths in a 100-unit radius. Clip the artwork to the live cone rather than stretching a bitmap.
+let executionArt;
+function drawExecutionArc(ctx, radius, arc, progress, reduced, trim) {
+    const t = reduced ? 1 : Math.min(1, progress / 0.62);
+    const sweep = 1 - (1 - t) ** 2;
+    const head = -arc + 2 * arc * sweep;
+    ctx.scale(radius / 100, radius / 100);
+    ctx.lineWidth = 1.2; ctx.strokeStyle = '#ffc478a0';
+    ctx.beginPath(); ctx.arc(0, 0, 99, -arc, arc); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 100, -arc, head); ctx.closePath(); ctx.clip();
+    if (typeof Path2D === 'function') {
+        executionArt ??= {
+            crescent: new Path2D('M-100 0A100 100 0 1 1 100 0A100 100 0 1 1-100 0Z M-100 0C-59-108 74-91 78 0C74 91-59 108-100 0Z'),
+            edge: new Path2D('M-100 0A100 100 0 1 1 100 0A100 100 0 1 1-100 0Z M-100 0C-74-126 94-125 96 0C94 125-74 126-100 0Z'),
+            spark: new Path2D('M0-6L1.4-1.4 4 0 1.4 1.4 0 6-1.4 1.4-4 0-1.4-1.4Z')
+        };
+        ctx.fillStyle = '#d73c17ba'; ctx.fill(executionArt.crescent, 'evenodd');
+        ctx.fillStyle = trim || '#ffb446'; ctx.fill(executionArt.edge, 'evenodd');
+    }
+    ctx.strokeStyle = '#fff6cc'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(0, 0, 98.8, -arc, head); ctx.stroke();
+    ctx.strokeStyle = '#ff8d39'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(0, 0, 89, -arc, head); strokeEdge(ctx);
+    for (let i = 1; i < 12; i++) {
+        const a = arc * (i / 6 - 1);
+        if (a > head) break;
+        ctx.save(); ctx.rotate(a);
+        const x = 78 - (i % 3) * 6;
+        ctx.fillStyle = trim || '#ffad49'; ctx.beginPath(); ctx.moveTo(x, 0);
+        ctx.quadraticCurveTo(x + 7, -3, 87, -13); ctx.lineTo(x + 5, 0); ctx.fill();
+        if (executionArt && i % 3 === 0) {
+            ctx.translate(89, 0); ctx.fillStyle = '#fff6cf'; ctx.fill(executionArt.spark);
+        }
+        ctx.restore();
+    }
+    if (!reduced && t < 1) {
+        ctx.rotate(head);
+        ctx.fillStyle = '#fff4bd'; ctx.beginPath(); ctx.moveTo(32, 0);
+        ctx.lineTo(95, -7); ctx.lineTo(100, 0); ctx.fill();
+        ctx.fillStyle = '#ffac48'; ctx.beginPath(); ctx.moveTo(53, -2);
+        ctx.quadraticCurveTo(85, -12, 87, -37); ctx.lineTo(95, -7); ctx.fill();
+    }
+}
+
+const signatures = {
+    knight: { guard: 'shield', chain: 'lightning', frost: 'cross', meteor: 'lance', burst: 'fang', nova: 'fire', siphon: 'splash', nullwave: 'gale' },
+    ranger: { guard: 'shield', chain: 'arrow', frost: 'leaf', meteor: 'volley', burst: 'fang', nova: 'rune', siphon: 'cross', nullwave: 'gale', reap: 'lance' },
+    sorcerer: { guard: 'shield', chain: 'lightning', frost: 'ice', meteor: 'fire', burst: 'lance', nova: 'rune', siphon: 'splash', nullwave: 'gale', reap: 'void', attack: 'rune' },
+    warden: { guard: 'shield', chain: 'void', frost: 'ice', meteor: 'quake', burst: 'fang', nova: 'rune', siphon: 'cross', nullwave: 'gale', reap: 'lightning' }
+};
+
+export function drawClassSkillEffect(ctx, item, progress, reduced = false, trim = '') {
+    if (reduced) progress = 0.65;
     const r = Math.max(1, item.radius), bloom = 0.7 + progress * 0.3;
     const phase = reduced ? 0 : progress * 1.5;
-    ctx.save(); ctx.translate(item.x, item.y); ctx.rotate(item.angle ?? 0);
-    ctx.strokeStyle = item.color; ctx.fillStyle = item.color; ctx.lineWidth = 2.5;
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.save(); ctx.translate(item.x, item.y);
     const { heroClass: hero, skill } = item;
+    const ranged = hero === 'ranger' && (item.variant === 'link' || ['chain', 'reap', 'meteor', 'siphon', 'nova', 'burst'].includes(skill));
+    const magic = hero === 'sorcerer' && ['attack', 'burst', 'chain'].includes(skill);
+    const heading = item.angle ?? 0;
+    if (ranged || magic) {
+        const height = magic ? 43 : 36;
+        const drop = Math.min(height - 19, r * 0.2);
+        const dx = Math.cos(heading) * r, dy = Math.sin(heading) * r;
+        ctx.save(); ctx.strokeStyle = '#06091666'; ctx.lineWidth = skill === 'burst' ? 9 : 4;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(dx, dy); ctx.stroke(); ctx.restore();
+        ctx.translate(0, -height);
+        ctx.rotate(Math.atan2(dy + drop, dx)); ctx.scale(Math.hypot(dx, dy + drop) / r, 1);
+    } else ctx.rotate(heading);
+    ctx.strokeStyle = item.color; ctx.fillStyle = trim || item.color; ctx.lineWidth = 3.5;
+    ctx.lineJoin = 'miter'; ctx.miterLimit = 2; ctx.lineCap = 'butt';
+    const style = signatures[hero]?.[skill];
+    if (style) {
+        const lane = skill === 'attack' || item.variant === 'link' || (skill === 'chain' && hero !== 'warden') ||
+            (hero === 'knight' && ['frost', 'meteor', 'burst'].includes(skill)) || (hero === 'sorcerer' && skill === 'burst') ||
+            (hero === 'ranger' && ['meteor', 'siphon', 'reap'].includes(skill));
+        const fan = hero === 'ranger' && (skill === 'nova' || skill === 'burst');
+        const reach = fan ? r * (skill === 'nova' ? 0.25 : 0.4) : r;
+        const arc = fan ? 0.36 : hero === 'knight' && skill === 'nullwave' ? item.arc ?? Math.PI / 3 :
+            hero === 'warden' && (skill === 'burst' || skill === 'frost') ? item.arc ?? 0.8 : Math.PI;
+        const width = lane ? item.width ?? (skill === 'burst' ? 40 : 22) : 0;
+        drawWavefront(ctx, style, trim || item.color, hero === 'warden' || hero === 'sorcerer' ? '#f0fcff' : '#fff9df',
+            reach, reduced ? 1 : progress, arc, skill === 'nullwave' && hero === 'warden' ? item.inner ?? r * 0.4 : 0, width);
+        if (lane && skill !== 'attack' && !reduced && progress < 0.5 && typeof Path2D === 'function') {
+            ctx.beginPath(); ctx.rect(-32, -r - 48, 32 + r * (1 - (1 - progress * 2) ** 2), r * 2 + 96); ctx.clip();
+        }
+    }
     if (hero === 'sorcerer') {
         if (skill === 'attack') {
             const head = r * Math.min(1, progress * 2.5);
-            ctx.lineWidth = 3;
-            line(ctx, [[Math.max(0, head - 35), 0], [head, 0]]);
-            ctx.strokeStyle = '#efe6ff'; ctx.lineWidth = 1;
-            line(ctx, [[Math.max(0, head - 24), 0], [head, 0]]);
-            ring(ctx, head, 0, 3);
+            ctx.lineWidth = 6; ctx.strokeStyle = '#201635';
+            line(ctx, [[Math.max(0, head - 42), 0], [head, 0]]);
+            ctx.strokeStyle = trim || '#bd90ff'; ctx.lineWidth = 4;
+            line(ctx, [[Math.max(0, head - 40), 0], [head, 0]]);
+            ctx.strokeStyle = '#fff6ff'; ctx.lineWidth = 1.5;
+            line(ctx, [[Math.max(0, head - 32), 0], [head, 0]]);
+            polygon(ctx, [[head + 8, 0], [head, -6], [head - 10, 0], [head, 6]]);
+            ctx.fillStyle = '#ddfaff'; polygon(ctx, [[head + 6, 0], [head, -4], [head - 7, 0]]);
+            ring(ctx, head, 0, 2);
             ctx.restore();
             return;
         }
@@ -150,12 +238,7 @@ export function drawClassSkillEffect(ctx, item, progress, reduced = false) {
             }
             ctx.strokeStyle = '#fff0bf'; line(ctx, [[0, 0], [r, 0]]);
         } else if (skill === 'reap') {
-            const arc = item.arc ?? 1.4;
-            for (const size of [0.8, 1]) { ctx.beginPath(); ctx.arc(0, 0, r * bloom * size, -arc, arc); ctx.stroke(); }
-            for (let i = 0; i < 9; i++) {
-                const a = -arc + i * arc / 4, x = Math.cos(a) * r * bloom, y = Math.sin(a) * r * bloom;
-                polygon(ctx, [[x, y], [Math.cos(a + 0.07) * r * bloom * 0.82, Math.sin(a + 0.07) * r * bloom * 0.82], [Math.cos(a + 0.12) * r * bloom, Math.sin(a + 0.12) * r * bloom]]);
-            }
+            drawExecutionArc(ctx, r, item.arc ?? 80 * Math.PI / 180, progress, reduced, trim);
         } else if (skill === 'meteor' || skill === 'burst') {
             const w = (item.width ?? 44) / 2;
             polygon(ctx, [[0, -w], [r * 0.8, -w * 0.65], [r, 0], [r * 0.8, w * 0.65], [0, w]]);
@@ -174,7 +257,7 @@ export function drawClassSkillEffect(ctx, item, progress, reduced = false) {
                 const a = -arc + i * arc / 4;
                 polygon(ctx, [[Math.cos(a) * r * 0.4, Math.sin(a) * r * 0.4], [Math.cos(a - 0.05) * r * bloom, Math.sin(a - 0.05) * r * bloom], [Math.cos(a + 0.05) * r * bloom, Math.sin(a + 0.05) * r * bloom]]);
             }
-            ctx.beginPath(); ctx.arc(0, 0, r * bloom, -arc, arc); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, r * bloom, -arc, arc); strokeEdge(ctx);
         } else if (skill === 'nova') {
             ring(ctx, 0, 0, r * bloom);
             for (let i = 0; i < 12; i++) {
@@ -196,7 +279,7 @@ export function drawClassSkillEffect(ctx, item, progress, reduced = false) {
                 ring(ctx, 0, 0, r * bloom);
                 for (let i = 0; i < 8; i++) {
                     const a = i * TAU / 8;
-                    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Math.cos(a + 0.5) * r * 0.6, Math.sin(a + 0.5) * r * 0.6, Math.cos(a) * r * bloom, Math.sin(a) * r * bloom); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Math.cos(a + 0.5) * r * 0.6, Math.sin(a + 0.5) * r * 0.6, Math.cos(a) * r * bloom, Math.sin(a) * r * bloom); strokeEdge(ctx);
                     leaf(ctx, Math.cos(a) * r * 0.7, Math.sin(a) * r * 0.7, 10, a);
                 }
             }
@@ -209,13 +292,13 @@ export function drawClassSkillEffect(ctx, item, progress, reduced = false) {
             arrow(ctx, r * (0.8 + progress * 0.2), item.width ?? 5);
             for (const y of [-7, 7]) line(ctx, [[r * 0.15, y], [r * 0.15 + 18, 0], [r * 0.15 + 26, y]]);
         } else if (skill === 'siphon') {
-            ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(r * 0.3, 18, r * 0.7, -18, r, 0); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(r * 0.3, 18, r * 0.7, -18, r, 0); strokeEdge(ctx);
             for (let i = 0; i < 5; i++) leaf(ctx, r * ((i / 5 + progress * 0.25) % 1), Math.sin(i + phase) * 9, 7, -0.5 + phase);
             polygon(ctx, [[r - 4, -12], [r + 4, -12], [r + 4, -4], [r + 12, -4], [r + 12, 4], [r + 4, 4], [r + 4, 12], [r - 4, 12], [r - 4, 4], [r - 12, 4], [r - 12, -4], [r - 4, -4]]);
         } else if (skill === 'nullwave') {
             for (let i = 0; i < 4; i++) {
                 const a = i * Math.PI / 2 + phase;
-                ctx.beginPath(); ctx.arc(0, 0, r * bloom * (0.6 + i * 0.1), a, a + 1.1); ctx.stroke();
+                ctx.beginPath(); ctx.arc(0, 0, r * bloom * (0.6 + i * 0.1), a, a + 1.1); strokeEdge(ctx);
                 leaf(ctx, Math.cos(a + 1.1) * r * bloom, Math.sin(a + 1.1) * r * bloom, 9, a + 1.1);
             }
         } else if (skill === 'nova' || skill === 'burst') {
@@ -259,7 +342,7 @@ export function drawClassSkillEffect(ctx, item, progress, reduced = false) {
             line(ctx, [[-r * 0.8, 0], [0, -r * 0.15], [r * 0.8, r * 0.2]]);
             halo(ctx, r * (1 + progress * 0.4), 5, 0, true);
         } else if (skill === 'meteor') {
-            ctx.beginPath(); ctx.ellipse(0, r * 0.25, r * 0.65, r * 0.3, 0, 0, TAU); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(0, r * 0.25, r * 0.65, r * 0.3, 0, 0, TAU); strokeEdge(ctx);
             polygon(ctx, [[-r * 0.45, r * 0.25], [-r * 0.3, -r * bloom], [r * 0.1, -r * 1.2 * bloom], [r * 0.45, -r * 0.7], [r * 0.5, r * 0.25]]);
             ctx.strokeStyle = '#eee4c9'; line(ctx, [[r * 0.1, -r * 1.2 * bloom], [r * 0.05, r * 0.25]]);
             for (let i = 0; i < 5; i++) { const a = i * TAU / 5; line(ctx, [[Math.cos(a) * r * 0.6, Math.sin(a) * r * 0.5], [Math.cos(a + 0.12) * r, Math.sin(a + 0.12) * r * 0.8]]); }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Cinder Heart</title>
+  <defs><radialGradient id="heat"><stop stop-color="#f45b17"/><stop offset="1" stop-color="#290f1d"/></radialGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#heat)" stroke="#e5ad5a" stroke-width="2"/>
+  <path fill="#f34b1a" stroke="#ffb643" d="M12 39Q5 30 14 15L19 24Q29 18 28 6L39 20 47 11Q44 22 55 25L49 40 32 57Z"/>
+  <path fill="#63152a" stroke="#ffcd72" stroke-width="2" d="M32 28L43 19 53 26 50 39 32 55 14 39 11 26 21 19Z"/>
+  <path fill="#ec3e22" d="M15 27L21 22 29 29 20 36Z M48 26L34 50 46 39Z"/>
+  <path fill="#ffc455" d="M32 49L21 35 29 37 34 24 35 36 42 31Z"/><path fill="#fff8ce" d="M32 45L29 39 34 35Z M18 12L20 18 26 19 20 20 18 26 17 20 11 19 17 18Z"/>
+</svg>

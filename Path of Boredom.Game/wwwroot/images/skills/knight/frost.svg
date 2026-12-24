@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Blazing cross</title><rect width="64" height="64" rx="12" fill="#281a13"/><g stroke="#ffd18a" stroke-width="2.5" fill="#e87a37" stroke-linejoin="round"><path d="M25 9h14v16h16v14H39v16H25V39H9V25h16z"/><path d="M32 14v36M14 32h36" stroke="#fff4bd"/><path d="M25 9l7-5 7 5M55 25l5 7-5 7M39 55l-7 5-7-5M9 39l-5-7 5-7" fill="none"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Blazing cross</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#731e28"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#ffca58"/><stop offset=".48" stop-color="#f45121"/><stop offset="1" stop-color="#731e28"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#ffca58"/><stop offset=".48" stop-color="#f45121"/><stop offset="1" stop-color="#731e28"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M32 5L40 23 57 31 40 40 32 58 23 40 6 31 23 23Z" fill="url(#flare)" stroke="#f45121" stroke-width="1.6"/>
+    <path d="M9 16L15 9 32 25 49 9 55 16 38 32 51 49 46 53 32 39 17 54 12 48 26 32Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M9 16L15 9 32 25 49 9 55 16 38 32 51 49 46 53 32 39 17 54 12 48 26 32Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M12 13L32 30 52 13 32 35Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Echo Vial</title>
+  <defs><radialGradient id="veil"><stop stop-color="#6939a5"/><stop offset="1" stop-color="#1a1632"/></radialGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#veil)" stroke="#e5ad5a" stroke-width="2"/>
+  <path fill="#4b437f" stroke="#e9deff" stroke-width="2" d="M26 14H38V24L48 35 44 49 32 55 20 49 16 35 26 24Z"/>
+  <path fill="#be78ff" d="M19 35Q26 29 32 34T45 35L42 47 32 52 22 47Z"/>
+  <path fill="#8243cd" d="M32 35L45 35 41 45 32 52Z"/>
+  <path d="M23 37L25 44M29 19V26L24 32" stroke="#fff8ff" stroke-width="2.4" fill="none"/>
+  <path fill="#ac7038" stroke="#ffdc8b" stroke-width="2" d="M24 9H40L38 18H26Z"/>
+  <path stroke="#a6edff" fill="none" stroke-width="2" d="M14 29Q-2 41 32 42T50 29M15 21Q7 24 7 29M49 21Q57 24 57 29"/>
+  <path fill="#fff6ff" d="M34 30L36 39 43 41 36 43 34 50 32 43 25 41 32 39Z"/>
+</svg>

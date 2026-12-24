@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs><radialGradient id="dusk"><stop stop-color="#a869e2"/><stop offset="1" stop-color="#211537"/></radialGradient><linearGradient id="silk"><stop stop-color="#9559bb"/><stop offset=".5" stop-color="#523875"/><stop offset="1" stop-color="#221931"/></linearGradient></defs>
+  <path fill="url(#dusk)" d="M0 0H120V120H0Z"/>
+  <g stroke="#e2c0ff" fill="none"><circle cx="60" cy="50" r="44"/><path d="M60 2L105 74H15Z M60 96L20 25H100Z"/></g>
+  <path fill="url(#silk)" stroke="#191427" stroke-width="3" d="M0 120L13 88 38 79 23 60 40 21 60 8 80 21 97 60 82 79 107 88 120 120Z"/>
+  <path fill="#171429" stroke="#d9ac68" stroke-width="2" d="M32 60Q40 36 60 24Q80 36 88 60L62 87Z"/>
+  <path fill="#584969" d="M41 49L60 34 79 49 72 68 60 78 48 68Z"/><path fill="#aa87ae" d="M60 34V65L53 62 41 49Z"/>
+  <path fill="#b9f5ff" d="M41 49L56 53 53 57 46 55Z M79 49L64 53 67 57 74 55Z M60 13L66 28 60 39 54 28Z"/>
+  <path fill="#bdb2df" d="M39 45Q29 62 49 80L41 65 55 76Z M81 45Q91 62 71 80L79 65 65 76Z"/>
+  <path fill="#c8a663" d="M18 65L56 90 46 99 48 91Z M102 65L64 90 74 99 72 91Z"/>
+  <path fill="#281b42" stroke="#deb779" stroke-width="2" d="M60 80L78 98 60 118 42 98Z"/><path fill="#c9ecff" d="M60 86L63 96 72 98 63 101 60 111 57 101 48 98 57 96Z M16 39L18 48 25 50 18 52 16 60 14 52 7 50 14 48Z"/>
+</svg>

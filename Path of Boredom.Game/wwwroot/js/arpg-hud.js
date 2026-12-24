@@ -14,7 +14,16 @@
 //
 // This module only DRAWS. It never mutates state and never reads the DOM, so it is safe to call
 // from the render loop every frame.
-import { WIDTH, HEIGHT } from "./arpg-engine.js";
+import { VIEW_WIDTH as WIDTH, VIEW_HEIGHT as HEIGHT } from './arpg-arena-camera.js';
+
+function hudScale(width, desktop) {
+    return desktop ? Math.min(1.4, Math.max(1.1, (width || WIDTH) / WIDTH)) : 1;
+}
+
+export function hudInset(width, height, desktop, boss) {
+    const pixels = (boss ? 116 : desktop ? 78 : 56) * hudScale(width, desktop);
+    return Math.ceil(pixels * HEIGHT / (height || HEIGHT));
+}
 
 const PAD = 14;
 const BAR_W = 330;
@@ -33,35 +42,53 @@ function roundRect(ctx, x, y, w, h, r) {
     ctx.closePath();
 }
 
+function jewel(ctx, x, y, r, color) {
+    ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r, y);
+    ctx.lineTo(x, y + r); ctx.lineTo(x - r, y); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = '#e1b36d'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y - r + 1); ctx.lineTo(x, y + 1); ctx.lineTo(x - r + 1, y);
+    ctx.fillStyle = '#fff5bd99'; ctx.fill();
+}
+
 function bar(ctx, x, y, w, h, fraction, from, to, label, value) {
     ctx.save();
 
-    roundRect(ctx, x, y, w, h, h / 2);
-    ctx.fillStyle = "#060c0ecc";
+    roundRect(ctx, x, y, w, h, 4);
+    ctx.fillStyle = "#090e18ed";
     ctx.fill();
-    ctx.strokeStyle = "#bca48a33";
+    ctx.strokeStyle = "#d6ac6c";
     ctx.lineWidth = 1;
     ctx.stroke();
 
     const filled = Math.max(0, Math.min(1, fraction)) * (w - 2);
     if (filled > 0) {
         ctx.save();
-        roundRect(ctx, x + 1, y + 1, Math.max(h - 2, filled), h - 2, (h - 2) / 2);
+        roundRect(ctx, x + 1, y + 1, filled, h - 2, 3);
         ctx.clip();
-        const gradient = ctx.createLinearGradient(x, y, x + w, y);
+        const gradient = ctx.createLinearGradient(x, y, x, y + h);
         gradient.addColorStop(0, from);
-        gradient.addColorStop(1, to);
+        gradient.addColorStop(0.38, to);
+        gradient.addColorStop(0.52, from);
+        gradient.addColorStop(1, '#160f20');
         ctx.fillStyle = gradient;
         ctx.fillRect(x + 1, y + 1, filled, h - 2);
+        ctx.fillStyle = '#fff5cb24'; ctx.beginPath();
+        for (let i = x + 1; i < x + filled; i += 22) {
+            ctx.moveTo(i, y + 1); ctx.lineTo(i + 16, y + 1); ctx.lineTo(i + 9, y + h - 2);
+        }
+        ctx.fill(); ctx.fillStyle = '#fff3ba99'; ctx.fillRect(x + filled, y + 1, 1, h - 2);
         ctx.restore();
     }
+    jewel(ctx, x, y + h / 2, 4, from);
+    jewel(ctx, x + w, y + h / 2, 4, from);
 
     ctx.font = "600 12px system-ui, sans-serif";
     ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#9fb0ad";
+    ctx.fillStyle = "#f1d7a5";
     ctx.textAlign = "left";
     ctx.fillText(label, x + 2, y - 4);
-    ctx.fillStyle = "#d8cbb2";
+    ctx.fillStyle = "#fff4dd";
     ctx.textAlign = "center";
     ctx.font = '600 12px system-ui, sans-serif';
     ctx.strokeStyle = '#071018'; ctx.lineWidth = 2;
@@ -76,11 +103,14 @@ function medallion(ctx, x, y, level) {
     ctx.save();
     ctx.beginPath();
     ctx.arc(x, y, 21, 0, Math.PI * 2);
-    ctx.fillStyle = "#262925";
+    ctx.fillStyle = "#141823";
     ctx.fill();
-    ctx.strokeStyle = "#bba16b99";
+    ctx.strokeStyle = "#dba65f";
     ctx.lineWidth = 1.5;
     ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2);
+    ctx.strokeStyle = '#826044'; ctx.lineWidth = 1; ctx.stroke();
+    for (const side of [-1, 1]) jewel(ctx, x + side * 21, y, 5, '#bd422b');
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#d3ad68";
@@ -90,6 +120,23 @@ function medallion(ctx, x, y, level) {
     ctx.font = "400 18px Georgia, serif";
     ctx.textBaseline = "middle";
     ctx.fillText(String(level), x, y + 7);
+    ctx.restore();
+}
+
+export function drawBossBar(ctx, boss, accent, x, y, width) {
+    const fraction = boss.maxHealth > 0 ? Math.max(0, Math.min(1, boss.health / boss.maxHealth)) : 0;
+    ctx.save();
+    ctx.fillStyle = '#0c0b14'; ctx.fillRect(x - 2, y - 2, width + 4, 14);
+    ctx.fillStyle = '#9e2336'; ctx.fillRect(x, y + 1, width * fraction, 8);
+    ctx.fillStyle = '#ed7556'; ctx.fillRect(x, y + 1, width * fraction, 3);
+    ctx.fillStyle = '#ffdc94'; ctx.fillRect(x, y + 1, width * fraction, 1);
+    ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.strokeRect(x, y, width, 10);
+    for (const end of [x, x + width]) jewel(ctx, end, y + 5, 7, accent);
+    for (const cut of [1 / 3, 2 / 3]) {
+        const at = x + width * cut;
+        ctx.fillStyle = '#110e16'; ctx.fillRect(at - 1, y, 2, 10);
+        jewel(ctx, at, y + 5, 4, fraction > cut ? '#e47133' : '#24202c');
+    }
     ctx.restore();
 }
 
@@ -105,7 +152,7 @@ export function drawHud(ctx, state, options = {}) {
     if (!p) return;
 
     ctx.save();
-    const scale = options.desktop ? Math.min(1.4, Math.max(1.1, (options.cssWidth || WIDTH) / 1100)) : 1;
+    const scale = hudScale(options.cssWidth, options.desktop);
     const width = (options.cssWidth || WIDTH) / scale, height = (options.cssHeight || HEIGHT) / scale;
     if (options.cssWidth && options.cssHeight) ctx.setTransform(ctx.canvas.width / width, 0, 0, ctx.canvas.height / height, 0, 0);
     const barWidth = Math.min(BAR_W, width * 0.3);
@@ -122,13 +169,13 @@ export function drawHud(ctx, state, options = {}) {
 
     const top = compact ? 18 : PAD + 16;
     const health = p.maxHealth > 0 ? p.health / p.maxHealth : 0;
-    bar(ctx, PAD, top, barWidth, barHeight, health, "#722e31", "#cd6357",
+    bar(ctx, PAD, top, barWidth, barHeight, health, "#941736", "#f66752",
         "VITALITY", `${Math.max(0, Math.ceil(p.health))} / ${Math.ceil(p.maxHealth)}`);
 
     // XP and level live on the PLAYER, not on state (see gainExperience in arpg-engine.js).
     const xpNeeded = p.nextLevel || 0;
     const xp = xpNeeded > 0 ? p.xp / xpNeeded : 0;
-    bar(ctx, width - PAD - barWidth, top, barWidth, barHeight, xp, "#314c66", "#71afc6",
+    bar(ctx, width - PAD - barWidth, top, barWidth, barHeight, xp, "#24507e", "#61cbed",
         "EXPERIENCE", `${Math.floor(p.xp || 0)} / ${xpNeeded}`);
 
     medallion(ctx, width / 2, top + barHeight / 2, p.level || 1);
@@ -137,10 +184,9 @@ export function drawHud(ctx, state, options = {}) {
     const flasks = p.potions || 0;
     const pipY = top + barHeight + (compact ? 9 : 13);
     for (let i = 0; i < (options.maxFlasks || 5); i++) {
-        ctx.beginPath();
-        ctx.arc(PAD + 6 + i * 16, pipY, compact ? 4 : 5, 0, Math.PI * 2);
-        ctx.fillStyle = i < flasks ? "#c46d62" : "#2a3336";
-        ctx.fill();
+        const x = PAD + 6 + i * 16, r = compact ? 4 : 5;
+        ctx.fillStyle = '#cfaa70'; ctx.fillRect(x - 2, pipY - r - 3, 4, 3);
+        jewel(ctx, x, pipY, r + 1, i < flasks ? '#f1374f' : '#17202b');
     }
     if (options.stage) {
         ctx.textAlign = "right"; ctx.textBaseline = "middle";
@@ -168,11 +214,7 @@ export function drawHud(ctx, state, options = {}) {
             ctx.strokeText(line, width / 2, 76 + index * 14, bossWidth);
             ctx.fillText(line, width / 2, 76 + index * 14, bossWidth);
         });
-        const y = 98;
-        ctx.fillStyle = '#090e11'; roundRect(ctx, (width - bossWidth) / 2, y, bossWidth, 10, 4); ctx.fill();
-        ctx.fillStyle = '#cf7965'; ctx.fillRect((width - bossWidth) / 2 + 1, y + 1, (bossWidth - 2) * Math.max(0, Math.min(1, boss.health / boss.maxHealth)), 8);
-        ctx.strokeStyle = boss.accent; ctx.lineWidth = 1;
-        roundRect(ctx, (width - bossWidth) / 2, y, bossWidth, 10, 4); ctx.stroke();
+        drawBossBar(ctx, boss, boss.accent, (width - bossWidth) / 2, 98, bossWidth);
     }
 
     // Active power-up names, centred under the medallion.
@@ -212,7 +254,7 @@ export function drawHudCached(ctx, state, options = {}) {
     if (typeof document === "undefined" || !canvas?.width) { drawHud(ctx, state, options); return; }
     const boss = options.boss;
     const key = [canvas.width, canvas.height, options.cssWidth, options.cssHeight, options.desktop, options.autoAttack, Math.ceil(p.health), Math.ceil(p.maxHealth),
-        Math.floor(p.xp || 0), p.nextLevel, p.level, p.potions, options.maxFlasks, boss ? boss.name + ":" + Math.ceil(boss.health) + ":" + boss.maxHealth : "",
+        Math.floor(p.xp || 0), p.nextLevel, p.level, p.potions, options.maxFlasks, boss ? boss.name + ":" + boss.health + ":" + boss.maxHealth + ":" + boss.accent : "",
         options.buffs || "", options.checkpoint || "", options.stage || ""].join("|");
     if (!hudLayer || hudLayer.width !== canvas.width || hudLayer.height !== canvas.height) {
         hudLayer = document.createElement("canvas");

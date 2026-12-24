@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Stone renewal</title><rect width="64" height="64" rx="12" fill="#152330"/><g stroke="#bce8cf" stroke-width="2.5" stroke-linejoin="round"><path d="M32 7l22 13v24L32 57 10 44V20z" fill="none"/><path d="M27 18h10v9h9v10h-9v9H27v-9h-9V27h9z" fill="#679d92"/><path d="M4 23l5-5 4 4-4 5zM52 44l5-4 4 5-4 5zM28 5l4-4 5 4-5 4z" fill="#b7cbcb"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Stone renewal</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#223d60"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#caefff"/><stop offset=".48" stop-color="#6089ab"/><stop offset="1" stop-color="#223d60"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#caefff"/><stop offset=".48" stop-color="#6089ab"/><stop offset="1" stop-color="#223d60"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M8 34L18 14 37 9 55 28 46 47 27 55Z" fill="url(#flare)" stroke="#6089ab" stroke-width="1.6"/>
+    <path d="M27 13H37V26H50V36H37V49H27V36H14V26H27Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M27 13H37V26H50V36H37V49H27V36H14V26H27Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M30 16H34V31H17V28H30Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

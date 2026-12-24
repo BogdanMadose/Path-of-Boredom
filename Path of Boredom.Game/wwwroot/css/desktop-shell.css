@@ -1,10 +1,12 @@
 /* The legacy mobile-shell body class is also the shared menu CSS hook. On desktop,
    mobile-shell.css and the joystick are disabled; this file supplies the arena layout. */
+body {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+}
 body.desktop-shell {
-    --safe-top: 0px;
-    --safe-right: 0px;
-    --safe-bottom: 0px;
-    --safe-left: 0px;
     margin: 0;
     height: 100dvh;
     overflow: hidden;
@@ -248,4 +250,677 @@ body.desktop-shell.mobile-shell .main-menu-card [data-main-account] { border-col
     body.desktop-shell.mobile-shell .options-panel .mm-account-body,
     body.desktop-shell.mobile-shell .options-panel .mm-account-body[data-signed-in="false"] { grid-template-columns: minmax(0, 1fr); }
     body.desktop-shell.mobile-shell .options-panel[data-mobile-section="relics"] .run-options > [data-relic-codex] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Shared across desktop and touch hosts. Nine-slice art paints inside existing boxes. */
+@media (forced-colors: none) {
+    .arpg, .rankings {
+        --ui-button-frame: url('../images/ui/button-frame.svg') 10 / 10px stretch;
+        --ui-panel-frame: url('../images/ui/panel-frame.svg') 28 / 22px stretch;
+        --ui-jewel: url('../images/ui/ember-gem.svg');
+        --ui-wings: url('../images/ui/wing-divider.svg');
+        --ui-iron: linear-gradient(#324045, #1c292f 48%, #152025 51%, #202e30);
+        --ui-ember: linear-gradient(#a04b27, #7c321c 48%, #582018 51%, #762e19);
+    }
+
+    body .arpg :is(.main-menu-card, .ember-camp-card, .campaign-lore-card, .ui-panel) {
+        border-image: var(--ui-panel-frame);
+        background: #101a20;
+        box-shadow: inset 0 0 22px #05090dbb, 0 8px 24px #03070a80;
+    }
+
+    body .arpg :is(.main-menu-card, .ember-camp-card, .campaign-lore-card, .ui-panel):not(.ui-plain) {
+        background-image: var(--ui-jewel), var(--ui-wings), radial-gradient(ellipse at top, #344044, #172529 48%, #0c151c);
+        background-repeat: no-repeat;
+        background-position: center -1px, center -1px, center;
+        background-size: 12px 14px, min(62%, 154px) 14px, cover;
+    }
+
+    body .arpg :is(.quiet-button, .ember-button),
+    body .arpg .main-menu-card :is(button, a):is(.quiet-button, .ember-button) {
+        border-image: var(--ui-button-frame);
+        background-image: var(--ui-metal, var(--ui-iron));
+        color: #f2e5cb;
+        text-shadow: 0 1px 2px #0b0b10;
+    }
+    .arpg .ember-button,
+    .arpg :is(.quiet-button, .ember-button):is([aria-pressed="true"], [aria-expanded="true"], [aria-selected="true"]) {
+        --ui-metal: var(--ui-ember);
+        color: #fff4d2;
+        box-shadow: inset 0 0 9px #ffb34055;
+    }
+    @media (hover: hover) {
+        .arpg :is(.quiet-button, .ember-button):hover:not(:disabled):not([aria-disabled="true"]) {
+            color: #fff8df;
+            box-shadow: inset 0 0 12px #efac4659, 0 0 6px #da9c453b;
+        }
+    }
+    .arpg :is(.quiet-button, .ember-button):active:not(:disabled) {
+        box-shadow: inset 0 3px 9px #08090de6;
+    }
+    body .arpg :is(.quiet-button, .ember-button):is(:disabled, [aria-disabled="true"]),
+    body .arpg .main-menu-card :is(button, a):is(.quiet-button, .ember-button):is(:disabled, [aria-disabled="true"]) {
+        border-image: none;
+        border-color: #645948;
+        background: #172024;
+        color: #b2ada4;
+        box-shadow: none;
+    }
+}
+.arpg :is(.quiet-button, .ember-button):focus-visible {
+    outline: 2px solid #ffe19c;
+    outline-offset: 2px;
+}
+
+/* The portrait on the picker remains available when the compact shell hides the gallery. */
+.arpg [data-portrait="knight"], .rankings [data-hero-class="knight"] { --portrait: url('../images/ui/knight-portrait.svg'); }
+.arpg [data-portrait="ranger"], .rankings [data-hero-class="ranger"] { --portrait: url('../images/ui/ranger-portrait.svg'); }
+.arpg [data-portrait="warden"], .rankings [data-hero-class="warden"] { --portrait: url('../images/ui/warden-portrait.svg'); }
+.arpg [data-portrait="sorcerer"], .rankings [data-hero-class="sorcerer"] { --portrait: url('../images/ui/sorcerer-portrait.svg'); }
+.arpg .class-gallery:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    gap: clamp(6px, 2vw, 16px);
+    margin: 0 0 12px;
+}
+.arpg .setup-overlay .class-gallery button {
+    position: relative;
+    box-sizing: border-box;
+    width: min(21%, 92px, 12dvh);
+    min-width: 40px;
+    aspect-ratio: 1;
+    padding: 0;
+    margin: 0;
+    border: 2px solid #77654c;
+    border-radius: 9px;
+    background: #16202c var(--portrait) center / cover no-repeat;
+    box-shadow: inset 0 0 0 2px #110e18;
+    cursor: pointer;
+}
+.arpg .class-gallery button:is(:enabled:hover, [aria-pressed="true"]) {
+    border-color: var(--portrait-trim);
+    box-shadow: inset 0 0 0 2px #130e19, 0 0 8px var(--portrait-trim);
+}
+.arpg .class-gallery button[aria-pressed="true"]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -9px;
+    height: 18px;
+    background: var(--ui-jewel) center / contain no-repeat;
+}
+.arpg .class-gallery button:disabled {
+    background-image: url('../images/ui/class-lock.svg'), linear-gradient(#09111ac9, #09111a99), var(--portrait);
+    background-size: 34% auto, cover, cover;
+    opacity: 1;
+    cursor: not-allowed;
+}
+.arpg .class-gallery button:focus-visible { outline: 2px solid #fff2bd; outline-offset: 3px; }
+@media (forced-colors: active) {
+    .arpg .class-gallery { display: none !important; }
+}
+@media (forced-colors: none) {
+    #boot-splash.boot {
+        background: radial-gradient(ellipse at center, #040a12ed 4%, #09101ac9 32%, #070c1666 80%), url('../images/ui/ember-gate.svg') center / cover no-repeat #0c141e;
+        gap: clamp(8px, 3vh, 22px);
+        box-sizing: border-box;
+        padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    #boot-splash .boot-ember {
+        width: min(26vh, 140px);
+        height: min(26vh, 140px);
+        background: url('../images/ui/dawn-crest.svg') center / contain no-repeat;
+        animation: none;
+    }
+    #boot-splash .boot-ember::after {
+        inset: 0;
+        border: 1px solid #e4bc7040;
+        border-block-color: #edc47b;
+        animation-duration: 4s;
+    }
+    #boot-splash h1 {
+        font: small-caps bold clamp(24px, 6vh, 46px) Georgia, serif;
+        color: #ffe2a6;
+        text-shadow: 0 2px #78391c, 0 4px 8px #040712;
+        padding-bottom: 24px;
+        background: url('../images/ui/wing-divider.svg') center bottom / min(100%, 210px) 18px no-repeat;
+    }
+    #boot-splash p, .arpg [data-run-menu] > [data-loading] {
+        color: #e4c99f;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        font: 600 12px system-ui, sans-serif;
+    }
+    body .arpg .main-menu {
+        background: linear-gradient(#080b1626, #080c1673), url('../images/ui/ember-gate.svg') center / cover no-repeat #101722;
+    }
+    body .arpg .main-menu .main-menu-card {
+        background-color: #0c151cee;
+        box-shadow: inset 0 0 28px #030912, 0 10px 36px #02060bd9;
+    }
+    .arpg .main-menu-card > h1, .arpg .setup-overlay h2 {
+        color: #ffe2a6;
+        text-align: center;
+        font-variant: small-caps;
+        text-shadow: 0 1px #945229, 0 3px 3px #080915;
+    }
+    body .arpg .main-menu-card [data-main-play] {
+        --ui-metal: var(--ui-ember);
+        color: #fff0c9;
+        background-image: var(--ui-metal);
+    }
+    .arpg .setup-overlay .overlay-card {
+        border-image: var(--ui-panel-frame);
+        background: radial-gradient(ellipse at top, #293a40, #121b23 68%, #0e141f);
+    }
+    .arpg .setup-overlay .difficulty-picker select {
+        box-sizing: border-box;
+        min-width: 0;
+        border-image: var(--ui-button-frame);
+        background-image: var(--ui-iron);
+        color: #ffe8bd;
+    }
+    .arpg .setup-overlay .difficulty-picker option { background: #13202a; color: #ffe8bd; }
+    .arpg .setup-overlay .difficulty-picker option:disabled { color: #a39e94; }
+    .arpg .setup-overlay [data-class-picker] {
+        position: relative;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline-start: clamp(40px, 8vw, 64px);
+    }
+    .arpg .setup-overlay [data-class-picker]::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        margin: auto 0;
+        width: clamp(32px, 7vw, 54px);
+        aspect-ratio: 1;
+        border: 2px solid var(--selected-trim, #dfb875);
+        border-radius: 8px;
+        background: #101924 var(--portrait) center / cover;
+        pointer-events: none;
+    }
+    .arpg .setup-overlay .class-preview {
+        background: linear-gradient(115deg, #28343b, #101a23);
+        border-color: var(--selected-trim);
+    }
+    .arpg .setup-overlay [data-class-title] { color: var(--selected-trim); }
+    .arpg .setup-overlay .starter-skill-pool button[aria-pressed="true"] {
+        border-color: var(--selected-trim);
+        box-shadow: inset 0 0 9px #ffb34045;
+    }
+}
+
+/* Read-only mirror of equipped skills. The existing touch targets own all input. */
+.arpg .hud-skills {
+    display: none;
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: max(12px, var(--safe-bottom, 0px));
+    align-items: center;
+    gap: 5px;
+    color: #ffe1a1;
+    font: 600 12px system-ui, sans-serif;
+    text-shadow: 0 1px 2px #000;
+    white-space: nowrap;
+}
+@media (min-width: 580px) {
+    .arpg[data-canvas-hud="on"][data-game-status="playing"]:not([data-menu-open="on"]):not([data-main-menu="on"]) .hud-skills { display: flex; }
+}
+body.desktop-shell .hud-skills { bottom: clamp(42px, 4vw, 54px); }
+.arpg .hud-skills > span:not([hidden]) {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: clamp(26px, 3vw, 40px);
+    aspect-ratio: 1;
+    border: 1px solid #e6ba71;
+    border-radius: 23%;
+    background: #101923 center / cover no-repeat;
+    box-shadow: 0 0 0 2px #0b0c13;
+    color: #fffbe4;
+    text-shadow: 0 1px 2px #000, 0 0 4px #000;
+}
+.arpg .hud-skills > span::before,
+.arpg:not([data-canvas-hud="on"]) .skill-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: conic-gradient(#080c19dc var(--cooldown-turn, 0turn), transparent 0);
+    pointer-events: none;
+}
+.arpg .hud-skills > span::before { z-index: -1; }
+@media (min-width: 900px) {
+    .arpg .hud-skills::before, .arpg .hud-skills::after {
+        padding: 4px 9px;
+        background: #10141de6;
+        border-block: 1px solid #ac8652;
+    }
+    .arpg .hud-skills::before { content: attr(data-gold) ' gold'; order: -1; }
+    .arpg .hud-skills::after { content: attr(data-kills) ' slain'; order: 9; }
+}
+@media (forced-colors: none) {
+    .arpg .vital meter { border-color: #c59b61; }
+    .arpg .vital { --meter-fill: linear-gradient(#f97355, #ad253b 46%, #73152b 54%, #431329); }
+    .arpg .vital.experience { --meter-fill: linear-gradient(#77e1fa, #3679ae 46%, #254571 54%, #15213e); }
+    .arpg .vital meter::-webkit-meter-optimum-value { background: var(--meter-fill); }
+    .arpg .vital meter::-moz-meter-bar { background: var(--meter-fill); }
+    .arpg .level-medallion { background: url('../images/ui/action-rim.svg') center / cover, #161e29; }
+    .arpg:not([data-canvas-hud="on"]) .skill-bar button,
+    body.mobile-shell .arpg .mm-bar .mm-tab {
+        border-image: var(--ui-button-frame);
+        background-image: var(--ui-iron);
+        color: #f8dfae;
+    }
+    .arpg:not([data-canvas-hud="on"]) .skill-bar .skill-icon {
+        position: relative;
+        flex: none;
+        width: 32px;
+        height: 32px;
+        font-size: 0;
+        background-size: contain;
+        border-radius: 7px;
+    }
+    body.mobile-shell .arpg .mm-bar .mm-tab:is(:active, [aria-expanded="true"]) { background-image: var(--ui-ember); }
+    body.mobile-shell .arpg .joystick-visible .joystick-base {
+        background: url('../images/ui/compass-ring.svg') center / contain no-repeat;
+        border-color: transparent;
+    }
+    body.mobile-shell .arpg .joystick-knob {
+        background: var(--ui-jewel) center / 42% auto no-repeat, radial-gradient(circle at 35% 30%, #844632, #271d23 75%);
+        border-color: #edc37c;
+        box-shadow: inset 0 0 0 3px #241d24, inset 0 0 0 4px #b98654, 0 3px 8px #030912;
+    }
+    body.mobile-shell .arpg .touch-aim .joystick-knob {
+        background: radial-gradient(circle at 38% 27%, #cbfdff, #427496 40%, #172539 75%);
+        border-color: #ace6fd;
+    }
+    body.mobile-shell:not(.desktop-shell) .arpg .skill-bar button:is([data-skill="potion"], [data-skill="dodge"]) {
+        background: url('../images/ui/action-rim.svg') center / contain no-repeat, radial-gradient(#384348, #101622 72%);
+        color: #ffedcb;
+    }
+    body.mobile-shell .arpg .skill-bar button::before {
+        background: conic-gradient(#98e1ff var(--cooldown-turn, 0turn), #bc8b4855 0);
+    }
+    body.mobile-shell .arpg .skill-bar button:active:enabled { box-shadow: inset 0 0 16px #ffd37599; }
+}
+
+/* Forge and level drafts share the same engraved metalwork. Accents indicate effect, not rarity. */
+@media (forced-colors: none) {
+    .arpg {
+        --oath-frame: url('../images/ui/oath-frame.svg') 22 / 14px stretch;
+    }
+    body .arpg :is(.forge-grid button, .level-card) {
+        --ink: #ffd88e;
+        --enamel: #57341f;
+        border-image: var(--oath-frame);
+        background: radial-gradient(ellipse at 18% 0%, var(--enamel), transparent 75%), linear-gradient(140deg, #24353a, #10141e);
+        box-shadow: inset 0 0 12px #09091299, 0 3px 6px #080b1377;
+    }
+    .arpg :is(.forge-grid, .level-card-grid) :is([data-upgrade="weapon"], [data-upgrade="critChance"], [data-upgrade="critDamage"], [data-card-id="edge"], [data-card-id="critChance"], [data-card-id="critDamage"]) {
+        --ink: #ffbd89;
+        --enamel: #68261f;
+    }
+    .arpg :is(.forge-grid, .level-card-grid) :is([data-upgrade="armor"], [data-upgrade="guard"], [data-card-id="bulwark"], [data-card-id="guard"], [data-card-id="focus"]) {
+        --ink: #a9e1ff;
+        --enamel: #224465;
+    }
+    .arpg :is(.forge-grid, .level-card-grid) :is([data-upgrade="flask"], [data-upgrade="speed"], [data-card-id="vitality"], [data-card-id="siphon"], [data-card-id="stride"], [data-card-id="harvest"]) {
+        --ink: #b8f1ce;
+        --enamel: #1b5043;
+    }
+    .arpg .level-card-grid [data-card-id$="Oath"] { --ink: #ebc4ff; --enamel: #482963; }
+    .arpg :is(.forge-grid button, .level-card) :is(.forge-card-art, .level-card-art) {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 1px #090e16, 0 2px 6px #08091099;
+    }
+    body .arpg .level-card-grid .level-card :is(.card-category, .card-pick),
+    body .arpg .forge-grid button > strong { color: var(--ink); }
+    body .arpg :is(.forge-grid button, .level-card):enabled:is(:hover, :focus-visible) {
+        box-shadow: inset 0 0 14px var(--enamel), 0 0 0 2px var(--ink);
+    }
+    body .arpg .forge-grid button:disabled:not(.rank-complete) { border-image: none; border-color: #86765c; }
+    body .arpg .forge-grid button.rank-complete { --ink: #ffe7a6; --enamel: #75511b; }
+    body .arpg .forge-grid button[data-upgrade], body .arpg .level-card:not(.stacking-oath) {
+        --rank-track: linear-gradient(to right, var(--ink) var(--rank-fill, 0%), #060e17 0);
+        background-image: var(--rank-track), radial-gradient(ellipse at 18% 0%, var(--enamel), transparent 75%), linear-gradient(140deg, #24353a, #10141e);
+        background-size: calc(100% - 28px) 3px, cover, cover;
+        background-position: center bottom 4px, center, center;
+        background-repeat: no-repeat;
+    }
+    body .arpg .skill-tree[data-hero-class] {
+        border-image: var(--oath-frame);
+        background: radial-gradient(ellipse, var(--tree-tint), #0a141d 84%);
+    }
+    .arpg .skill-tree .skill-tree-map {
+        background: url('../images/ui/branch-seal.svg') center / contain no-repeat;
+    }
+    .arpg .skill-tree .tree-connections path {
+        stroke: #7d7366;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 2 6;
+        vector-effect: non-scaling-stroke;
+    }
+    .arpg .skill-tree .tree-connections path.available { stroke: #e6b365; stroke-dasharray: 8 4; }
+    .arpg .skill-tree .tree-connections path.learned { stroke: var(--tree-accent); stroke-width: 3; stroke-dasharray: none; }
+    body .arpg .skill-tree .tree-node button[data-tree-slot] {
+        background: radial-gradient(ellipse at top, var(--tree-tint), #0d1520 82%);
+        color: #f1e5d1;
+    }
+    body .arpg .skill-tree .tree-node button.available { border-color: #ffd384; }
+    body .arpg .skill-tree .tree-node button.rank-complete {
+        border-color: var(--tree-accent);
+        background: radial-gradient(ellipse at top, var(--tree-tint), #30231b);
+    }
+    body .arpg .skill-tree .tree-node button .tree-node-icon {
+        font-size: 0;
+        box-shadow: 0 0 0 1px #cb9f6255;
+    }
+    body .arpg .skill-tree .tree-node button[data-tree-slot="capstone"] .tree-node-icon {
+        box-shadow: 0 0 0 1px #211522, 0 0 0 2px #e3bb74;
+    }
+    body .arpg .skill-tree .tree-node button [data-tree-rank] {
+        background: linear-gradient(to right, var(--tree-tint) var(--rank-fill, 0%), #070d16 0);
+        color: #fff4ce;
+        box-shadow: inset 0 0 0 1px #f5cd8344;
+    }
+    body .arpg .skill-tree .tree-node button.rank-complete [data-tree-rank] { background: #ffdc8c; color: #2b1813; }
+    @media (max-height: 480px), (max-width: 600px) {
+        body .arpg :is(.forge-grid button, .level-card, .skill-tree) { --oath-frame: url('../images/ui/oath-frame.svg') 22 / 8px stretch; }
+    }
+}
+
+/* The run Codex only assigns artwork to recovered relics. */
+@media (forced-colors: none) {
+    .arpg [data-relic="cinder"] { --relic-art: url('../images/relics/cinder.svg'); }
+    .arpg [data-relic="quiver"] { --relic-art: url('../images/relics/quiver.svg'); }
+    .arpg [data-relic="leech"] { --relic-art: url('../images/relics/leech.svg'); }
+    .arpg [data-relic="thorn"] { --relic-art: url('../images/relics/thorn.svg'); }
+    .arpg [data-relic="midas"] { --relic-art: url('../images/relics/midas.svg'); }
+    .arpg [data-relic="echo"] { --relic-art: url('../images/relics/echo.svg'); }
+    .arpg [data-relic-codex] .camp-relic {
+        --relic-size: clamp(24px, 5vmin, 54px);
+        border-color: var(--relic, #706859);
+        background: radial-gradient(ellipse at top left, #304044, #101823 75%);
+        box-shadow: inset 0 0 0 2px #0a1019, inset 0 0 0 3px #e7b26038;
+    }
+    .arpg [data-relic-codex] .camp-relic.is-unknown {
+        --relic-art: url('../images/ui/class-lock.svg');
+        background: linear-gradient(120deg, #1c252d, #11181e);
+        border-style: dashed;
+    }
+    .arpg [data-relic-codex] .camp-relic b::before,
+    .arpg .run-relic-chip[data-relic]::before {
+        content: '';
+        display: inline-block;
+        width: var(--relic-size, 1em);
+        height: var(--relic-size, 1em);
+        margin-inline-end: .4em;
+        vertical-align: middle;
+        background: var(--relic-art) center / contain no-repeat;
+    }
+    .arpg [data-relic-codex] .is-unknown b::before { opacity: .65; }
+    .arpg .run-relic-chip[data-relic] { border-color: var(--relic); }
+    .arpg [data-codex-hint] { color: #ebcb94; }
+    .arpg .ember-camp .camp-mastery-row {
+        --badge-size: clamp(26px, 5vmin, 50px);
+        --badge-art: var(--portrait);
+        border-color: #92744d;
+        background: linear-gradient(115deg, #28343d, #101721 78%);
+        box-shadow: inset 3px 0 var(--medal);
+    }
+    .arpg .ember-camp .camp-mastery-row[data-unlocked="false"] {
+        --badge-art: url('../images/ui/class-lock.svg');
+        background: #111920;
+        border: 1px dashed #786b54;
+        box-shadow: none;
+    }
+    .arpg .camp-mastery-row > strong { color: var(--medal); }
+    .arpg .camp-mastery-row[data-unlocked="false"] > strong { color: #c5c1bc; }
+    .arpg .camp-mastery-row[data-portrait] > strong::before {
+        content: '';
+        display: inline-block;
+        width: var(--badge-size);
+        height: var(--badge-size);
+        margin-inline-end: .4em;
+        vertical-align: middle;
+        background: url('../images/ui/mastery-medal.svg') center / contain no-repeat,
+            var(--badge-art) center / 68% 68% no-repeat;
+    }
+    .arpg .ember-camp .camp-mastery-row.rank-complete { border-color: var(--medal); }
+    .arpg .ember-camp .camp-mastery-bar { background: #080d15; box-shadow: 0 0 0 1px #aa885855; }
+    .arpg .ember-camp .camp-mastery-bar i {
+        background: repeating-linear-gradient(115deg, #ffffff35 0 3px, transparent 3px 10px), linear-gradient(90deg, #b66435, var(--medal));
+    }
+    .arpg .ember-camp .camp-mastery-row select {
+        max-width: 100%; min-width: 0; border: 1px solid var(--medal);
+        background: #101a22; color: var(--medal); border-radius: 4px;
+    }
+    .arpg [data-camp-upgrade="might"] { --camp-art: url('../images/forge/weapon.svg'); }
+    .arpg [data-camp-upgrade="flask"] { --camp-art: url('../images/skills/potion.svg'); }
+    .arpg [data-camp-upgrade="purse"] { --camp-art: url('../images/boons/fortune.svg'); }
+    .arpg [data-camp-upgrade="reroll"] { --camp-art: url('../images/forge/recovery.svg'); }
+    body .arpg .ember-camp .ember-camp-nodes .camp-node[data-camp-upgrade] {
+        background: linear-gradient(to right, #ecb764 var(--rank-fill), #100e15 0) center bottom / 94% 2px no-repeat,
+            linear-gradient(135deg, #29393c, #101922);
+    }
+    body .arpg .ember-camp .camp-node[data-camp-upgrade][aria-disabled="false"] { border-image: var(--ui-button-frame); }
+    .arpg .camp-node[data-camp-upgrade] b::before, .arpg .ember-camp-balance::before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 1em; height: 1em;
+        margin-inline-end: .35em;
+        background: var(--camp-art, var(--ui-jewel)) center / contain no-repeat;
+    }
+    .arpg .achievement-entry[data-unlocked] {
+        padding-inline-start: 48px;
+        background: url('../images/ui/class-lock.svg') 10px center / 24px auto no-repeat, #101822;
+    }
+    .arpg .achievement-entry[data-unlocked="true"] {
+        background: url('../images/ui/achievement-badge.svg') 8px center / 32px auto no-repeat, linear-gradient(115deg, #304639, #13252b);
+        border-image: var(--ui-button-frame);
+    }
+    @media (max-width: 900px), (max-height: 600px) {
+        .arpg [data-relic-codex] .camp-relic { --relic-size: 1em; }
+        .arpg .ember-camp .camp-mastery-row { --badge-size: 1em; }
+        .arpg .run-relic-chip[data-relic]::before { display: none; }
+    }
+}
+
+/* Intermissions keep their existing layout, focus order and scroll regions. */
+@media (forced-colors: none) {
+    .arpg[data-game-status="won"] {
+        --result-crest: url('../images/ui/dawn-crest.svg');
+        --result-light: #ffe398;
+        --result-tint: #593d23;
+    }
+    .arpg[data-game-status="dead"] {
+        --result-crest: url('../images/ui/fallen-crest.svg');
+        --result-light: #ffb39b;
+        --result-tint: #54232e;
+    }
+    .arpg[data-game-status="paused"] { --result-crest: url('../images/ui/watch-crest.svg'); }
+    .arpg[data-game-status="camp"] { --result-crest: var(--ui-jewel); }
+    .arpg:is([data-game-status="won"], [data-game-status="dead"], [data-game-status="paused"], [data-game-status="camp"]) [data-run-menu] > .sigil {
+        background: var(--result-crest) center / contain no-repeat;
+        color: transparent;
+        text-shadow: none;
+    }
+    body.mobile-shell .arpg:is([data-game-status="won"], [data-game-status="dead"]) [data-run-menu] > [data-overlay-title] {
+        background: var(--result-crest) left 2% center / contain no-repeat,
+                    var(--result-crest) right 2% center / contain no-repeat;
+    }
+    body .arpg:is([data-game-status="dead"], [data-game-status="won"], [data-game-status="camp"], [data-game-status="paused"]) [data-run-menu],
+    body .arpg .mm-pause-screen .mm-pause-card {
+        border-image: var(--ui-panel-frame);
+        background: radial-gradient(ellipse at top, var(--result-tint, #273c41), #101924 72%);
+        box-shadow: inset 0 0 20px #050a12b3, 0 8px 24px #05071077;
+    }
+    body .arpg [data-run-menu] > [data-overlay-title],
+    body .arpg .mm-pause-card h2 {
+        color: var(--result-light, #ffe2a6);
+        font-variant: small-caps;
+        text-shadow: 0 1px #7d4428, 0 2px 4px #090b12;
+    }
+    body .arpg [data-run-menu] > [data-overlay-kicker] { color: var(--result-light, #ecc383); }
+    body .arpg [data-run-menu] :is([data-run-summary], [data-death-report]) {
+        border-color: var(--result-light, #ba925e);
+        background: linear-gradient(115deg, #09131cee, #1e212be8);
+        box-shadow: inset 0 0 0 2px #070b14, inset 0 0 0 3px #e2ac572e;
+    }
+    body .arpg [data-run-menu] .death-report h3 { color: var(--result-light, #f8d493); }
+    body .arpg .mm-pause-card .mm-pause-emblem,
+    body .arpg .mm-bar .mm-pause-tab .mm-pause-glyph {
+        background: url('../images/ui/watch-crest.svg') center / contain no-repeat;
+    }
+    body .arpg .mm-pause-card .mm-resume,
+    body .arpg .mm-pause-card .mm-pause-option,
+    body .arpg .mm-account-body .mm-pause-option:not(.mm-danger, .mm-apple),
+    .rankings .filters button {
+        border-image: var(--ui-button-frame);
+        background-image: var(--ui-iron);
+        color: #f5e5ca;
+        text-shadow: 0 1px 2px #0a0c12;
+    }
+    body .arpg .mm-pause-card .mm-resume:enabled,
+    body .arpg .options-panel .mm-subtab[aria-selected="true"],
+    .rankings .filters button:enabled {
+        background-image: var(--ui-ember);
+        color: #fff0bd;
+        border-color: #ffcf87;
+    }
+    body .arpg :is(.mm-pause-card, .mm-account-body) button:disabled:not(.mm-apple, .mm-danger),
+    .rankings .filters button:disabled {
+        border-image: none;
+        background: #151e24;
+        color: #a5aaaf;
+        border-color: #5d6265;
+    }
+    body .arpg .options-panel .mm-head,
+    body .arpg .options-panel .audio-settings,
+    body .arpg .mm-account-body .account-intro,
+    body .rankings .filters {
+        background: linear-gradient(120deg, #25363c, #101b25);
+        border-color: #aa895a;
+        box-shadow: inset 0 -1px #e4ba7155;
+    }
+    body .arpg .options-panel :is(legend, h2, h3),
+    body .arpg .mm-account-body h3 { color: #ffe0a6; }
+    .arpg .options-panel :is(input[type="range"], input[type="checkbox"], input[type="radio"]) { accent-color: #e7ab59; }
+    body .arpg .options-panel select,
+    body .arpg .mm-account-body .mm-display-name input,
+    body .rankings .filters select {
+        background-color: #0c1621;
+        color: #ffebc6;
+        border-color: #a98450;
+        box-shadow: inset 0 2px 4px #080a10aa;
+    }
+    body .arpg .mm-account-body .account-intro {
+        background: url('../images/ui/cloud-seal.svg') right 6px top 6px / 34px auto no-repeat,
+            linear-gradient(120deg, #24353b, #101923);
+    }
+    body .arpg .mm-account-body fieldset {
+        border-color: #967446;
+        background: linear-gradient(135deg, #1d3036, #101924);
+    }
+    body .arpg .mm-account-body[data-signed-in="true"] fieldset:first-of-type { box-shadow: inset 3px 0 #93d8ba; }
+    body .arpg .mm-account-body .account-intro h3 { padding-inline-end: 40px; }
+    body .arpg .mm-account-body .mm-danger { border-color: #d67775; background: #411d27; color: #ffdbce; }
+    body .arpg .save-slots-card { border-image: var(--ui-panel-frame); }
+    body .arpg .save-slots-card .save-slot-card { border-color: #95734b; background: var(--ui-iron); }
+    body .rankings:not(.embedded) { background: radial-gradient(ellipse at top, #3f3429, #101b24 48%, #080e17); }
+    body .rankings .class-board { background: linear-gradient(#263139, #0d151f 180px); }
+    body .rankings .class-board[data-hero-class="sorcerer"] { --class-accent: #d8baff; }
+    body .rankings .class-heading {
+        background: var(--portrait) left center / 32px 32px no-repeat;
+        padding-inline-start: 40px;
+    }
+    body .rankings .class-board .ranking-card {
+        border-image: var(--ui-button-frame);
+        background: linear-gradient(120deg, #20333a, #111a25);
+    }
+    body .rankings .class-board .ranking-card.current {
+        background: linear-gradient(120deg, #483824, #18232b);
+        box-shadow: inset 5px 0 var(--class-accent), inset 0 0 14px #d9a65338;
+    }
+    .rankings .class-board :is(.rank, .score) { color: var(--class-accent); }
+    .rankings .record-heading > strong small { color: #ffe09b; }
+    .rankings .build-details[open] summary { color: #fff1c2; }
+    body .arpg :is(.mm-pause-card, .mm-account-body, .options-panel, .save-slots-card) button:enabled:hover,
+    .rankings .filters button:enabled:hover { box-shadow: inset 0 0 12px #efac4659; }
+    @media (max-width: 760px), (max-height: 480px) {
+        body .arpg .mm-account-body .account-intro { background-image: linear-gradient(120deg, #24353b, #101923); }
+        body .arpg .mm-account-body .account-intro h3 { padding-inline-end: 0; }
+        .arpg [data-run-menu], .arpg .mm-pause-card { --ui-panel-frame: url('../images/ui/panel-frame.svg') 28 / 8px stretch; }
+    }
+}
+.arpg :is(.mm-pause-card, .options-panel, .mm-account-body, .save-slots-card) :focus-visible,
+.rankings :focus-visible { outline: 2px solid #ffe19c; outline-offset: 2px; }
+
+/* Center fixed controls in the usable rectangle, not the physical display. */
+.arpg {
+    --usable-width: calc(100dvw - var(--safe-left) - var(--safe-right));
+    --usable-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+    --safe-x: calc(var(--safe-left) + var(--usable-width) / 2);
+    --safe-y: calc(var(--safe-top) + var(--usable-height) / 2);
+}
+body.mobile-shell .arpg .main-menu-card .main-play-menu,
+body .arpg .restart-mode-overlay {
+    left: var(--safe-x);
+    top: var(--safe-y);
+    max-height: calc(var(--usable-height) - 16px);
+    overflow-y: auto;
+}
+body .arpg :is(dialog.achievements-dialog, dialog.save-slots-dialog, .game-confirm, .account-confirm):not([hidden]) {
+    position: fixed;
+    box-sizing: border-box;
+    inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    margin: auto;
+    max-width: calc(var(--usable-width) - 20px);
+    max-height: calc(var(--usable-height) - 16px);
+}
+body .arpg :is(.achievements-dialog, .game-confirm, .account-confirm) {
+    height: fit-content;
+    overflow-y: auto;
+    touch-action: pan-y;
+}
+body.mobile-shell .arpg .save-slots-dialog { overflow: hidden; }
+body.mobile-shell .arpg .mm-account-body .account-confirm,
+body .arpg .game-confirm { max-width: min(540px, calc(var(--usable-width) - 24px)); }
+body .arpg .achievement-toast:not([hidden]) {
+    left: var(--safe-x);
+    /* The entrance starts 8px above the resting position. */
+    top: max(12px, calc(var(--safe-top) + 8px));
+    max-width: calc(var(--usable-width) - 24px);
+    max-height: calc(var(--usable-height) - 24px);
+}
+body .arpg .ember-camp, body .arpg .campaign-lore {
+    box-sizing: border-box;
+    padding: max(4px, var(--safe-top)) max(10px, var(--safe-right)) max(4px, var(--safe-bottom)) max(10px, var(--safe-left));
+}
+body .arpg .ember-camp .ember-camp-card,
+body .arpg .campaign-lore .campaign-lore-card {
+    max-height: min(100%, calc(var(--usable-height) - 8px));
+    max-width: 100%;
+}
+body .arpg .patch-notes-overlay-header { top: max(10px, var(--safe-top)); right: max(10px, var(--safe-right)); }
+body .arpg .patch-notes-overlay .patch-notes.embedded {
+    padding: calc(64px + var(--safe-top)) max(16px, var(--safe-right)) max(16px, var(--safe-bottom)) max(16px, var(--safe-left));
+}
+body.desktop-shell .arpg {
+    box-sizing: border-box;
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+body .arpg .combat-view {
+    background: linear-gradient(#07101d55, #100f1a66), url('../images/ui/ember-gate.svg') center / cover no-repeat #1c2934;
+}
+body.desktop-shell .arpg .arena-viewport {
+    width: min(var(--usable-width), calc(var(--usable-height) * 1100 / 650));
+    height: min(var(--usable-height), calc(var(--usable-width) * 650 / 1100));
 }

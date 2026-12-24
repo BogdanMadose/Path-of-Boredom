@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="32" viewBox="0 0 48 32">
+  <defs>
+    <linearGradient id="bronze" x2="0" y2="1">
+      <stop stop-color="#ffe5a0"/><stop offset=".26" stop-color="#bd884c"/><stop offset=".52" stop-color="#724329"/><stop offset=".85" stop-color="#bd8750"/><stop offset="1" stop-color="#65422c"/>
+    </linearGradient>
+    <g id="cap">
+      <path d="M1 10V5L5 1H10L5 4Z" fill="#e8b96d"/>
+      <path d="M2 7L6 2H9L5 4Z" fill="#fff1ba"/>
+      <path d="M3 10L5 5 10 3 6 6Z" fill="#9a6638"/>
+    </g>
+  </defs>
+  <path d="M5 1H43L47 5V27L43 31H5L1 27V5Z" fill="none" stroke="#0b0d13" stroke-width="2"/>
+  <path d="M5 1H43L47 5V27L43 31H5L1 27V5Z" fill="none" stroke="url(#bronze)" stroke-width="1.5"/>
+  <path d="M6 3.5H42L44.5 6V26L42 28.5H6L3.5 26V6Z" fill="none" stroke="#ffd792" stroke-opacity=".28"/>
+  <use href="#cap"/><use href="#cap" transform="translate(48 0) scale(-1 1)"/>
+  <use href="#cap" transform="translate(0 32) scale(1 -1)"/><use href="#cap" transform="translate(48 32) scale(-1 -1)"/>
+</svg>

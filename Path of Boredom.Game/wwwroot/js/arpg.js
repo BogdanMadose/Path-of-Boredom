@@ -36,24 +36,29 @@ import { recordAchievements } from "./arpg-meta.js";
 import { ACHIEVEMENTS, createAchievementReporter } from "./arpg-achievements.js";
 import { createAchievementNotifications } from "./arpg-achievement-notifications.js";
 import { drawLevelCards } from "./arpg-cards.js";
-import { ELITE_MODIFIERS } from "./arpg-modifiers.js";
+import { ELITE_MODIFIERS } from "./arpg-elite-modifiers.js";
 import { treePointsSpent, treeRespecCost, canRespecTree, respecTree } from "./arpg-skills.js";
 import { SKILL_KEYS, SLOTTABLE_SKILLS, STARTER_SKILLS, EXTRA_SKILLS, NEW_SKILLS, TREE_LAYOUTS, combatSkillDefinition, MAX_SKILL_POINTS, skillIcon, skillName, skillPointsLeft, skillPointsEarned, canLearnSkill, learnSkill, setLoadout, skillUnlocked, skillSelected, skillCapacity, selectedSkills, needsSkillChoice, wardUnlockHint, validLoadout, treeNodeKey, treeNodeDefinition, treeNodeStatus } from "./arpg-skills.js";
-import { drawHero, drawOrb, decorateFloor, drawAtmosphere, drawLootIcon } from "./arpg-graphics.js";
+import { drawHero, drawOrb, decorateFloor, drawAtmosphere, drawLootIcon, drawPickupAuras } from "./arpg-graphics.js";
 import { drawClassSkillEffect } from "./arpg-skill-effects.js";
-import { drawHud, drawHudCached } from "./arpg-hud.js";
+import { drawEnemyBolt, drawFacet, drawFlightShadow, drawLaneMarks, drawWavefront, positionArrow, strokeEdge, strokeWarning } from './arpg-combat-art.js';
+import { bowGrip, meleeStroke } from './arpg-hero-rig.js';
+import { drawBossBar, drawHud, drawHudCached, hudInset } from "./arpg-hud.js";
 import { arenaHazards, hazardPhase } from "./arpg-hazards.js";
 import { turnToward } from "./arpg-facing.js";
 import { automaticCheckpoint, forgeNotification, bossHudTop, combatControlStatus, bossWarningPosition } from "./arpg-ui-state.js";
 import { encounterForWave } from "./arpg-encounters.js";
-import { paintGround } from "./arpg-ground.js";
+import { paintGround, paintFloorDebris, drawRamparts, drawSlowTerrain, drawHazardTerrain } from "./arpg-ground.js";
+import { VIEW_WIDTH, VIEW_HEIGHT, arenaCamera, worldPoint } from './arpg-arena-camera.js';
 import { setEquipmentStyle, acceptChallenge, CHALLENGES, EQUIPMENT_STYLES, runSummary } from "./arpg-run-systems.js";
 import { createGameAudio } from "./arpg-audio.js";
 import { bindButtonFeedback } from "./arpg-button-feedback.js";
-import { bossProfile, drawBoss } from "./arpg-bosses.js";
+import { bossProfile } from "./arpg-boss-combat.js";
+import { drawBoss } from "./arpg-boss-renderer.js";
 import { skillTagline } from "./arpg-skill-taglines.js";
 import { drawGlow, drawGroundShadow, drawOutline } from "./arpg-sprite-cache.js";
 import { configureEdition, isDemo, editionStorageKey, classAvailable, campaignWaveLimit, demoComplete } from "./arpg-edition.js";
+import { loadEnvironmentArt, paintTiledGround, drawArenaBraziers } from "./arpg-environment.js";
 
 const mobFacing = new WeakMap();
 
@@ -72,9 +77,9 @@ const skillKeys = { KeyJ: "attack", Space: "dodge", KeyE: "potion" };
 // Pre-renders a map's background floor tile to an offscreen canvas once per map, rather than
 // redrawing the (static) floor tint/decoration every single frame — a basic but effective perf win
 // since the floor never changes mid-run for a given map.
-function makeFloor(map) {
+function makeFloor(map, environment = null) {
     const floor = document.createElement("canvas");
-    const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    const scale = Math.min(window.devicePixelRatio || 1, 1.5) * VIEW_WIDTH / WIDTH;
     floor.width = Math.round(WIDTH * scale);
     floor.height = Math.round(HEIGHT * scale);
     const ctx = floor.getContext("2d");
@@ -84,6 +89,13 @@ function makeFloor(map) {
 
     let seed = 72;
     const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    if (paintTiledGround(ctx, environment, map.id, WIDTH, HEIGHT)) {
+        ctx.strokeStyle = "#080f16";
+        ctx.lineWidth = 24;
+        ctx.strokeRect(10, 10, WIDTH - 20, HEIGHT - 20);
+        bakeFloorLighting(ctx, map, random);
+        return floor;
+    }
     paintGround(ctx, map, random, WIDTH, HEIGHT);
     if (map.id === "marsh") {
         ctx.strokeStyle = "#73957755";
@@ -180,10 +192,6 @@ function makeFloor(map) {
         glow.addColorStop(1, map.accent + "00");
         ctx.fillStyle = glow;
         ctx.fillRect(x - 140, y - 140, 280, 280);
-        ctx.fillStyle = "#0c1215";
-        ctx.fillRect(x - 13, y - 8, 26, 33);
-        ctx.fillStyle = "#5b5545";
-        ctx.fillRect(x - 17, y - 12, 34, 11);
     }
     decorateFloor(ctx, map, random, WIDTH, HEIGHT);
     bakeFloorLighting(ctx, map, random);
@@ -194,6 +202,7 @@ function makeFloor(map) {
 // darkened edges where the floor meets the walls (ambient occlusion), a gentle colour grade in the
 // act's accent colour so every act has its own palette, and the arena vignette.
 function bakeFloorLighting(ctx, map, random) {
+    paintFloorDebris(ctx, map, WIDTH, HEIGHT);
     ctx.save();
     for (let i = 0; i < 7; i++) {
         const x = 120 + random() * (WIDTH - 240), y = 100 + random() * (HEIGHT - 200), r = 90 + random() * 120;
@@ -215,7 +224,7 @@ function bakeFloorLighting(ctx, map, random) {
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
-    const vignette = ctx.createRadialGradient(WIDTH / 2, HEIGHT / 2, 160, WIDTH / 2, HEIGHT / 2, 630);
+    const vignette = ctx.createRadialGradient(WIDTH / 2, HEIGHT / 2, 160, WIDTH / 2, HEIGHT / 2, Math.hypot(WIDTH, HEIGHT) / 2);
     vignette.addColorStop(0, "#03090d00"); vignette.addColorStop(1, "#03090d70");
     ctx.fillStyle = vignette; ctx.fillRect(0, 0, WIDTH, HEIGHT);
     ctx.restore();
@@ -246,7 +255,7 @@ function cachedGradient(ctx, key, make) {
 // distinct so players can identify threats at a glance mid-fight), and finally shared overlays: a
 // chill frost-ring, an elite modifier ring + label, and a health bar for damaged non-player actors.
 // The player's own art is delegated to drawHero() in arpg-graphics.js instead of being inlined here.
-function drawActor(ctx, actor, player, time, map, heroClass) {
+function drawActor(ctx, actor, player, time, map, heroClass, detail = 'balanced', trim = '') {
     const hero = actor === player;
     if (reducedMotion.matches) time = 0;
     const boss = actor.kind === "boss";
@@ -271,7 +280,7 @@ function drawActor(ctx, actor, player, time, map, heroClass) {
     const stride = reducedMotion.matches ? 0 : Math.sin(actor.stridePhase ?? 0) * walking;
     const strike = Math.sin(Math.PI * Math.min(1, (actor.swing ?? 0) / (hero ? 0.26 : 0.3)));
     if (!reducedMotion.matches) {
-        ctx.translate(0, -stride * stride * (hero ? 2 : 2.5));
+        if (!hero) ctx.translate(0, -stride * stride * 2.5);
         if (!hero && !boss) {
             const angle = Math.atan2(player.y - actor.y, player.x - actor.x);
             ctx.translate(Math.cos(angle) * strike * 7, Math.sin(angle) * strike * 7);
@@ -281,8 +290,8 @@ function drawActor(ctx, actor, player, time, map, heroClass) {
         }
     }
     if (hero) {
-        drawHero(ctx, actor, HERO_CLASSES[heroClass], stride, strike, time, reducedMotion.matches, loadProfile().trim[heroClass] || "");
-    } else if (!boss && drawMob(ctx, actor, facing, stride, strike, time)) {
+        drawHero(ctx, actor, HERO_CLASSES[heroClass], stride, strike, time, reducedMotion.matches, trim, detail);
+    } else if (!boss && drawMob(ctx, actor, facing, stride, strike, time, reducedMotion.matches)) {
         // Detailed cached artwork (arpg-mob-art.js).
     } else if (boss) {
         drawBoss(ctx, actor, map, time, reducedMotion.matches);
@@ -488,17 +497,20 @@ function drawActor(ctx, actor, player, time, map, heroClass) {
 // corner brazier lights, then loops enemies to draw attack-telegraph shapes/labels before actors and
 // projectiles are drawn later in this function. Kept intentionally simple/flat (no z-sorting beyond
 // draw order) since the arena is a flat top-down view.
-function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = false) {
+function render(ctx, floor, state, camera, bossTop = 49, preferences = {}, canvasHud = false, environment = null) {
     const map = mapForWave(state.wave);
-    ctx.clearRect(0, 0, WIDTH, HEIGHT);
+    const trim = loadProfile().trim[state.heroClass] || '';
     ctx.save();
+    const screen = ctx.getTransform();
+    ctx.fillStyle = '#091116'; ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+    ctx.fillStyle = '#9b7843'; ctx.fillRect(0, camera.top - 2, VIEW_WIDTH, 2);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, camera.top, VIEW_WIDTH, VIEW_HEIGHT - camera.top); ctx.clip();
+    ctx.translate(camera.x, camera.y); ctx.scale(camera.zoom, camera.zoom);
     const lite = preferences.batterySaver === true;
-    if (preferences.shake !== false && !reducedMotion.matches && !lite) {
-        const amount = state.shake > 0 ? state.shake * 16 : 0;
-        if (amount) ctx.translate(Math.sin(state.time * 70) * amount, Math.cos(state.time * 65) * amount);
-    }
     ctx.drawImage(floor, 0, 0, WIDTH, HEIGHT);
-    drawAtmosphere(ctx, map, state.time, reducedMotion.matches, WIDTH, HEIGHT);
+    drawRamparts(ctx, map, WIDTH, HEIGHT, camera, VIEW_WIDTH, VIEW_HEIGHT);
+    drawAtmosphere(ctx, map, state.time, reducedMotion.matches, WIDTH, HEIGHT, lite);
     // Twenty drifting motes in the act's colour. Positions are derived from time, so no objects are
     // allocated; all twenty are filled in one path (a single draw call). Skipped in Battery Saver.
     if (!lite) {
@@ -513,32 +525,15 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
     for (const hazard of arenaHazards(state)) {
         const phase = hazardPhase(hazard, state.time);
         if (phase < 0) continue;
-        const burning = map.hazard !== "slow" && phase >= 4 && enemiesAlive;
-        const warning = map.hazard !== "slow" && phase >= 2 && !burning && enemiesAlive;
-        if (burning || warning) drawGlow(ctx, hazard.x, hazard.y, hazard.radius * 1.35, map.accent, burning ? 0.38 : 0.2 + 0.1 * Math.sin(state.time * 8));
-        const idle = !burning && !warning;
-        ctx.save();
-        if (idle) ctx.globalAlpha *= 0.45;
-        circle(ctx, hazard.x, hazard.y, hazard.radius, map.hazard === "slow" ? map.accent + "20" : burning ? map.accent + "77" : warning ? map.accent + "44" : "#4e333366");
-        ctx.strokeStyle = preferences.contrast ? "#fff3cc" : map.accent;
-        ctx.lineWidth = preferences.contrast ? 4 : idle ? 1.5 : 2;
-        ctx.beginPath(); ctx.arc(hazard.x, hazard.y, hazard.radius, 0, Math.PI * 2); ctx.stroke();
-        ctx.textAlign = "center"; ctx.font = "10px 'Segoe UI', sans-serif"; ctx.fillStyle = map.accent;
-        ctx.fillText(map.hazard === "slow" ? "SLOW" : burning ? map.hazard.toUpperCase() : warning ? "DANGER SOON" : `${map.hazard.toUpperCase()} SEAL`, hazard.x, hazard.y + 4);
-        ctx.restore();
-        if (burning) {
-            for (let i = 0; i < 8; i++) {
-                const angle = i * Math.PI / 4 + state.time;
-                circle(ctx, hazard.x + Math.cos(angle) * hazard.radius * 0.6, hazard.y + Math.sin(angle) * hazard.radius * 0.6, 5, "#ffd295");
-            }
+        if (map.hazard === 'slow') {
+            drawSlowTerrain(ctx, map, hazard, preferences.contrast);
+            continue;
         }
+        const clock = reducedMotion.matches || lite ? 0 : state.time;
+        if (enemiesAlive && phase >= 2 && !lite) drawGlow(ctx, hazard.x, hazard.y, hazard.radius * 1.35, map.accent, phase >= 4 ? 0.38 : 0.2 + 0.1 * Math.sin(clock * 8));
+        drawHazardTerrain(ctx, map, hazard, enemiesAlive ? phase : 0, clock, preferences.contrast);
     }
-    for (const [x, y] of [[74, 75], [WIDTH - 74, 75], [74, HEIGHT - 75], [WIDTH - 74, HEIGHT - 75]]) {
-        const flicker = Math.sin(state.time * 8 + x) * 2;
-        drawGlow(ctx, x, y - 17, 46 + flicker * 2, "#ffae50", 0.32);
-        circle(ctx, x, y - 17, 7 + flicker, "#e5a14f");
-        circle(ctx, x, y - 19, 3, "#ffe1a0");
-    }
+    drawArenaBraziers(ctx, environment, state.time, reducedMotion.matches, WIDTH, HEIGHT);
     for (const enemy of state.enemies) {
         if (enemy.attackWindup > 0) {
             ctx.save();
@@ -548,13 +543,18 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
             ctx.strokeStyle = color; ctx.fillStyle = color + "33"; ctx.lineWidth = 2;
             ctx.beginPath();
             if (enemy.kind === "artillerist") {
-                ctx.arc(enemy.attackX, enemy.attackY, 90, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.arc(enemy.attackX, enemy.attackY, 90, 0, Math.PI * 2); ctx.fill(); strokeWarning(ctx);
                 ctx.beginPath(); ctx.arc(enemy.attackX, enemy.attackY, 90 * (1 - enemy.attackWindup / 1.1), 0, Math.PI * 2); ctx.stroke();
             } else if (ranged) {
-                ctx.arc(enemy.x, enemy.y, enemy.radius + 12, 0, Math.PI * 2); ctx.stroke();
+                ctx.arc(enemy.x, enemy.y, enemy.radius + 12, 0, Math.PI * 2); strokeWarning(ctx);
+                ctx.save(); ctx.translate(enemy.x, enemy.y); ctx.rotate(angle);
+                const cast = reducedMotion.matches ? 1 : Math.max(0, 1 - enemy.attackWindup / 0.55);
+                ctx.translate(enemy.radius + 12, 0);
+                drawFacet(ctx, enemy.kind === 'cantor' ? 'cross' : enemy.kind === 'spitter' ? 'splash' : enemy.kind === 'hexer' ? 'void' : 'rune', color, '#fff1cb', 0.4 + 0.65 * cast);
+                ctx.restore();
             } else {
                 const radius = enemy.kind === "duelist" ? 85 : enemy.radius + state.player.radius + 28;
-                ctx.moveTo(enemy.x, enemy.y); ctx.arc(enemy.x, enemy.y, radius, angle - 1.32, angle + 1.32); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.moveTo(enemy.x, enemy.y); ctx.arc(enemy.x, enemy.y, radius, angle - 1.32, angle + 1.32); ctx.closePath(); ctx.fill(); strokeWarning(ctx);
             }
             ctx.fillStyle = color; ctx.textAlign = "center"; ctx.font = "bold 10px 'Segoe UI', sans-serif";
             ctx.fillText(enemy.kind === "artillerist" ? "MORTAR — MOVE" : ranged ? "CASTING" : "STRIKE", enemy.kind === "artillerist" ? enemy.attackX : enemy.x, (enemy.kind === "artillerist" ? enemy.attackY - 100 : enemy.y - enemy.radius - 28));
@@ -584,7 +584,9 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
                 }
             }
             ctx.fillStyle = color; ctx.textAlign = "center"; ctx.font = "bold 11px 'Segoe UI', sans-serif";
-            const warningPosition = bossWarningPosition(enemy, bossTop);
+            ctx.setTransform(screen);
+            const warningPosition = bossWarningPosition({ x: camera.x + enemy.x * camera.zoom,
+                y: camera.y + enemy.y * camera.zoom, radius: enemy.radius * camera.zoom }, camera.top);
             ctx.strokeStyle = '#081218'; ctx.lineWidth = 4;
             ctx.strokeText(bossWarning(identity, pattern, enemy.combat?.phase), warningPosition.x, warningPosition.y, 400);
             ctx.fillText(bossWarning(identity, pattern, enemy.combat?.phase), warningPosition.x, warningPosition.y, 400);
@@ -597,8 +599,10 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
             ctx.strokeStyle = "#ffae4444"; ctx.lineWidth = enemy.radius * 2;
             ctx.beginPath(); ctx.moveTo(enemy.x, enemy.y); ctx.lineTo(end.x, end.y); ctx.stroke();
             ctx.strokeStyle = "#ffe2a0"; ctx.lineWidth = 2;
-            ctx.setLineDash([14, 9]); ctx.lineDashOffset = reducedMotion.matches ? 0 : -state.time * 50;
-            ctx.stroke();
+            ctx.save(); ctx.translate(enemy.x, enemy.y); ctx.rotate(Math.atan2(enemy.chargeY, enemy.chargeX));
+            drawLaneMarks(ctx, Math.hypot(end.x - enemy.x, end.y - enemy.y), enemy.radius * 2);
+            drawWavefront(ctx, 'arrow', '#ed8a44', '#ffe2a0', Math.hypot(end.x - enemy.x, end.y - enemy.y), reducedMotion.matches ? 1 : 0.68 * (1 - enemy.winding / 1.1), Math.PI, 0, enemy.radius * 2);
+            ctx.restore();
             ctx.font = "bold 12px 'Segoe UI', sans-serif"; ctx.fillStyle = "#ffe2a0"; ctx.textAlign = "center";
             ctx.fillText("LANCER — STEP ASIDE", (enemy.x + end.x) / 2, (enemy.y + end.y) / 2 - 24);
             ctx.restore();
@@ -607,7 +611,10 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
         if (enemy.kind === "reaver") {
             ctx.strokeStyle = "#9ce5ee66"; ctx.lineWidth = 36;
             ctx.beginPath(); ctx.moveTo(enemy.x, enemy.y); ctx.lineTo(enemy.x + enemy.chargeX * 252, enemy.y + enemy.chargeY * 252); ctx.stroke();
-            ctx.strokeStyle = "#d8fdff"; ctx.lineWidth = 2; ctx.stroke();
+            ctx.save(); ctx.strokeStyle = "#d8fdff"; ctx.translate(enemy.x, enemy.y);
+            ctx.rotate(Math.atan2(enemy.chargeY, enemy.chargeX)); drawLaneMarks(ctx, 252, 36);
+            drawWavefront(ctx, 'ice', '#66b6d9', '#d8fdff', 252, reducedMotion.matches ? 1 : 0.68 * (1 - enemy.winding / 0.9), Math.PI, 0, 36);
+            ctx.restore();
             continue;
         }
         const radius = enemy.kind === "bomber" ? 110 : 135;
@@ -616,11 +623,12 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(enemy.x, enemy.y, radius * Math.max(0, 1 - enemy.winding / 1.1), 0, Math.PI * 2);
-        ctx.stroke();
+        strokeWarning(ctx);
     }
     for (const drop of state.loot) {
         const color = drop.kind === "power" ? POWER_UPS[drop.value].color : drop.kind === "upgrade" ? "#efd1ff" : drop.kind === "gold" ? "#dab769" : drop.kind === "weapon" ? "#8fcbc6" : drop.kind === "armor" ? "#b5b9f2" : "#cf7164";
-        drawLootIcon(ctx, drop, color, classFor(state).weaponType, state.time, reducedMotion.matches);
+        drawLootIcon(ctx, drop, color, classFor(state).weaponType, state.time, reducedMotion.matches,
+            drop.kind === 'power' ? POWER_UPS[drop.value].key : undefined);
         if (["weapon", "armor", "power", "upgrade", "flask"].includes(drop.kind)) {
             ctx.fillStyle = color;
             ctx.font = "10px 'Segoe UI', sans-serif";
@@ -632,6 +640,12 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
             ctx.strokeText(label, drop.x, drop.y - 18);
             ctx.fillText(label, drop.x, drop.y - 18);
         }
+    }
+    if (!lite) {
+        ctx.save();
+        for (const shot of state.playerShots) drawFlightShadow(ctx, shot, 10);
+        for (const bolt of state.projectiles) drawFlightShadow(ctx, bolt, bolt.boss ? 12 : 7);
+        ctx.restore();
     }
     const actors = [...state.enemies.filter(enemy => enemy.health > 0), state.player].sort((a, b) => a.y - b.y);
     if (!reducedMotion.matches) {
@@ -645,6 +659,9 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
         }
     }
     for (const actor of actors) {
+        if (actor === state.player) {
+            drawPickupAuras(ctx, actor, POWER_UPS, state.buffs, state.time, reducedMotion.matches);
+        }
         const appearance = actor === state.player || actor.appearanceAt === undefined ? 1
             : Math.max(0, Math.min(1, (state.time - actor.appearanceAt) / 0.25));
         if (appearance === 0) continue;
@@ -664,15 +681,22 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
                 ctx.translate(-actor.x, -actor.y);
             }
         }
-        drawActor(ctx, actor, state.player, state.time, map, state.heroClass);
+        drawActor(ctx, actor, state.player, state.time, map, state.heroClass, lite ? 'low' : 'balanced', trim);
         ctx.restore();
     }
+    const grip = state.playerShots.length ? bowGrip(state.player) : null;
     for (const shot of state.playerShots) {
         ctx.save();
-        ctx.translate(shot.x, shot.y); ctx.rotate(Math.atan2(shot.vy, shot.vx));
+        positionArrow(ctx, shot, state.player, grip);
         const nodes = state.skillTree[shot.skill || "attack"];
         const penetrating = shot.skill === "burst" || shot.skill === "nova" && nodes.ignition > 0;
-        ctx.strokeStyle = penetrating ? "#d1ff95" : "#8fefbd";
+        ctx.strokeStyle = trim || (penetrating ? "#d1ff95" : "#8fefbd");
+        drawFacet(ctx, penetrating ? 'leaf' : 'arrow', ctx.strokeStyle, '#fff8c7', penetrating ? 1.2 : 1);
+        if (shot.skill === 'attack') {
+            ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-4, -5); ctx.lineTo(-1, 0); ctx.lineTo(-4, 5); ctx.closePath();
+            ctx.lineWidth = 2; ctx.strokeStyle = '#102023'; ctx.stroke(); ctx.fillStyle = '#fff8d2'; ctx.fill();
+            ctx.strokeStyle = '#8fefbd';
+        }
         ctx.lineWidth = 2 + (nodes.edge ?? nodes.amplitude ?? nodes.focus ?? 0) * 0.6;
         if (penetrating) { ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(-18, 0); ctx.moveTo(-5, -6); ctx.lineTo(2, 0); ctx.lineTo(-5, 6); ctx.stroke(); }
         if (shot.skill === "attack" && nodes.execution) { ctx.beginPath(); ctx.moveTo(-12, -8); ctx.lineTo(-5, -5); ctx.lineTo(-12, -2); ctx.stroke(); }
@@ -685,6 +709,7 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
     }
     if (state.player.guarding > 0) {
         ctx.save(); ctx.strokeStyle = classFor(state).color; ctx.lineWidth = 3 + state.skillTree.guard.barrier * 0.8;
+        ctx.translate(0, -18);
         const sides = state.heroClass === "warden" ? 4 : state.heroClass === "ranger" ? 8 : 6;
         ctx.beginPath();
         for (let i = 0; i <= sides; i++) {
@@ -699,7 +724,7 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
     const p = state.player;
     if (p.rolling > 0 && state.skillTree.dodge.agility > 0) {
         ctx.save(); ctx.strokeStyle = "#e1faff"; ctx.lineWidth = 1 + state.skillTree.dodge.agility;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.radius + 7, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, p.radius + 7, (p.radius + 7) * 0.65, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
     if (p.afterstep > 0) {
         ctx.save(); ctx.translate(p.x, p.y + 12); ctx.rotate(Math.atan2(p.vy || Math.sin(p.facing), p.vx || Math.cos(p.facing)));
@@ -709,23 +734,20 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
     }
     if (p.flaskWard > 0) {
         ctx.save(); ctx.strokeStyle = "#8bbff5"; ctx.lineWidth = 3; ctx.setLineDash([7, 4]);
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.radius + 17, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        ctx.beginPath(); ctx.arc(p.x, p.y - 18, p.radius + 17, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
     if (p.renewal > 0) {
         ctx.save(); ctx.strokeStyle = "#9de8ad"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.radius + 11, reducedMotion.matches ? 0 : state.time, (reducedMotion.matches ? 0 : state.time) + Math.PI * 1.6); ctx.stroke();
-        ctx.fillStyle = "#c6ffd0"; ctx.fillRect(p.x - 2, p.y - 36, 4, 12); ctx.fillRect(p.x - 6, p.y - 32, 12, 4); ctx.restore();
-    }
-    for (const [index, power] of POWER_UPS.entries()) {
-        if (state.buffs[power.key] <= 0) continue;
-        ctx.strokeStyle = power.color; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(state.player.x, state.player.y, 25 + index * 4, state.time + index, state.time + index + Math.PI * 1.5); ctx.stroke();
+        const radius = p.radius + 11;
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, radius, radius * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#c6ffd0"; ctx.fillRect(p.x - 2, p.y - radius * 0.65 - 6, 4, 12); ctx.fillRect(p.x - 6, p.y - radius * 0.65 - 2, 12, 4); ctx.restore();
     }
     if (state.relicBanner && state.time - state.relicBanner.at < 4) {
         const age = state.time - state.relicBanner.at, relic = RELICS[state.relicBanner.key];
         const alpha = Math.min(1, age * 4, (4 - age) * 2);
         ctx.save(); ctx.globalAlpha = alpha; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        const cx = WIDTH / 2, cy = HEIGHT * 0.32;
+        ctx.setTransform(screen);
+        const cx = VIEW_WIDTH / 2, cy = camera.top + (VIEW_HEIGHT - camera.top) * 0.25;
         ctx.fillStyle = "#0b1417e6"; ctx.strokeStyle = relic.color; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.roundRect(cx - 260, cy - 48, 520, 96, 16); ctx.fill(); ctx.stroke();
         ctx.fillStyle = relic.color; ctx.font = "bold 14px 'Segoe UI', sans-serif";
@@ -753,6 +775,7 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
         ctx.restore();
     }
     let burstGlows = 0;
+    const stroke = meleeStroke(state.player);
     for (const item of state.effects) {
         const progress = reducedMotion.matches && item.kind !== "text" ? 0.65 : 1 - item.life / item.maxLife;
         ctx.save();
@@ -760,13 +783,39 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
         ctx.strokeStyle = item.color;
         ctx.fillStyle = item.color;
         ctx.lineWidth = 3 * (1 - progress) + 1;
+        const synced = stroke && item.kind === 'slash' && item.edge != null && !reducedMotion.matches &&
+            Math.abs(item.maxLife - item.life - stroke.progress * 0.5) < 0.075;
+        if (synced && stroke.sweep < 1) {
+            const arc = item.arc ?? 1.3;
+            const start = item.angle + stroke.side * arc;
+            ctx.beginPath(); ctx.moveTo(item.x, item.y);
+            ctx.arc(item.x, item.y, item.radius + 8, start, start - stroke.side * 2 * arc * stroke.sweep, stroke.side > 0);
+            ctx.closePath(); ctx.clip();
+        }
+        if (item.kind === 'ring' || item.kind === 'heal' || item.kind === 'slash' || item.kind === 'beam' || item.kind === 'relic-arrow' || item.kind === 'wind') {
+            ctx.save(); ctx.translate(item.x, item.y); ctx.rotate(item.angle || 0);
+            const travel = reducedMotion.matches ? 1 : progress;
+            if (item.kind === 'wind') {
+                ctx.rotate(Math.PI);
+                drawWavefront(ctx, 'leaf', item.color, '#e6ffff', item.radius, travel, Math.PI, 0, 24);
+            } else if (item.kind === 'beam' || item.kind === 'relic-arrow') {
+                drawWavefront(ctx, item.kind === 'beam' ? 'rune' : 'arrow', item.color, '#fff4ce', item.radius, travel, Math.PI, 0, item.width ?? 20);
+            } else if (item.kind === 'slash') {
+                const style = item.edge != null ? (state.heroClass === 'warden' ? 'quake' : 'fire') : 'ice';
+                drawWavefront(ctx, style, item.color, '#fff1c9', item.radius, travel, item.arc ?? 1.3);
+            } else {
+                drawWavefront(ctx, item.kind === 'heal' ? 'cross' : item.hostile ? 'fire' : 'rune', item.color, '#fff5db', item.radius, travel);
+            }
+            ctx.restore();
+        }
         if (item.kind === 'boss-strike') {
             drawBossStrike(ctx, item, progress);
         } else if (item.kind === 'boss-intro') {
+            ctx.setTransform(screen);
             ctx.globalAlpha = Math.min(1, item.life, (item.maxLife - item.life) * 3);
             ctx.font = '16px Georgia, serif'; ctx.textAlign = 'center';
             const lines = item.text.split(' · ');
-            ctx.fillText(lines[0], WIDTH / 2, 105); ctx.font = "12px 'Segoe UI', sans-serif"; ctx.fillText(lines[1], WIDTH / 2, 124);
+            ctx.fillText(lines[0], VIEW_WIDTH / 2, camera.top + 24); ctx.font = "12px 'Segoe UI', sans-serif"; ctx.fillText(lines[1], VIEW_WIDTH / 2, camera.top + 43);
         } else if (item.kind === 'impact') {
             ctx.lineWidth = 2;
             if (item.damageType === 'magical') {
@@ -801,8 +850,10 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
             ctx.beginPath(); ctx.moveTo(Math.max(0, len - 34), 0); ctx.lineTo(len, 0); ctx.stroke();
             ctx.beginPath(); ctx.moveTo(len + 6, 0); ctx.lineTo(len - 4, -5); ctx.lineTo(len - 4, 5); ctx.closePath(); ctx.fill();
         } else if (item.kind === "class-skill") {
-            drawClassSkillEffect(ctx, item, progress, reducedMotion.matches);
+            ctx.globalAlpha = 1 - progress ** 3;
+            drawClassSkillEffect(ctx, item, progress, reducedMotion.matches, trim);
         } else if (item.kind === "beam") {
+            ctx.translate(0, -20);
             ctx.lineWidth = (item.width ?? 44) * (1 - progress) + 3;
             ctx.beginPath(); ctx.moveTo(item.x, item.y); ctx.lineTo(item.x + Math.cos(item.angle) * item.radius, item.y + Math.sin(item.angle) * item.radius); ctx.stroke();
             ctx.strokeStyle = "#fff0ba"; ctx.lineWidth = 3; ctx.stroke();
@@ -828,7 +879,7 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
             }
         } else if (["fire", "runes", "empower", "expand", "shield", "repulse"].includes(item.kind)) {
             const radius = item.radius * (0.6 + progress * 0.4);
-            ctx.beginPath(); ctx.arc(item.x, item.y, radius, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(item.x, item.y, radius, 0, Math.PI * 2); strokeEdge(ctx);
             const count = item.kind === "empower" ? 4 + item.angle * 2 : 8;
             for (let i = 0; i < count; i++) {
                 const angle = i * Math.PI * 2 / count + (reducedMotion.matches ? 0 : progress);
@@ -840,15 +891,32 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
             }
         } else if (item.kind === "slash") {
             const arc = item.arc ?? 1.3;
+            if (!synced && !reducedMotion.matches && progress < 0.58 && typeof Path2D === 'function') {
+                ctx.beginPath(); ctx.moveTo(item.x, item.y);
+                ctx.arc(item.x, item.y, item.radius, item.angle - arc, item.angle - arc + 2 * arc * (1 - (1 - progress / 0.58) ** 2));
+                ctx.closePath(); ctx.clip();
+            }
             ctx.save();
             ctx.globalAlpha *= 0.16;
             ctx.beginPath(); ctx.moveTo(item.x, item.y);
             ctx.arc(item.x, item.y, item.radius * (0.6 + progress * 0.4), item.angle - arc, item.angle + arc); ctx.closePath(); ctx.fill();
             ctx.restore();
-            ctx.lineWidth = (15 + (item.edge ?? 0) * 3) * (1 - progress);
+            const reach = item.radius * (0.6 + progress * 0.4);
+            const thickness = ((item.edge != null ? 19 : 15) + (item.edge ?? 0) * 3) * (1 - progress);
             ctx.beginPath();
-            ctx.arc(item.x, item.y, item.radius * (0.6 + progress * 0.4), item.angle - arc, item.angle + arc);
-            ctx.stroke();
+            ctx.arc(item.x, item.y, reach, item.angle - arc, item.angle + arc);
+            for (let i = 16; i >= 0; i--) {
+                const a = item.angle + arc * (i / 8 - 1);
+                const inner = Math.max(0, reach - thickness * Math.sin(Math.PI * i / 16));
+                ctx.lineTo(item.x + inner * Math.cos(a), item.y + inner * Math.sin(a));
+            }
+            ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.arc(item.x, item.y, reach, item.angle - arc, item.angle + arc);
+            if (item.edge != null) {
+                ctx.strokeStyle = '#170f20'; ctx.lineWidth = 7 * (1 - progress) + 2; ctx.stroke();
+                ctx.strokeStyle = trim || (state.heroClass === 'warden' ? '#8edaff' : '#ff9b3b');
+                ctx.lineWidth = 5 * (1 - progress) + 1; ctx.stroke();
+            }
             ctx.strokeStyle = "#fff1c9"; ctx.lineWidth = Math.max(1, (3 + (item.edge ?? 0)) * (1 - progress)); ctx.stroke();
             if (item.rhythm) {
                 ctx.globalAlpha *= 0.45; ctx.lineWidth = 2;
@@ -895,43 +963,21 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
         }
         ctx.restore();
     }
+    ctx.save(); ctx.translate(0, -16);
     for (const bolt of state.projectiles) {
-        if (bolt.boss) { drawBossProjectile(ctx, bolt, state.time, lite); continue; }
-        ctx.save();
-        const speed = Math.hypot(bolt.vx, bolt.vy) || 1;
-        drawGlow(ctx, bolt.x, bolt.y, 26, "#ff3d70", 0.45);
-        if (!lite) {
-            for (let i = 1; i <= 3; i++) {
-                circle(ctx, bolt.x - bolt.vx / speed * i * 11, bolt.y - bolt.vy / speed * i * 11, 6 - i * 1.4, `rgba(255, 82, 122, ${0.42 - i * 0.12})`);
-            }
-        }
-        ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(bolt.x - bolt.vx / speed * 30, bolt.y - bolt.vy / speed * 30); ctx.lineTo(bolt.x, bolt.y);
-        ctx.strokeStyle = "#100c1b"; ctx.lineWidth = 10; ctx.stroke();
-        ctx.strokeStyle = "#ff527a"; ctx.lineWidth = 5; ctx.stroke();
-        circle(ctx, bolt.x, bolt.y, 9, "#140c1e");
-        circle(ctx, bolt.x, bolt.y, 7, "#ff466d");
-        circle(ctx, bolt.x, bolt.y, 3.5, "#fff5fc");
-        ctx.strokeStyle = "#ffe1ec"; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(bolt.x, bolt.y, 7, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
+        if (bolt.boss) { drawBossProjectile(ctx, bolt, state.time, lite, reducedMotion.matches); continue; }
+        if (!lite) drawGlow(ctx, bolt.x, bolt.y, 24, "#ff3d70", 0.36);
+        drawEnemyBolt(ctx, bolt, lite);
     }
+    ctx.restore();
+    ctx.restore();
     const boss = state.enemies.find(enemy => enemy.kind === "boss" && enemy.health > 0);
     if (boss && !canvasHud) {
         ctx.textAlign = "center";
         ctx.font = "14px Georgia, serif";
         ctx.fillStyle = "#e4c9a4";
-        ctx.fillText(map.boss.toUpperCase(), WIDTH / 2, bossTop);
-        ctx.fillStyle = "#090e11";
-        ctx.fillRect(WIDTH / 2 - 180, bossTop + 12, 360, 8);
-        ctx.fillStyle = "#ae6656";
-        ctx.fillRect(WIDTH / 2 - 180, bossTop + 12, 360 * boss.health / boss.maxHealth, 8);
-        ctx.fillStyle = "#f0c08b88"; ctx.fillRect(WIDTH / 2 - 180, bossTop + 12, 360 * boss.health / boss.maxHealth, 2);
-        ctx.strokeStyle = map.accent; ctx.lineWidth = 1; ctx.strokeRect(WIDTH / 2 - 184, bossTop + 8, 368, 16);
-        for (const side of [-1, 1]) {
-            ctx.save(); ctx.translate(WIDTH / 2 + side * 190, bossTop + 16); ctx.rotate(Math.PI / 4);
-            ctx.fillStyle = map.accent; ctx.fillRect(-3, -3, 6, 6); ctx.restore();
-        }
+        ctx.fillText(map.boss.toUpperCase(), VIEW_WIDTH / 2, bossTop);
+        drawBossBar(ctx, boss, map.accent, VIEW_WIDTH / 2 - 180, bossTop + 11, 360);
     }
     ctx.restore();
 }
@@ -940,6 +986,7 @@ function render(ctx, floor, state, bossTop = 49, preferences = {}, canvasHud = f
 // traveling to a new checkpoint/wave, during which combat is frozen (see step()'s early-return for
 // state.resumeDelay > 0). Purely cosmetic — the actual freeze logic lives in arpg-engine.js.
 function drawCountdown(ctx, state, mobile = false) {
+    const WIDTH = VIEW_WIDTH, HEIGHT = VIEW_HEIGHT;
     if (state.resumeDelay <= 0 || state.status !== "playing") return;
     ctx.save();
     ctx.fillStyle = `rgba(5, 12, 17, ${reducedMotion.matches ? 0.85 : 0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, state.resumeDelay / 3))})`;
@@ -962,6 +1009,7 @@ function drawCountdown(ctx, state, mobile = false) {
 // returns without blocking — the actual gameplay happens later via the requestAnimationFrame loop
 // defined further down in this function.
 export function createGame(root, saveBridge = null) {
+    const WIDTH = VIEW_WIDTH, HEIGHT = VIEW_HEIGHT;
     configureEdition(root.dataset.gameEdition);
     const demoLabel = root.querySelector("[data-demo-label]");
     if (demoLabel) demoLabel.hidden = !isDemo();
@@ -981,7 +1029,7 @@ export function createGame(root, saveBridge = null) {
         return { dispose() {} };
     }
     // Pre-render every map's floor tile once up front rather than per-run, so switching maps mid-session never stalls.
-    const floors = MAPS.map(makeFloor);
+    const floors = MAPS.map(map => makeFloor(map));
     // A single AbortController whose signal is passed to every addEventListener call below (via the
     // `on` helper) so dispose() can remove every listener at once instead of tracking them individually.
     const controller = new AbortController();
@@ -1060,6 +1108,7 @@ export function createGame(root, saveBridge = null) {
     const keys = new Set();
     const pointers = new Map();
     let aim = null;
+    let camera = { x: 0, y: 0, zoom: 1, top: 0 };
     // Keep the live run available for recovery after a same-tab refresh.
     // This only restores the live run in this browser tab; it does not write a cloud save or slot.
     const liveRunKey = editionStorageKey(`path-of-boredom.live-run.v1:${releaseRankings ? "release" : "current"}`);
@@ -1109,6 +1158,13 @@ export function createGame(root, saveBridge = null) {
     let stageFade = 0, stageFadeMap = null, stageFadeTime = 0, suppressTravelFade = false;
     let shownStatus = "ready";
     let disposed = false;
+    let environment = null;
+    void loadEnvironmentArt().then(art => {
+        if (disposed) return;
+        environment = art;
+        MAPS.forEach((map, index) => { floors[index] = makeFloor(map, art); });
+        idleDrawKey = "";
+    });
     let saving = false;
     let checkpointSaveFailed = false;
     const retrySave = root.querySelector("[data-retry-save]");
@@ -1136,6 +1192,11 @@ export function createGame(root, saveBridge = null) {
         weapon: "weapon", armor: "armor", critChance: "critical", critDamage: "ruin",
         might: "weapon", vitality: "heart", recovery: "recovery", area: "area", warding: "armor"
     };
+    function showRank(button, rank, max) {
+        const value = max > 0 && max < Number.MAX_SAFE_INTEGER ? `${Math.min(100, 100 * rank / max)}%` : '';
+        if (button.style.getPropertyValue('--rank-fill') !== value) button.style.setProperty('--rank-fill', value);
+        button.classList.toggle('rank-complete', rank >= max);
+    }
     const forgeArtSource = key => {
         if (forgeArtAssets[key]) return `${globalThis.pobAssetBase || ""}/_content/PathOfBoredom.Game/images/forge/${forgeArtAssets[key]}.svg`;
         const skill = key === "cleave" ? "attack" : key === "flask" ? "potion" : key === "speed" ? "dodge" : key;
@@ -1164,6 +1225,17 @@ export function createGame(root, saveBridge = null) {
     const healthWarning = root.querySelector("[data-health-warning]");
     const skillButtons = [...root.querySelectorAll("[data-skill]")];
     const cooldownPeaks = new WeakMap();
+    const skillReadout = document.createElement('div');
+    skillReadout.className = 'hud-skills';
+    skillReadout.setAttribute('aria-hidden', 'true');
+    const readoutSlots = new Map();
+    for (const button of skillButtons) {
+        const slot = document.createElement('span');
+        slot.hidden = true;
+        readoutSlots.set(button, slot);
+        skillReadout.append(slot);
+    }
+    viewport.append(skillReadout);
     const launchEndless = root.querySelector("[data-launch-endless]");
     const openSkills = root.querySelector("[data-open-skills]");
     const loadoutSelects = [...root.querySelectorAll("[data-loadout-slot]")];
@@ -1175,7 +1247,7 @@ export function createGame(root, saveBridge = null) {
     const skillUnlockNotice = root.querySelector("[data-skill-unlock]");
     const skillFeedback = root.querySelector("[data-skill-feedback]");
     const patchNotice = root.querySelector("[data-patch-notice]");
-    const patchPreference = `path-of-boredom.patch-1.0.2:${root.dataset.player || "unknown"}`;
+    const patchPreference = `path-of-boredom.patch-1.0.3:${root.dataset.player || "unknown"}`;
     if (patchNotice) {
         try { patchNotice.hidden = localStorage.getItem(patchPreference) === "seen"; } catch { /* Announcements work without storage. */ }
         on(root.querySelector("[data-dismiss-patch]"), "click", () => {
@@ -1201,7 +1273,7 @@ export function createGame(root, saveBridge = null) {
         canvasCssWidth = bounds.width;
         canvasCssHeight = bounds.height;
         bossTop = root.dataset.canvasHud === "on" ? 150 * HEIGHT / Math.max(1, bounds.height) : bossHudTop(bounds);
-        const maxScale = root.dataset.batterySaver === "true" ? 1 : root.dataset.canvasHud === "on" ? 1.25 : 2;
+        const maxScale = window.pobNativeApp === true || root.dataset.batterySaver === "true" ? 1 : root.dataset.canvasHud === "on" ? 1.25 : 2;
         const scale = Math.max(1, Math.min(maxScale, bounds.width / WIDTH * (window.devicePixelRatio || 1)));
         const width = Math.round(WIDTH * scale), height = Math.round(HEIGHT * scale);
         if (canvas.width !== width || canvas.height !== height) {
@@ -1424,7 +1496,10 @@ export function createGame(root, saveBridge = null) {
             const card = document.createElement("div"), name = document.createElement("b"), detail = document.createElement("small");
             const known = foundThisRun.has(key);
             card.className = `camp-relic${known ? "" : " is-unknown"}`;
-            card.style.setProperty("--relic", RELICS[key].color);
+            if (known) {
+                card.dataset.relic = key;
+                card.style.setProperty("--relic", RELICS[key].color);
+            }
             name.textContent = known ? RELICS[key].name : "Unknown relic";
             detail.textContent = known ? RELICS[key].detail : "Not found this run.";
             card.append(name, detail);
@@ -1446,6 +1521,7 @@ export function createGame(root, saveBridge = null) {
         list.replaceChildren(...keys.map(key => {
             const chip = document.createElement("span");
             chip.className = "run-relic-chip";
+            chip.dataset.relic = key;
             chip.textContent = RELICS[key].name;
             chip.title = RELICS[key].detail;
             chip.setAttribute("aria-label", `${RELICS[key].name}: ${RELICS[key].detail}`);
@@ -1476,6 +1552,8 @@ export function createGame(root, saveBridge = null) {
             const cost = campCost(key), button = document.createElement("button");
             button.type = "button";
             button.className = "quiet-button camp-node";
+            button.dataset.campUpgrade = key;
+            showRank(button, profile.camp[key], node.max);
             const affordable = cost !== null && profile.embers >= cost;
             button.setAttribute("aria-disabled", String(!affordable));
             button.classList.toggle("is-maxed", cost === null);
@@ -1493,6 +1571,10 @@ export function createGame(root, saveBridge = null) {
         mastery.replaceChildren(...CLASS_ORDER.filter(classAvailable).map(hero => {
             const row = document.createElement("div"), m = profile.mastery[hero];
             row.className = "camp-mastery-row";
+            row.dataset.portrait = hero;
+            row.dataset.unlocked = String(classUnlocked(hero));
+            row.classList.toggle('rank-complete', m.level >= MASTERY_MAX);
+            row.style.setProperty('--medal', profile.trim[hero] || '#e5b566');
             const title = document.createElement("strong");
             title.textContent = classUnlocked(hero)
                 ? `${HERO_CLASSES[hero].name} · Mastery ${m.level}/${MASTERY_MAX}`
@@ -1506,6 +1588,12 @@ export function createGame(root, saveBridge = null) {
             if (classUnlocked(hero)) {
                 const bar = document.createElement("div"), fill = document.createElement("i");
                 bar.className = "camp-mastery-bar";
+                bar.setAttribute('role', 'progressbar');
+                bar.setAttribute('aria-label', `${HERO_CLASSES[hero].name} mastery`);
+                bar.setAttribute('aria-valuemax', String(masteryStep(m.level)));
+                bar.setAttribute('aria-valuenow', String(m.level >= MASTERY_MAX ? masteryStep(m.level) : m.xp));
+                bar.title = m.level >= MASTERY_MAX ? 'Mastery complete' : `${m.xp} / ${masteryStep(m.level)} XP`;
+                bar.setAttribute('aria-valuetext', bar.title);
                 fill.style.width = `${m.level >= MASTERY_MAX ? 100 : Math.min(100, m.xp / masteryStep(m.level) * 100)}%`;
                 bar.append(fill);
                 row.append(bar);
@@ -1516,7 +1604,10 @@ export function createGame(root, saveBridge = null) {
                 const picker = document.createElement("select");
                 picker.setAttribute("aria-label", `${HERO_CLASSES[hero].name} trim`);
                 for (const [value, label] of [["", "Default trim"], ...trims.map(t => [t.value, t.label])]) picker.add(new Option(label, value, false, profile.trim[hero] === value));
-                picker.addEventListener("change", () => setTrim(hero, picker.value));
+                picker.addEventListener("change", () => {
+                    if (!setTrim(hero, picker.value)) picker.value = loadProfile().trim[hero];
+                    row.style.setProperty('--medal', picker.value || '#e5b566');
+                });
                 row.append(picker);
             }
             return row;
@@ -1711,12 +1802,45 @@ export function createGame(root, saveBridge = null) {
     // Refreshes the setup dialog's class-preview panel text to match whichever class is currently
     // selected in the dropdown, so players can compare stats before starting a run.
     function updateClassPreview() {
+        const profile = loadProfile();
+        let gallery = classPreview.querySelector('.class-gallery');
+        if (!gallery && !classPreview.hidden && !classSelect.disabled) {
+            gallery = document.createElement('div');
+            gallery.className = 'class-gallery';
+            gallery.setAttribute('role', 'group');
+            gallery.setAttribute('aria-label', 'Choose a character');
+            for (const option of classSelect.options) {
+                const portrait = document.createElement('button');
+                portrait.type = 'button';
+                portrait.dataset.portrait = option.value;
+                on(portrait, 'click', () => {
+                    if (classSelect.disabled || option.disabled || classSelect.value === option.value) return;
+                    classSelect.value = option.value;
+                    classSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+                gallery.append(portrait);
+            }
+            classPreview.prepend(gallery);
+        }
+        if (gallery) gallery.hidden = classSelect.disabled;
         for (const option of classSelect.options) {
             const locked = !classUnlocked(option.value);
             option.disabled = locked;
             option.textContent = `${locked ? "\u{1F512} " : ""}${HERO_CLASSES[option.value].name}${locked ? " — locked" : ` — Mastery ${loadProfile().mastery[option.value].level}`}`;
         }
         if (!classUnlocked(classSelect.value)) classSelect.value = "knight";
+        setup.dataset.portrait = classSelect.value;
+        setup.style.setProperty('--selected-trim', profile.trim[classSelect.value] || '#dfb875');
+        if (gallery && !gallery.hidden) for (const portrait of gallery.children) {
+            const key = portrait.dataset.portrait;
+            const locked = !classUnlocked(key);
+            const label = `${HERO_CLASSES[key].name} — ${locked ? CLASS_UNLOCK_HINT[key] : `Mastery ${profile.mastery[key].level}`}`;
+            portrait.disabled = locked;
+            portrait.title = label;
+            portrait.setAttribute('aria-label', label);
+            portrait.setAttribute('aria-pressed', String(key === classSelect.value));
+            portrait.style.setProperty('--portrait-trim', profile.trim[key] || '#dfb875');
+        }
         const hero = HERO_CLASSES[classSelect.value];
         const lockedClasses = CLASS_ORDER.filter(key => classAvailable(key) && !classUnlocked(key));
         classPreview.querySelector("[data-class-title]").textContent = hero.name;
@@ -2147,16 +2271,30 @@ export function createGame(root, saveBridge = null) {
             const slotLabel = locked ? "STAGE 3" : skill === "attack" ? root.dataset.autoAttack === "on" ? "AUTO" : "J / CLICK" : skill === "dodge" ? "SPACE" : skill === "potion" ? "E" : automatic ? "AUTO ×1.6" : "UNSLOTTED";
             if (button.querySelector("[data-slot-label]").textContent !== slotLabel) button.querySelector("[data-slot-label]").textContent = slotLabel;
             button.classList.toggle("skill-cooling", p[skill] > 0);
-            if (root.dataset.canvasHud === "on") {
-                const remaining = Math.max(0, p[skill]);
+            const remaining = Math.max(0, p[skill] || 0);
+            const peak = remaining > 0 ? Math.max(remaining, cooldownPeaks.get(button) || 0) : 0;
+            cooldownPeaks.set(button, peak);
+            const turn = `${peak > 0 ? remaining / peak : 0}turn`;
+            button.style.setProperty('--cooldown-turn', turn);
+            const slot = readoutSlots.get(button);
+            const showSlot = mobileHud && !locked && (automatic || (window.pobDesktopShell && manual));
+            if (slot.hidden === showSlot) slot.hidden = !showSlot;
+            if (showSlot) {
+                if (slot.dataset.source !== src) {
+                    slot.style.backgroundImage = `url('${src}')`;
+                    slot.dataset.source = src;
+                }
+                slot.style.order = String(automatic ? state.loadout.auto.indexOf(skill) + 1 : skill === 'attack' ? 0 : skill === 'dodge' ? 6 : 7);
+                slot.style.setProperty('--cooldown-turn', turn);
+                const label = remaining > 0 ? remaining.toFixed(1) : skill === 'potion' ? String(p.potions) : '';
+                if (slot.textContent !== label) slot.textContent = label;
+            }
+            if (mobileHud) {
                 if (['dodge', 'potion'].includes(skill)) {
                     const status = combatControlStatus(state, skill, !!setupAction || saving);
                     button.dataset.controlState = status.mode;
                     button.setAttribute('aria-label', `${skillName(state, skill)}: ${status.text}`);
                 }
-                const peak = remaining > 0 ? Math.max(remaining, cooldownPeaks.get(button) || 0) : 0;
-                cooldownPeaks.set(button, peak);
-                button.style.setProperty("--cooldown-turn", `${peak > 0 ? remaining / peak : 0}turn`);
                 button.dataset.skillMode = locked ? "locked" : automatic ? "auto" : manual ? "manual" : "unslotted";
                 if (!['dodge', 'potion'].includes(skill)) button.setAttribute("aria-label", `${skillName(state, skill)}: ${locked ? "Locked" : remaining > 0 ? `${remaining.toFixed(1)} seconds` : "Ready"}${automatic ? ", automatic" : ""}`);
             }
@@ -2205,6 +2343,10 @@ export function createGame(root, saveBridge = null) {
         text("xp", `${p.xp} / ${p.nextLevel}`);
         text("gold", state.gold);
         text("kills", state.kills);
+        if (mobileHud) {
+            if (skillReadout.dataset.gold !== String(state.gold)) skillReadout.dataset.gold = String(state.gold);
+            if (skillReadout.dataset.kills !== String(state.kills)) skillReadout.dataset.kills = String(state.kills);
+        }
         text("damage", weaponDamage(state));
         text("armor-name", p.armor);
         text("armor-detail", `${armorRating(state).toFixed(1)}% physical armor · ${resistanceRating(state).toFixed(1)}% spell resistance (each capped at 60%)`);
@@ -2384,6 +2526,7 @@ export function createGame(root, saveBridge = null) {
             const definition = treeNodeDefinition(state, skill, node);
             button.dataset.nodeVisual = definition.visual;
             const rank = state.skillTree[skill][node];
+            showRank(button, rank, definition.max);
             const available = !saving && !setupAction && canLearnSkill(state, skill, node);
             setText(button.querySelector("[data-tree-name]"), definition.name);
             setText(button.querySelector("[data-tree-icon]"), definition.icon);
@@ -2532,6 +2675,8 @@ export function createGame(root, saveBridge = null) {
                         art.src = artSource;
                     }
                     button.dataset.cardId = key;
+                    showRank(button, state.boons[key], card.max);
+                    button.classList.toggle('stacking-oath', card.max === Number.MAX_SAFE_INTEGER);
                     button.querySelector("[data-card-category]").textContent = ["nova", "burst", "guard"].includes(key)
                         ? skillName(state, key).toUpperCase() : key === "cleave" ? "REGULAR ATTACK" : card.category;
                     button.querySelector("[data-card-name]").textContent = card.skill ? `${skillName(state, card.skill)} oath` : card.name;
@@ -2554,6 +2699,7 @@ export function createGame(root, saveBridge = null) {
                 setText(button.querySelector("strong"), `${skillName(state, key === "cleave" ? "attack" : key)} upgrades`);
             const rank = state.upgrades[key];
             const max = UPGRADES[key].max;
+            showRank(button, rank, max);
             const cost = upgradeCost(state, key);
             const label = `Rank ${rank}/${max} / ${rank >= max ? "Mastered" : `${cost} gold`}`;
             const element = button.querySelector("[data-upgrade-label]");
@@ -3301,7 +3447,7 @@ export function createGame(root, saveBridge = null) {
         return {
             x: Number(root.dataset.stickX || 0) || Number(held.has("right")) - Number(held.has("left")),
             y: Number(root.dataset.stickY || 0) || Number(held.has("down")) - Number(held.has("up")),
-            aim: root.dataset.autoAttack === "on" ? null : aim,
+            aim: root.dataset.autoAttack === "on" || !aim ? null : worldPoint(aim, camera),
             attack: held.has("attack"), manual: held.has("manual") || held.has(state.loadout.manual),
             dodge: held.has("dodge"), potion: held.has("potion"),
             // Hosts opt into automatic targeting independently of touch/desktop presentation.
@@ -3364,7 +3510,11 @@ export function createGame(root, saveBridge = null) {
         if (!idle || idleKey !== idleDrawKey || now - idleDrawTime >= 1000 || state.status !== shownStatus) {
             idleDrawTime = now;
             idleDrawKey = idleKey;
-            render(ctx, floors[mapIndexForWave(state.wave)], state, bossTop, preferences.settings, canvasHud);
+            const boss = state.enemies.find(enemy => enemy.kind === "boss" && enemy.health > 0);
+            const top = canvasHud ? hudInset(canvasCssWidth, canvasCssHeight, !!window.pobDesktopShell, boss) : bossTop + (boss ? 32 : 0);
+            const shake = preferences.settings.shake === false || preferences.settings.batterySaver ? 0 : state.shake;
+            camera = arenaCamera(state.player, top, reducedMotion.matches, shake);
+            render(ctx, floors[mapIndexForWave(state.wave)], state, camera, bossTop, preferences.settings, canvasHud, environment);
             if (root.dataset.quickTravel !== "true") drawCountdown(ctx, state, canvasHud);
             // Stage change: fade the old land to black and the new one in instead of a hard cut.
             const drawnMap = mapIndexForWave(state.wave);
@@ -3379,7 +3529,6 @@ export function createGame(root, saveBridge = null) {
             }
             stageFadeTime = now;
             if (canvasHud) {
-                const boss = state.enemies.find(enemy => enemy.kind === "boss" && enemy.health > 0);
                 const map = mapForWave(state.wave);
                 drawHudCached(ctx, state, { maxFlasks: MAX_FLASKS, cssWidth: canvasCssWidth, cssHeight: canvasCssHeight, desktop: !!window.pobDesktopShell,
                     autoAttack: root.dataset.autoAttack === "on",
@@ -3410,6 +3559,7 @@ export function createGame(root, saveBridge = null) {
         cancelAnimationFrame(layoutFrame);
         resizeObserver.disconnect();
         controller.abort();
+        skillReadout.remove();
         audio.dispose();
         buttonFeedback.dispose();
         preferences.dispose();

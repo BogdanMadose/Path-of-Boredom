@@ -15,7 +15,7 @@
 // per-node rank caps, so a new node also needs a save version bump and a matching server-side update.
 import { classFor } from "./arpg-classes.js";
 import { CLASS_SKILL_TREES } from "./arpg-skill-trees.js";
-import { SORCERER_SKILLS } from "./arpg-sorcerer.js";
+import { SORCERER_SKILLS } from "./arpg-sorcerer-skills.js";
 
 // Stable keys identify saved slots; each class supplies its own ability and keystone.
 export const CLASS_SKILLS = {

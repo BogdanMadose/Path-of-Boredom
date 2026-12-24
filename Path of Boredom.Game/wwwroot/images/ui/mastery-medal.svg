@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="bronze" x2=".3" y2="1"><stop stop-color="#fff3bd"/><stop offset=".42" stop-color="#b67b3b"/><stop offset=".7" stop-color="#835233"/><stop offset="1" stop-color="#ffd078"/></linearGradient>
+    <g id="leaf"><path fill="url(#bronze)" stroke="#261521" d="M34 70Q7 65 6 46L14 51 3 31 10 33 5 11 19 23 14 24 19 40 12 37 22 53 17 53Z"/><path fill="#ffedaa" d="M8 17L14 28 11 24Z M8 36L16 46 11 43Z M12 52L24 62 17 59Z"/></g>
+  </defs>
+  <circle cx="40" cy="40" r="28" stroke="url(#bronze)" stroke-width="5" fill="none"/>
+  <use href="#leaf"/><use href="#leaf" transform="translate(80 0) scale(-1 1)"/>
+  <path fill="url(#bronze)" stroke="#351b17" d="M29 14L25 4 35 9 40 1 45 9 55 4 51 14Z M40 60L51 68 40 79 29 68Z"/>
+  <path fill="#c63822" d="M40 64L46 68 40 75 34 68Z"/><path fill="#fffaba" d="M40 65V70L35 68Z"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs><radialGradient id="frost"><stop stop-color="#79d9f3"/><stop offset="1" stop-color="#101d35"/></radialGradient><linearGradient id="iron" x2=".4" y2="1"><stop stop-color="#c1d7d9"/><stop offset=".38" stop-color="#617284"/><stop offset=".42" stop-color="#374458"/><stop offset="1" stop-color="#141e30"/></linearGradient></defs>
+  <path fill="url(#frost)" d="M0 0H120V120H0Z"/>
+  <g fill="url(#iron)" stroke="#101725" stroke-width="3" stroke-linejoin="round">
+    <path d="M0 120V73L25 53 60 77 95 53 120 73V120Z"/>
+    <path d="M30 58V28L43 12H77L90 28V58L77 79 60 87 43 79Z"/>
+    <path d="M32 54L16 43 9 11 29 30Z M88 54L104 43 111 11 91 30Z"/>
+    <path d="M1 74L26 61 46 83 34 108 0 95Z M119 74L94 61 74 83 86 108 120 95Z"/>
+  </g>
+  <path fill="#080f1a" d="M31 34L60 38 89 34 86 52 69 56 65 78H55L51 56 34 52Z"/>
+  <path fill="#aefaff" d="M36 41L54 45 52 50 39 47Z M84 41L66 45 68 50 81 47Z M57 53H63L60 69Z"/>
+  <path fill="#c3a36a" d="M54 8H66L64 42 60 49 56 42Z M0 73L26 59 41 76 26 67 0 80Z M120 73L94 59 79 76 94 67 120 80Z"/>
+  <path fill="#a7e4ff" d="M60 15L64 25 60 32 56 25Z M20 76L26 84 20 93 14 84Z M100 76L106 84 100 93 94 84Z"/>
+  <path fill="#1a2839" stroke="#dcb578" stroke-width="2" d="M60 80L78 98 60 118 42 98Z"/><path fill="#dcfaff" d="M50 92H70V100H62V110H58V100H50Z"/>
+</svg>

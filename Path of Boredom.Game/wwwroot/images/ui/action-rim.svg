@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="brass" x2=".25" y2="1"><stop stop-color="#ffeab6"/><stop offset=".3" stop-color="#c99556"/><stop offset=".6" stop-color="#68432a"/><stop offset="1" stop-color="#e3b670"/></linearGradient>
+    <g id="clasp">
+      <path d="M5 29L11 40 5 51 1 40Z" stroke="#100f17" fill="url(#brass)"/>
+      <path d="M5 35L8 40 5 45 3 40Z" fill="#fff1c8"/>
+    </g>
+  </defs>
+  <circle cx="40" cy="40" r="36" fill="none" stroke="#0d1019" stroke-width="6"/>
+  <circle cx="40" cy="40" r="36" fill="none" stroke="url(#brass)" stroke-width="2.5"/>
+  <circle cx="40" cy="40" r="32" fill="none" stroke="#f7d79375" stroke-dasharray="1 4"/>
+  <use href="#clasp"/><use href="#clasp" transform="rotate(180 40 40)"/>
+</svg>

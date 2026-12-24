@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Hammer sweep</title><defs><radialGradient id="g"><stop stop-color="#485e7d"/><stop offset="1" stop-color="#15232b"/></radialGradient><linearGradient id="s"><stop stop-color="#f0e9d0"/><stop offset=".45" stop-color="#a7bfdc"/><stop offset="1" stop-color="#536882"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><path d="m34 25 6 5-21 26-6-5Z" fill="#94714d" stroke="#e0bd83"/><path d="m26 9 8-3 23 20-2 9-9 2-23-20Z" fill="url(#s)" stroke="#d6e5ef" stroke-width="1.5"/><path d="m34 11 16 14m-20-8 17 14" stroke="#f6e5b7" stroke-width="2"/><path d="M9 18C5 33 9 43 17 46M6 34l3 9 9-2" fill="none" stroke="#a7bfdc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Hammer sweep</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#223d60"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#caefff"/><stop offset=".48" stop-color="#6089ab"/><stop offset="1" stop-color="#223d60"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#caefff"/><stop offset=".48" stop-color="#6089ab"/><stop offset="1" stop-color="#223d60"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M7 23Q9 54 55 34Q28 66 7 23Z" fill="url(#flare)" stroke="#6089ab" stroke-width="1.6"/>
+    <path d="M13 48L32 26 22 16 32 7 55 28 46 39 37 31 18 54Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M13 48L32 26 22 16 32 7 55 28 46 39 37 31 18 54Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M27 16L33 11 51 28 46 29Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

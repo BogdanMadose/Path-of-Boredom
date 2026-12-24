@@ -8,13 +8,17 @@ If the combat numbers feel wrong, start here. If the death screen won't scroll, 
 
 ## The module breakdown
 
-- **`arpg-bosses.js`** — six boss lore/art profiles and attack parameters. Simulation and warning rendering share these profiles so slam radii and projectile patterns agree. Boss identity follows the current map, including Endless cycles, without adding serialized fields.
+- **`arpg-boss-combat.js`** — map-based boss profiles, lore, attack parameters, recovery windows and phase protection. The simulation and SVG animation use the same recovery durations.
+- **`arpg-boss-renderer.js`** — `drawBoss()` selects the layered artwork or draws the procedural fallback during loading or on failure.
+- **`arpg-boss-svg.js`** — loads, poses and draws all six bosses. Each SVG owns its attack names, layer pivots and idle motion.
+- **`arpg-svg-art.js`** — shared SVG loading, cropped layer caches, transforms and pose blending.
+- **`arpg-hero-rig.js`** and **`arpg-hero-svg.js`** — articulated hero models, action sampling and layered SVG fallback.
 
 - **`arpg.js`** — runtime entry point, input, setup flow, HUD updates, trees, forge, overlays, and save/ranking bridge calls. It also contains the main canvas renderer and mob artwork. `createGame()` returns the host-facing game instance.
 - **`arpg-engine.js`** — simulation and balance. `createState()` builds a run, `step()` advances combat, `useSkill()` dispatches attacks/abilities, and wave/checkpoint helpers advance the journey. `damageHistory` feeds the death report: up to 12 post-mitigation hits from the last eight seconds.
 - **`arpg-classes.js`** — the four classes' base stats, regular attack identities, weapon types, and descriptions.
 - **`arpg-skills.js`** — loadout rules, the 36 class combat abilities, tree rank/prerequisite rules, names, icons, and respec behaviour. `TREE_NODES` supplies stable saved rank keys; `treeNodeDefinition()` adds the class-specific presentation and effects.
-- **`arpg-sorcerer.js`** — Sorcerer abilities and class-specific tree definitions.
+- **`arpg-sorcerer-skills.js`** — Sorcerer abilities and class-specific tree definitions.
 - **`arpg-damage.js`** — physical/magical damage types and separate armor/resistance mitigation for players and enemies.
 - **`arpg-boss-patterns.js`** — boss danger geometry shared by hit checks and telegraph rendering.
 - **`arpg-adventures.js`** — boss relics, checkpoint events, discovered chapters, build synergies, and codex entries.
@@ -26,7 +30,7 @@ If the combat numbers feel wrong, start here. If the death screen won't scroll, 
 - **`arpg-encounters.js`** — swarm, elite-heavy, ranged-pressure, and mixed wave compositions. Every fifth wave still gets its boss; early enemy introductions and the population cap remain bounded.
 - **`arpg-ui-state.js`** — transient presentation rules: background Endless checkpoints, acknowledgement of newly affordable Forge offers, and boss HUD clearance below mobile controls. None of this adds fields to saves.
 - **`arpg-hazards.js`** — randomized hazard layouts shared by simulation and rendering. Count, position, radius, spawn delay, and activation period vary per wave; circles stay within the arena, avoid one another, and leave the centre clear.
-- **`arpg-modifiers.js`** — elite traits. General enemy/boss scaling and attack behaviour also live in the engine.
+- **`arpg-elite-modifiers.js`** — elite traits. General enemy/boss scaling and attack behaviour also live in the engine.
 - **`arpg-difficulty.js`** — Easy, Medium, and Hard multipliers (the stored keys remain `hard`, `nightmare`, and `inferno`).
 - **`arpg-facing.js`** — cosmetic body/weapon turning. The attack is immediate and accurately aimed; the art catches up without making the attack wait.
 - **`arpg-graphics.js`** — reusable hero art, cached orb/body sprites, floor decoration, atmosphere, and loot icons. Not the entire renderer; look in `arpg.js` for enemies and the frame draw order.

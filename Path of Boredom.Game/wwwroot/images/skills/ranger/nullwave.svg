@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Gale escape</title><rect width="64" height="64" rx="12" fill="#13271e"/><g stroke="#b9ede1" stroke-width="3" fill="none" stroke-linecap="round"><path d="M7 20h35c15 0 15-15 3-15-6 0-9 4-8 8M5 31h47c12 0 8 17-2 15M9 42h22c13 0 11 15 0 15"/><path d="M10 12l8-5M45 54l9-3M7 50l7 5" stroke="#70bca4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Gale escape</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#165343"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#dfff91"/><stop offset=".48" stop-color="#43c491"/><stop offset="1" stop-color="#165343"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#dfff91"/><stop offset=".48" stop-color="#43c491"/><stop offset="1" stop-color="#165343"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M6 44Q34 46 37 13L56 9Q46 47 6 44Z M15 54Q39 52 55 31Q52 56 15 54Z" fill="url(#flare)" stroke="#43c491" stroke-width="1.6"/>
+    <path d="M11 42Q10 19 47 10L40 22 28 25 36 27 30 34Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M11 42Q10 19 47 10L40 22 28 25 36 27 30 34Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M13 40L39 15 26 30Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

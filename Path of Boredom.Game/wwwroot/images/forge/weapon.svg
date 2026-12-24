@@ -5,9 +5,15 @@
     <linearGradient id="steel" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8097a1"/><stop offset=".48" stop-color="#f6e6bd"/><stop offset="1" stop-color="#a8c0c5"/></linearGradient>
   </defs>
   <rect width="64" height="64" rx="13" fill="url(#bg)"/>
+  <path fill="#b8401c" d="M7 46Q26 44 18 15L28 29 37 7 39 35 56 24Q49 55 7 46Z"/>
+  <path fill="#ffa939" d="M9 45Q26 44 24 29L34 36 47 21 43 40 51 36Q37 49 9 45Z"/>
   <path d="m45 8 11-2-2 12-25 25-9-9Z" fill="url(#steel)" stroke="#fff0c7" stroke-width="1.5" stroke-linejoin="round"/>
   <path d="m48 12-21 23" fill="none" stroke="#fff9df" stroke-width="2"/>
   <path d="m17 29 18 18-5 5-18-18Z" fill="#d5a85e" stroke="#f3d28f" stroke-width="1.5"/>
   <path d="m22 44-9 10-5-5 10-9Z" fill="#87553b" stroke="#dcae69" stroke-width="1.5"/>
   <path d="m34 16 2-5m6 9 5-2M19 15l2 4m-7 6 4 1" stroke="#ffe29a" stroke-width="1.5" opacity=".8"/>
+  <path d="M55 8L53 17 30 40 27 36Z" fill="#546b86"/><path d="M54 9L27 36" stroke="#fffde5" stroke-width="2"/>
+  <path d="M24 34L30 40 24 46 18 40Z" fill="#bb2624" stroke="#ffea9a"/><path d="M20 40L24 36 24 41Z" fill="#ffcb76"/>
+  <rect x="2" y="2" width="60" height="60" rx="11" fill="none" stroke="#eab96c" stroke-width="2"/>
+  <path fill="#fff4c6" d="M12 6L13 11 18 12 13 13 12 18 11 13 6 12 11 11Z M48 43L50 49 56 51 50 52 48 58 47 52 41 51 47 49Z"/>
 </svg>

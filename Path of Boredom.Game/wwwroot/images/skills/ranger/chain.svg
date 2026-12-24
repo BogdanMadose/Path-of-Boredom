@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Rebound shot</title><rect width="64" height="64" rx="12" fill="#13271e"/><g stroke="#d0ecaa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 49L30 15l25 27M22 18l8-3 1 9M43 39l12 3-2-12"/><circle cx="30" cy="15" r="8"/><path d="M7 37l8 5-2 10M39 29l-8 4 3 7"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Rebound shot</title>
+  <defs>
+    <radialGradient id="night"><stop stop-color="#165343"/><stop offset="1" stop-color="#100c19"/></radialGradient>
+    <linearGradient id="flare" x2=".3" y2="1"><stop stop-color="#dfff91"/><stop offset=".48" stop-color="#43c491"/><stop offset="1" stop-color="#165343"/></linearGradient>
+    <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#fffce0"/><stop offset=".43" stop-color="#dfff91"/><stop offset=".48" stop-color="#43c491"/><stop offset="1" stop-color="#165343"/></linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff0ac"/><stop offset=".5" stop-color="#975220"/><stop offset="1" stop-color="#edbd63"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#f4cd82" opacity=".36"/>
+  <g stroke-linejoin="round">
+    <path d="M9 48L12 22 29 37 47 15 56 25 31 53Z" fill="url(#flare)" stroke="#43c491" stroke-width="1.6"/>
+    <path d="M9 26L17 18 31 37 45 18 39 16 55 9 54 29 50 24 31 47Z" fill="url(#metal)" stroke="#1c1020" stroke-width="3.4"/>
+    <path d="M9 26L17 18 31 37 45 18 39 16 55 9 54 29 50 24 31 47Z" fill="url(#metal)" stroke="#ffeab2"/>
+    <path d="M14 23L31 40 51 14 31 44Z" fill="#fffde6"/>
+  </g>
+  <path fill="#fff6cc" d="M12 7L13 11 17 12 13 13 12 17 11 13 7 12 11 11Z M51 44L52 50 57 51 52 52 51 57 50 52 45 51 50 50Z"/>
+</svg>

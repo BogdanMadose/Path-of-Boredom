@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="brass" x2=".2" y2="1"><stop stop-color="#fff0be"/><stop offset=".23" stop-color="#d59c51"/><stop offset=".6" stop-color="#744728"/><stop offset=".84" stop-color="#edbf71"/><stop offset="1" stop-color="#8c5b36"/></linearGradient>
+    <g id="clasp">
+      <path d="M1 28V11L11 1H28L20 5H13L5 13V20Z" fill="url(#brass)" stroke="#140f15"/>
+      <path d="M3 17V12L12 3H18L13 4Z" fill="#fff2c7"/>
+      <path d="M7 27V15L15 7H27L21 10H16L10 16V21Z" fill="#815330"/>
+      <path d="M8 24Q8 12 24 8L17 13 13 13 13 17Z" fill="url(#brass)"/>
+      <path d="M13 13L19 14 23 23 14 19Z" fill="#26191b" stroke="#d6a058"/>
+      <path d="M14 14L18 15 21 21 15 18Z" fill="#c04123"/><path d="M14 14L18 15 20 20Z" fill="#ffbd65"/>
+    </g>
+  </defs>
+  <path d="M11 2H69L78 11V69L69 78H11L2 69V11Z" fill="none" stroke="#0c0b10" stroke-width="4"/>
+  <path d="M11 2H69L78 11V69L69 78H11L2 69V11Z" fill="none" stroke="url(#brass)" stroke-width="2"/>
+  <rect x="6.5" y="6.5" width="67" height="67" rx="10" stroke="#bd935d" stroke-opacity=".63" fill="none"/>
+  <use href="#clasp"/><use href="#clasp" transform="rotate(90 40 40)"/><use href="#clasp" transform="rotate(180 40 40)"/><use href="#clasp" transform="rotate(270 40 40)"/>
+</svg>

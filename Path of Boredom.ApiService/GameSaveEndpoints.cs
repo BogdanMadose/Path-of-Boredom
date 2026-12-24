@@ -409,11 +409,11 @@ public static class GameSaveEndpoints
                     && (item.GetProperty("chilled").GetDouble() > 0 || item.GetProperty("chillStrength").GetDouble() == 0))
                 && (version < 9 || Numbers(item, "attackWindup", "attackX", "attackY")
                     && item.GetProperty("attackWindup").GetDouble() is >= 0 and <= 1.1
-                    && item.GetProperty("attackX").GetDouble() is >= 0 and <= 1100
-                    && item.GetProperty("attackY").GetDouble() is >= 0 and <= 650)
+                    && item.GetProperty("attackX").GetDouble() is >= 0 and <= 1540
+                    && item.GetProperty("attackY").GetDouble() is >= 0 and <= 910)
                 && (version < 6 || Numbers(item, "charging", "chargeX", "chargeY")
                     && item.GetProperty("charging").GetDouble() >= 0
-                    && item.GetProperty("charging").GetDouble() <= (Kind(item, "lancer") ? 1.2 : 0.45)
+                    && item.GetProperty("charging").GetDouble() <= (Kind(item, "lancer") ? 1.4 : 0.45)
                     && Math.Abs(item.GetProperty("chargeX").GetDouble()) <= 1
                     && Math.Abs(item.GetProperty("chargeY").GetDouble()) <= 1)
                 && Kind(item, "husk", "wisp", "brute", "runner", "spitter", "sentinel", "reaver", "lancer", "bomber", "summoner", "cantor", "hexer", "boss", "duelist", "artillerist"))

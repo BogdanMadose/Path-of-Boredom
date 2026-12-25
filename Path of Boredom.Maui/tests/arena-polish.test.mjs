@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { WIDTH, HEIGHT, MARGIN } from '../../Path of Boredom.Game/wwwroot/js/arpg-arena-geometry.js';
 import { VIEW_WIDTH, VIEW_HEIGHT, arenaCamera, worldPoint } from '../../Path of Boredom.Game/wwwroot/js/arpg-arena-camera.js';
-import { hudInset } from '../../Path of Boredom.Game/wwwroot/js/arpg-hud.js';
+import { hudInset, bossOverlayBottom } from '../../Path of Boredom.Game/wwwroot/js/arpg-hud.js';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createState, startRun, startEndlessRun, step } from '../../Path of Boredom.Game/wwwroot/js/arpg-engine.js';
@@ -17,9 +17,12 @@ import { ELITE_MODIFIERS } from '../../Path of Boredom.Game/wwwroot/js/arpg-elit
 assert.ok(WIDTH > VIEW_WIDTH && HEIGHT > VIEW_HEIGHT);
 for (const [width, height, desktop] of [[640, 320, false], [1280, 756, true]]) {
     for (const boss of [false, true]) {
-        const top = hudInset(width, height, desktop, boss);
+        const top = hudInset(width, height, desktop);
+        const overlay = boss ? bossOverlayBottom(width, height, desktop) : top;
+        if (boss) assert.ok(overlay > top, 'boss text clears the floating meter');
         const center = { x: WIDTH / 2, y: HEIGHT / 2 };
         const start = arenaCamera(center, top, false);
+        assert.equal(top, Math.ceil((desktop ? 78 * (1280 / 1100) : 56) * VIEW_HEIGHT / height), 'only the permanent HUD reserves space');
         const kick = arenaCamera(center, top, false, 0.16);
         assert.ok(Math.hypot(kick.x - start.x, kick.y - start.y) > 4);
         assert.notDeepEqual(kick, arenaCamera(center, top, false, 0.13));

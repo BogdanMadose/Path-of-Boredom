@@ -20,9 +20,17 @@ function hudScale(width, desktop) {
     return desktop ? Math.min(1.4, Math.max(1.1, (width || WIDTH) / WIDTH)) : 1;
 }
 
-export function hudInset(width, height, desktop, boss) {
-    const pixels = (boss ? 116 : desktop ? 78 : 56) * hudScale(width, desktop);
+function hudHeight(pixels, width, height, desktop) {
+    pixels *= hudScale(width, desktop);
     return Math.ceil(pixels * HEIGHT / (height || HEIGHT));
+}
+
+export function hudInset(width, height, desktop) {
+    return hudHeight(desktop ? 78 : 56, width, height, desktop);
+}
+
+export function bossOverlayBottom(width, height, desktop) {
+    return hudHeight(116, width, height, desktop);
 }
 
 const PAD = 14;

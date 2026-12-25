@@ -43,7 +43,7 @@ import { drawHero, drawOrb, decorateFloor, drawAtmosphere, drawLootIcon, drawPic
 import { drawClassSkillEffect } from "./arpg-skill-effects.js";
 import { drawEnemyBolt, drawFacet, drawFlightShadow, drawLaneMarks, drawWavefront, positionArrow, strokeEdge, strokeWarning } from './arpg-combat-art.js';
 import { bowGrip, meleeStroke } from './arpg-hero-rig.js';
-import { drawBossBar, drawHud, drawHudCached, hudInset } from "./arpg-hud.js";
+import { drawBossBar, drawHud, drawHudCached, hudInset, bossOverlayBottom } from "./arpg-hud.js";
 import { arenaHazards, hazardPhase } from "./arpg-hazards.js";
 import { turnToward } from "./arpg-facing.js";
 import { automaticCheckpoint, forgeNotification, bossHudTop, combatControlStatus, bossWarningPosition } from "./arpg-ui-state.js";
@@ -502,6 +502,7 @@ function render(ctx, floor, state, camera, bossTop = 49, preferences = {}, canva
     const trim = loadProfile().trim[state.heroClass] || '';
     ctx.save();
     const screen = ctx.getTransform();
+    const warningTop = canvasHud ? bossTop : bossTop + 32;
     ctx.fillStyle = '#091116'; ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
     ctx.fillStyle = '#9b7843'; ctx.fillRect(0, camera.top - 2, VIEW_WIDTH, 2);
     ctx.save();
@@ -586,7 +587,7 @@ function render(ctx, floor, state, camera, bossTop = 49, preferences = {}, canva
             ctx.fillStyle = color; ctx.textAlign = "center"; ctx.font = "bold 11px 'Segoe UI', sans-serif";
             ctx.setTransform(screen);
             const warningPosition = bossWarningPosition({ x: camera.x + enemy.x * camera.zoom,
-                y: camera.y + enemy.y * camera.zoom, radius: enemy.radius * camera.zoom }, camera.top);
+                y: camera.y + enemy.y * camera.zoom, radius: enemy.radius * camera.zoom }, warningTop);
             ctx.strokeStyle = '#081218'; ctx.lineWidth = 4;
             ctx.strokeText(bossWarning(identity, pattern, enemy.combat?.phase), warningPosition.x, warningPosition.y, 400);
             ctx.fillText(bossWarning(identity, pattern, enemy.combat?.phase), warningPosition.x, warningPosition.y, 400);
@@ -815,7 +816,7 @@ function render(ctx, floor, state, camera, bossTop = 49, preferences = {}, canva
             ctx.globalAlpha = Math.min(1, item.life, (item.maxLife - item.life) * 3);
             ctx.font = '16px Georgia, serif'; ctx.textAlign = 'center';
             const lines = item.text.split(' · ');
-            ctx.fillText(lines[0], VIEW_WIDTH / 2, camera.top + 24); ctx.font = "12px 'Segoe UI', sans-serif"; ctx.fillText(lines[1], VIEW_WIDTH / 2, camera.top + 43);
+            ctx.fillText(lines[0], VIEW_WIDTH / 2, warningTop + 24); ctx.font = "12px 'Segoe UI', sans-serif"; ctx.fillText(lines[1], VIEW_WIDTH / 2, warningTop + 43);
         } else if (item.kind === 'impact') {
             ctx.lineWidth = 2;
             if (item.damageType === 'magical') {
@@ -1272,7 +1273,7 @@ export function createGame(root, saveBridge = null) {
         const bounds = canvas.getBoundingClientRect();
         canvasCssWidth = bounds.width;
         canvasCssHeight = bounds.height;
-        bossTop = root.dataset.canvasHud === "on" ? 150 * HEIGHT / Math.max(1, bounds.height) : bossHudTop(bounds);
+        bossTop = bossHudTop(bounds);
         const maxScale = window.pobNativeApp === true || root.dataset.batterySaver === "true" ? 1 : root.dataset.canvasHud === "on" ? 1.25 : 2;
         const scale = Math.max(1, Math.min(maxScale, bounds.width / WIDTH * (window.devicePixelRatio || 1)));
         const width = Math.round(WIDTH * scale), height = Math.round(HEIGHT * scale);
@@ -3511,10 +3512,12 @@ export function createGame(root, saveBridge = null) {
             idleDrawTime = now;
             idleDrawKey = idleKey;
             const boss = state.enemies.find(enemy => enemy.kind === "boss" && enemy.health > 0);
-            const top = canvasHud ? hudInset(canvasCssWidth, canvasCssHeight, !!window.pobDesktopShell, boss) : bossTop + (boss ? 32 : 0);
+            const desktop = !!window.pobDesktopShell;
+            const top = canvasHud ? hudInset(canvasCssWidth, canvasCssHeight, desktop) : bossTop;
+            const bossHudY = canvasHud ? bossOverlayBottom(canvasCssWidth, canvasCssHeight, desktop) : bossTop;
             const shake = preferences.settings.shake === false || preferences.settings.batterySaver ? 0 : state.shake;
             camera = arenaCamera(state.player, top, reducedMotion.matches, shake);
-            render(ctx, floors[mapIndexForWave(state.wave)], state, camera, bossTop, preferences.settings, canvasHud, environment);
+            render(ctx, floors[mapIndexForWave(state.wave)], state, camera, bossHudY, preferences.settings, canvasHud, environment);
             if (root.dataset.quickTravel !== "true") drawCountdown(ctx, state, canvasHud);
             // Stage change: fade the old land to black and the new one in instead of a hard cut.
             const drawnMap = mapIndexForWave(state.wave);
